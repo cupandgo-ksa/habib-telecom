@@ -897,6 +897,14 @@ html.dark .bnav{background:linear-gradient(160deg,rgba(51,65,85,.62),rgba(30,64,
 .dev-credit a{font-weight:900;color:var(--accent2);text-decoration:none}
 /* drawer: round photo icons + staggered text rise */
 .menu-panel>button{align-items:center;gap:11px;padding:5px 12px}
+.menu-panel>button.menu-app{position:relative;overflow:hidden;margin:8px 0 12px 15px;width:fit-content;max-width:calc(100% - 32px);align-self:flex-start;min-height:42px;padding:4px 6px;border-radius:999px;background:linear-gradient(115deg,#42a5f5,#1e88e5 55%,#0d47a1);color:#fff;box-shadow:0 6px 16px rgba(21,101,192,.42),inset 0 1px 0 rgba(255,255,255,.7);gap:11px;border:1px solid rgba(255,255,255,.6)}
+.menu-panel>button.menu-app::before{content:"";position:absolute;inset:0;background:linear-gradient(115deg,transparent 30%,rgba(255,255,255,.5) 50%,transparent 68%);pointer-events:none}
+.menu-panel>button.menu-app:active{transform:scale(.985)}
+.menu-app .menu-ic{position:relative;flex:0 0 34px;width:34px;height:34px;border-radius:50%;background:#fff;border:none;display:flex;align-items:center;justify-content:center;color:#1565c0}
+.menu-app .menu-ic svg{width:22px;height:22px}
+.menu-app-tx{position:relative;flex:none;min-width:0;text-align:left;font-size:12.5px;font-weight:700;white-space:nowrap;color:#fff}
+.menu-app-go{position:relative;flex:0 0 26px;width:26px;height:26px;border-radius:50%;background:#fff;color:#1565c0;display:flex;align-items:center;justify-content:center}
+.menu-app-go svg{width:13px;height:13px}
 .menu-ic{flex:0 0 34px;width:34px;height:34px;border-radius:50%;overflow:hidden;border:2px solid rgba(66,165,245,.55);box-shadow:0 4px 10px rgba(21,101,192,.22),inset 0 1px 0 rgba(255,255,255,.8)}
 .menu-ic img{width:100%;height:100%;object-fit:cover;display:block}
 .menu-lb{display:inline-block}
@@ -1472,6 +1480,7 @@ html.dark .slide-txt p{color:#b8c7db}
     <button type="button" onclick="menuInfo('emi')"><span class="menu-ic"><img src="https://res.cloudinary.com/ddeyhpd2/image/upload/v1796855589/habib-telecom/a55.png" alt=""></span><span class="menu-lb">EMI Information</span></button>
     <button type="button" onclick="closeMenu();openTrack()"><span class="menu-ic"><img src="https://res.cloudinary.com/ddeyhpd2/image/upload/v1796862843/habib-telecom/svc-delivery.jpg" alt=""></span><span class="menu-lb">Track Order</span></button>
     <button type="button" onclick="menuInfo('about')"><span class="menu-ic"><img src="https://res.cloudinary.com/ddeyhpd2/image/upload/v1796855631/habib-telecom/logo.jpg" alt=""></span><span class="menu-lb">About Us</span></button>
+    <button type="button" class="menu-app" data-app-download onclick="window.location.href='https://drive.google.com/uc?id=1MMsyrjOMLvWyN7GMu1kuNDIiXjRMlmqg&export=download'"><span class="menu-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#3DDC84" d="M7.2 3.1 8.7 5.2A7.4 7.4 0 0 1 12 4.6c1.2 0 2.3.2 3.3.6l1.5-2.1a.55.55 0 0 1 .9.6l-1.4 2A7.2 7.2 0 0 1 19 10.2H5a7.2 7.2 0 0 1 2.7-4.5l-1.4-2a.55.55 0 0 1 .9-.6Z"/><circle cx="9" cy="7.8" r=".85" fill="#fff"/><circle cx="15" cy="7.8" r=".85" fill="#fff"/><path fill="#3DDC84" d="M5.6 11.2h12.8v5.2a1.6 1.6 0 0 1-1.6 1.6h-.8v2.4a1.25 1.25 0 0 1-2.5 0V18h-3v2.4a1.25 1.25 0 0 1-2.5 0V18h-.8a1.6 1.6 0 0 1-1.6-1.6v-5.2Z"/><rect x="2.7" y="11.4" width="1.9" height="5.2" rx=".95" fill="#3DDC84"/><rect x="19.4" y="11.4" width="1.9" height="5.2" rx=".95" fill="#3DDC84"/></svg></span><span class="menu-app-tx">Download Android App</span><span class="menu-app-go"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v10"/><path d="m7 10 5 5 5-5"/></svg></span></button>
   </div>
 
 <main class="wrap" id="homeView">
@@ -2044,7 +2053,7 @@ let uiState = {lang:'en', theme:'light'};const BN = {
 'Used Phone Buy/Sell':'ব্যবহৃত ফোন কেনা-বেচা','Graded condition + battery health shown':'গ্রেড ও ব্যাটারি হেলথ দেখানো হয়',
 'Why Choose Habib Telecom?':'কেন হাবিব টেলিকম?','Genuine Products':'আসল পণ্য','100% original, sealed box':'100% অরিজিনাল, সিল করা বাক্স','Fast Delivery':'দ্রুত ডেলিভারি','1–3 days, 64 districts':'1-3 দিন, 64 জেলা','7-day hassle-free returns':'7 দিনের সহজ রিটার্ন',
 'Customer reviews':'গ্রাহকদের মতামত','Related products':'সম্পর্কিত পণ্য',
-'Stay Connected':'যুক্ত থাকুন','Developer: Mohammed Ashik':'ডেভেলপার: মোহাম্মদ আশিক','Smartphone • Accessories • Service':'স্মার্টফোন • অ্যাক্সেসরিজ • সার্ভিস','Everything your phone needs — genuine products, easy EMI, exchange, delivery and expert repair.':'আপনার ফোনের সবকিছু — আসল পণ্য, সহজ EMI, এক্সচেঞ্জ, ডেলিভারি ও বিশেষজ্ঞ মেরামত।','Get the latest updates on new arrivals, exclusive deals and special offers.':'নতুন পণ্য, বিশেষ অফার ও ছাড়ের খবর পান।','Subscribe':'সাবস্ক্রাইব করুন',
+'Stay Connected':'যুক্ত থাকুন','Download Android App':'অ্যান্ড্রয়েড অ্যাপ ডাউনলোড করুন','Developer: Mohammed Ashik':'ডেভেলপার: মোহাম্মদ আশিক','Smartphone • Accessories • Service':'স্মার্টফোন • অ্যাক্সেসরিজ • সার্ভিস','Everything your phone needs — genuine products, easy EMI, exchange, delivery and expert repair.':'আপনার ফোনের সবকিছু — আসল পণ্য, সহজ EMI, এক্সচেঞ্জ, ডেলিভারি ও বিশেষজ্ঞ মেরামত।','Get the latest updates on new arrivals, exclusive deals and special offers.':'নতুন পণ্য, বিশেষ অফার ও ছাড়ের খবর পান।','Subscribe':'সাবস্ক্রাইব করুন',
 'Our Location':'আমাদের ঠিকানা','Complain Box':'অভিযোগ বাক্স','Get Directions':'দিকনির্দেশনা নিন','Chat on WhatsApp':'WhatsApp-এ চ্যাট করুন','Chat with us on WhatsApp — we reply fast':'WhatsApp-এ চ্যাট করুন — দ্রুত উত্তর দিই','Open every day 10 AM – 10 PM':'প্রতিদিন সকাল 10টা – রাত 10টা খোলা','Information':'তথ্য','About Us':'আমাদের সম্পর্কে','Brands':'ব্র্যান্ড','Blog':'ব্লগ','Service Centers':'সার্ভিস সেন্টার','EMI Information':'EMI তথ্য','Careers':'চাকরি','Policies':'নীতিমালা',
 'Privacy Policy':'গোপনীয়তা নীতি','Warranty Policy':'ওয়ারেন্টি নীতি','Payment Terms':'পেমেন্ট শর্ত','Delivery Policy':'ডেলিভারি নীতি','Terms & Conditions':'শর্তাবলী','Refund and Return Policy':'রিফান্ড ও রিটার্ন নীতি','Exchange Policy':'এক্সচেঞ্জ নীতি','Contact Us':'যোগাযোগ করুন','Top Brands':'সেরা ব্র্যান্ড',
 'We accept: Cash on Delivery • bKash • Nagad • Rocket':'আমরা গ্রহণ করি: ক্যাশ অন ডেলিভারি • bKash • Nagad • Rocket',
