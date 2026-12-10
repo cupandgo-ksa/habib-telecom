@@ -1175,7 +1175,12 @@ html.dark #adminPanel .adm-card,html.dark #adminPanel .adm-sector{background:lin
 .adm-drawer{display:flex;flex-direction:column;padding-bottom:14px}
 .adm-drawer>button,.adm-drawer>h4,.adm-drawer>.drawer-head{flex:0 0 auto}
 .adm-drawer>button{padding:8px 12px}
-.adm-drawer-foot{margin-top:auto;padding:16px 2px 2px;border-top:1px solid var(--border)}
+.adm-drawer-foot{margin-top:auto;padding:16px 2px 2px;border-top:1px solid var(--border);display:flex;flex-direction:column;gap:10px}
+.adm-drawer .adm-drawer-view{display:flex;align-items:center;gap:11px;width:100%;text-align:left;border:1px solid rgba(30,136,229,.32);background:linear-gradient(145deg,rgba(239,246,255,.96),rgba(219,234,254,.75));color:#1565c0;font-weight:900;font-size:14px;padding:11px 14px;border-radius:999px;box-shadow:inset 0 1px 0 #fff,0 8px 18px rgba(21,101,192,.10)}
+html.dark .adm-drawer .adm-drawer-view{background:linear-gradient(145deg,rgba(30,58,95,.55),rgba(15,23,42,.45));color:#93c5fd}
+.adm-view-ic{width:34px;height:34px;flex:0 0 34px;border-radius:50%;display:grid;place-items:center;background:#fff;color:#1e88e5;box-shadow:0 5px 12px rgba(21,101,192,.16)}
+.adm-view-ic svg{width:18px;height:18px}
+body.adm-open .wa-bubble{display:none!important}
 .adm-drawer .adm-drawer-logout{display:flex;align-items:center;gap:11px;width:100%;text-align:left;border:1px solid rgba(239,68,68,.28);background:linear-gradient(145deg,rgba(254,242,242,.96),rgba(254,226,226,.72));color:#b91c1c;font-weight:900;font-size:14px;padding:11px 14px;border-radius:999px;box-shadow:inset 0 1px 0 #fff,0 8px 18px rgba(185,28,28,.10)}
 html.dark .adm-drawer .adm-drawer-logout{background:linear-gradient(145deg,rgba(127,29,29,.42),rgba(69,10,10,.35));color:#fecaca}
 .adm-logout-ic{width:34px;height:34px;flex:0 0 34px;border-radius:50%;display:grid;place-items:center;background:#fff;color:#dc2626;box-shadow:0 5px 12px rgba(185,28,28,.16)}
@@ -1567,14 +1572,13 @@ html.dark .slide-txt p{color:#b8c7db}
     <button type="button" data-admtab="complaints" onclick="admGo('complaints')"><span class="menu-ic"><img src="https://res.cloudinary.com/ddeyhpd2/image/upload/v1796862847/habib-telecom/svc-replace.jpg" alt=""></span><span class="menu-lb">Complaints</span></button>
     <button type="button" data-admtab="exchange" onclick="admGo('exchange')"><span class="menu-ic"><img src="https://res.cloudinary.com/ddeyhpd2/image/upload/v1796855622/habib-telecom/s21.webp" alt=""></span><span class="menu-lb">Exchange</span></button>
     <button type="button" data-admtab="reviews" onclick="admGo('reviews')"><span class="menu-ic"><img src="https://res.cloudinary.com/ddeyhpd2/image/upload/v1796855592/habib-telecom/c55.webp" alt=""></span><span class="menu-lb">Reviews</span></button>
-    <div class="adm-drawer-foot"><button type="button" class="adm-drawer-logout" id="admLogoutBtn" onclick="admLogout()"><span class="adm-logout-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 21H6a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h3"/><path d="M16 17l5-5-5-5"/><path d="M21 12H9"/></svg></span><span class="menu-lb">Log Out</span></button></div>
+    <div class="adm-drawer-foot"><button type="button" class="adm-drawer-view" id="admViewBtn" onclick="admExitWebsite()"><span class="adm-view-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.6 3.8 5.7 3.8 9S14.5 18.4 12 21c-2.5-2.6-3.8-5.7-3.8-9S9.5 5.6 12 3z"/></svg></span><span class="menu-lb">View Website</span></button><button type="button" class="adm-drawer-logout" id="admLogoutBtn" onclick="admLogout()"><span class="adm-logout-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 21H6a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h3"/><path d="M16 17l5-5-5-5"/><path d="M21 12H9"/></svg></span><span class="menu-lb">Log Out</span></button></div>
   </aside>
   <div class="sheet">
     <div class="adm-top">
       <button class="adm-hamb" id="admHamb" type="button" onclick="toggleAdmMenu()" aria-label="Admin menu" aria-expanded="false"><span class="hb-line"></span><span class="hb-line"></span><span class="hb-line"></span></button>
       <span class="logo-ring"><img src="https://res.cloudinary.com/ddeyhpd2/image/upload/v1796855631/habib-telecom/logo.jpg" alt="Habib Telecom logo"></span>
       <div><small>Habib Telecom</small><h2>Admin Panel</h2></div>
-      <button class="adm-x" id="admXBtn" type="button" onclick="closePanel()" aria-label="Close admin">&times;</button>
     </div>
     <div class="adm-tabs">
       <button type="button" data-tab="products" class="on">Products</button>
@@ -1790,6 +1794,7 @@ function goBack(){
 }
 window.addEventListener('popstate', e => {
   backPending = false;
+  if (document.getElementById('adminPanel').classList.contains('open')){ admBack(); return; }
   const st = (e.state && e.state.view) ? e.state : {view: 'home'};
   if (st.view === 'home') viewStack = [];
   else if (viewStack.length && viewStack[viewStack.length - 1].view === st.view) { /* already synced */ }
@@ -1848,7 +1853,7 @@ let uiState = {lang:'en', theme:'light'};const BN = {
 'Exchange available • 7-day replacement':'এক্সচেঞ্জ সুবিধা • 7 দিনের রিপ্লেসমেন্ট','EMI from ':'EMI থেকে ','/mo • 0% EMI up to 12 months':'/মাস • 12 মাস পর্যন্ত 0% EMI',
 'Delivery charge advance required for COD orders.':'COD অর্ডারের জন্য ডেলিভারি চার্জ অগ্রিম দিতে হবে।',
 'Admin Login':'অ্যাডমিন লগইন','Email (Gmail)':'ইমেইল (Gmail)','Password':'পাসওয়ার্ড','Wrong email or password. Try again.':'ভুল ইমেইল বা পাসওয়ার্ড। আবার চেষ্টা করুন।',
-'Log In':'লগ ইন','Cancel':'বাতিল','Admin Panel':'অ্যাডমিন প্যানেল','Products':'পণ্য','Orders':'অর্ডার','Exchange':'এক্সচেঞ্জ','Log Out':'লগ আউট',
+'Log In':'লগ ইন','Cancel':'বাতিল','Admin Panel':'অ্যাডমিন প্যানেল','Products':'পণ্য','Orders':'অর্ডার','Exchange':'এক্সচেঞ্জ','Log Out':'লগ আউট','View Website':'ওয়েবসাইট দেখুন',
 'Manage products, offers, orders and shop settings. Changes save in this browser and the storefront updates at once. Design is locked for safety.':'দোকান পরিচালনা করুন। পরিবর্তন এই ব্রাউজারে সংরক্ষিত হয় এবং দোকান সাথে সাথে আপডেট হয়। (ডেমো অ্যাডমিন — পুরো প্যানেল ফাইনাল ভার্সনে আসবে।)',
 'Shop owner only. Sign in with the admin Gmail and password to manage products, offers and orders. No admin account can be created here — customers, please use My Account to log in.':'শুধু দোকানের মালিকের জন্য। পণ্য, অফার ও অর্ডার পরিচালনা করতে অ্যাডমিন Gmail ও পাসওয়ার্ড দিয়ে লগ ইন করুন। এখানে অ্যাডমিন অ্যাকাউন্ট তৈরি করা যায় না — গ্রাহকরা My Account দিয়ে লগ ইন করুন।',
 'Saved — the storefront now shows the new price.':'সংরক্ষিত — দোকানে এখন নতুন দাম দেখাবে।','Saved — the offer tiles now follow these switches.':'সংরক্ষিত — অফার টাইল এখন এই সুইচ অনুযায়ী দেখাবে।',
@@ -2815,12 +2820,16 @@ window.__bnav = { go: bnavGo };
 function admSessionEmail(){ try{ const em=sessionStorage.getItem('habib_admin_email')||localStorage.getItem('habib_admin_email')||''; if(em && typeof isAdminEmail==='function' && isAdminEmail(em)) return em; }catch(e){} if(typeof fbAuth!=='undefined' && fbAuth && fbAuth.currentUser && typeof isAdminEmail==='function' && isAdminEmail(fbAuth.currentUser.email)) return fbAuth.currentUser.email; return ''; }
 function openLogin(){ if (admSessionEmail()){ openPanel(); return; } if (currentView === 'adminlogin') return; showView('adminlogin', null, true); }
 function closeLogin(){ goBack(); }
-function openPanel(){ renderAdmin(); document.body.classList.add('adm-open'); document.getElementById('adminPanel').classList.add('open'); try{sessionStorage.setItem('habib_adm_state',JSON.stringify({open:true,tab:admTab}));}catch(e){} }
-function closePanel(){ document.body.classList.remove('adm-menu-open','adm-open'); const h=document.getElementById('admHamb'); if(h)h.setAttribute('aria-expanded','false'); document.getElementById('adminPanel').classList.remove('open'); try{sessionStorage.removeItem('habib_adm_state');}catch(e){} if (currentView === 'adminlogin'){ viewStack=[]; showView('home'); } }
+function admPersist(){ const sh=document.querySelector('#adminPanel .sheet'); const st=JSON.stringify({open:true,tab:admTab,filter:(typeof admOrderFilter!=='undefined'?admOrderFilter:'all'),stack:admStack,scroll:sh?sh.scrollTop:0}); try{sessionStorage.setItem('habib_adm_state',st);}catch(e){} try{localStorage.setItem('habib_adm_state',st);}catch(e){} }
+function admClearState(){ try{sessionStorage.removeItem('habib_adm_state');}catch(e){} try{localStorage.removeItem('habib_adm_state');}catch(e){} }
+function openPanel(){ renderAdmin(); document.body.classList.add('adm-open'); document.getElementById('adminPanel').classList.add('open'); const sh=document.querySelector('#adminPanel .sheet'); if(sh&&!sh.dataset.admScroll){ sh.dataset.admScroll='1'; let tick=false; sh.addEventListener('scroll',()=>{ if(tick||!document.getElementById('adminPanel').classList.contains('open'))return; tick=true; requestAnimationFrame(()=>{tick=false; admPersist();}); },{passive:true}); } admPersist(); if(!history.state||history.state.view!=='admin'){ try{history.pushState({view:'admin'},'');}catch(e){} } }
+function closePanel(){ document.body.classList.remove('adm-menu-open','adm-open'); const h=document.getElementById('admHamb'); if(h)h.setAttribute('aria-expanded','false'); document.getElementById('adminPanel').classList.remove('open'); admClearState(); admStack=[]; viewStack=[]; showView('home',null,false); }
+function admExitWebsite(){ closePanel(); }
+function admBack(){ try{history.pushState({view:'admin'},'');}catch(e){} if(document.body.classList.contains('adm-menu-open')){ closeAdmMenu(); return; } try{ if(typeof admEditId!=='undefined'&&admEditId){ admEditId=null; renderAdmin(); admPersist(); return; } }catch(e){} if(admStack.length){ const prev=admStack.pop(); admTab=prev.tab||'home'; admOrderFilter=prev.filter||'all'; renderAdmin(); const sh=document.querySelector('#adminPanel .sheet'); if(sh)sh.scrollTop=0; admPersist(); return; } if(admTab!=='home'){ admTab='home'; renderAdmin(); const sh=document.querySelector('#adminPanel .sheet'); if(sh)sh.scrollTop=0; admPersist(); } }
 async function admLogout(){ try{sessionStorage.removeItem('habib_admin_email');localStorage.removeItem('habib_admin_email');}catch(e){} try{ if(typeof fbAuth!=='undefined' && fbAuth && fbAuth.currentUser && isAdminEmail(fbAuth.currentUser.email)) await fbAuth.signOut(); }catch(e){} admTab='home'; closePanel(); showToast('Logged out'); }
 function toggleAdmMenu(){ document.body.classList.toggle('adm-menu-open'); const b=document.getElementById('admHamb'); if(b)b.setAttribute('aria-expanded',document.body.classList.contains('adm-menu-open')); }
 function closeAdmMenu(){ document.body.classList.remove('adm-menu-open'); }
-function admGo(tab){ if(tab==='videoad')admVaDraft=null; admTab=tab; closeAdmMenu(); renderAdmin(); try{sessionStorage.setItem('habib_adm_state',JSON.stringify({open:true,tab:admTab}));}catch(e){} const sh=document.querySelector('#adminPanel .sheet'); if(sh)sh.scrollTop=0; }
+function admGo(tab,opts){ opts=opts||{}; if(tab==='videoad')admVaDraft=null; if(!opts.noStack&&(tab!==admTab||(opts.prevFilter!==undefined&&opts.prevFilter!==admOrderFilter))) admStack.push({tab:admTab,filter:opts.prevFilter!==undefined?opts.prevFilter:admOrderFilter}); admTab=tab; closeAdmMenu(); renderAdmin(); const sh=document.querySelector('#adminPanel .sheet'); if(sh)sh.scrollTop=0; admPersist(); }
 document.getElementById('loginForm').addEventListener('submit', async e => {
   e.preventDefault();
   const em = document.getElementById('admEmail').value.trim();
@@ -2828,12 +2837,13 @@ document.getElementById('loginForm').addEventListener('submit', async e => {
   let _ok=false; try{ _ok = await admLoginAttempt(em,pw); }catch(err){ _ok=false; }
   if (_ok){
     document.getElementById('loginErr').classList.remove('show');
-    admTab='home'; openPanel();
+    admTab='home'; admStack=[]; openPanel();
   } else {
     document.getElementById('loginErr').classList.add('show');
   }
 });
 let admTab = 'home';
+let admStack = [];
 function renderAdmin(){
   document.querySelectorAll('.adm-tabs button').forEach(b => b.classList.toggle('on', b.dataset.tab === admTab));
   const body = document.getElementById('admBody');
@@ -3725,7 +3735,7 @@ function custReportCsv(){
 }
 
 let admOrderFilter='all';
-function admOrdersGo(f){ admOrderFilter=f; admGo('orders'); }
+function admOrdersGo(f){ const pf=admOrderFilter; admOrderFilter=f; admGo('orders',{prevFilter:pf}); }
 function renderAdmHome(body){
   const ords=getOrders();
   const isDel=o=>String(o.delivery||'').toLowerCase().indexOf('pickup')<0;
@@ -3910,8 +3920,8 @@ initReveal();
   let saved = null;
   try { saved = JSON.parse(sessionStorage.getItem(SS_VIEW) || 'null'); } catch(e){}
   const st = (history.state && history.state.view) ? history.state : (saved && saved.view ? saved : {view: 'home'});
-  let admState=null; try{admState=JSON.parse(sessionStorage.getItem('habib_adm_state')||'null');}catch(e){}
-  if(admState && admState.open && admSessionEmail()){ admTab=admState.tab||'home'; viewStack=[]; showView('home',null,false); openPanel(); return; }
+  let admState=null; try{admState=JSON.parse(sessionStorage.getItem('habib_adm_state')||localStorage.getItem('habib_adm_state')||'null');}catch(e){}
+  if(admState && admState.open && admSessionEmail()){ admTab=admState.tab||'home'; admStack=Array.isArray(admState.stack)?admState.stack:[]; admOrderFilter=admState.filter||'all'; viewStack=[]; showView('home',null,false); openPanel(); const sh=document.querySelector('#adminPanel .sheet'); if(sh&&admState.scroll) requestAnimationFrame(()=>{ sh.scrollTop=admState.scroll; admPersist(); }); return; }
   if (st.view === 'checkout' && cart.length) {
     loadCheckoutDraft();
     viewStack = [{view: 'cart', param: null}, {view: 'checkout', param: null}];
