@@ -2076,7 +2076,7 @@ let uiState = {lang:'en', theme:'light'};const BN = {
 'Create Account':'অ্যাকাউন্ট তৈরি করুন','Your Name':'আপনার নাম','Save My Details':'আমার তথ্য সংরক্ষণ করুন',
 'Saved on this phone for faster checkout & order tracking.':'দ্রুত চেকআউট ও অর্ডার দেখার জন্য এই ফোনে সংরক্ষিত।',
 'Log In with your account':'আপনার অ্যাকাউন্টে লগ ইন করুন','Already have an account? Log In':'অ্যাকাউন্ট আছে? লগ ইন করুন','Save my details without an account':'অ্যাকাউন্ট ছাড়াই আমার তথ্য সংরক্ষণ করুন','Shop Owner':'দোকানের মালিক',
-'Forgot Password?':'পাসওয়ার্ড ভুলে গেছেন?','Reset your password — enter the phone number of your account and a new password.':'পাসওয়ার্ড রিসেট করুন — আপনার অ্যাকাউন্টের ফোন নম্বর ও নতুন পাসওয়ার্ড দিন।',
+'Forgot Password?':'পাসওয়ার্ড ভুলে গেছেন?','Forgot your password?':'পাসওয়ার্ড ভুলে গেছেন?','Contact the shop on WhatsApp — the shop will give you a one-time reset code. Enter it below with a new password; your old account and orders stay the same.':'দোকানে WhatsApp-এ যোগাযোগ করুন — দোকান থেকে একবার ব্যবহারের রিসেট কোড দেওয়া হবে। কোড পেলে নিচে বসিয়ে নতুন পাসওয়ার্ড দিন, পুরোনো অ্যাকাউন্ট আর অর্ডারই থাকবে।','Contact on WhatsApp':'WhatsApp-এ যোগাযোগ করুন','Reset Code':'রিসেট কোড','Code from the shop':'দোকান থেকে পাওয়া কোড','Send reset code request':'রিসেট কোডের অনুরোধ পাঠান','Enter your phone number, the reset code from the shop and a new password.':'ফোন নম্বর, দোকান থেকে পাওয়া রিসেট কোড আর নতুন পাসওয়ার্ড দিন।','Reset your password — enter the phone number of your account and a new password.':'পাসওয়ার্ড রিসেট করুন — আপনার অ্যাকাউন্টের ফোন নম্বর ও নতুন পাসওয়ার্ড দিন।',
 'New Password':'নতুন পাসওয়ার্ড','Reset Password':'পাসওয়ার্ড রিসেট করুন','Back to Log In':'লগ ইনে ফিরুন',
 'Your orders':'আপনার অর্ডার','No orders yet on this account.':'এই অ্যাকাউন্টে এখনো কোনো অর্ডার নেই।','Save Profile':'প্রোফাইল সংরক্ষণ করুন','Edit':'এডিট','Close':'বন্ধ করুন',
 'Wrong phone or password. Try again, or create an account.':'ভুল ফোন বা পাসওয়ার্ড। আবার চেষ্টা করুন, অথবা অ্যাকাউন্ট তৈরি করুন।',
@@ -3544,6 +3544,7 @@ function getCust(){ try { return JSON.parse(localStorage.getItem(LS_CUST) || 'nu
 function openCust(){ renderCust(); if (currentView !== 'account') showView('account', null, true); }
 function closeCust(){ goBack(); }
 let custMode = 'login';
+const WA_SVG_H='<svg viewBox="0 0 24 24" width="23" height="23" fill="#fff" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5.1-1.3A10 10 0 1 0 12 2zm5.2 14.2c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.4-.7-2.9-1.2-4.7-4.1-4.9-4.3-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .6l-.4.6-.4.5c-.1.1-.3.3-.1.6.2.3.8 1.4 1.8 2.2 1.2 1.1 2.3 1.5 2.6 1.6.3.1.5.1.7-.1l1-1.2c.2-.3.4-.2.7-.1l2.1 1c.3.2.5.3.6.4 0 .1 0 .7-.2 1.3z"/></svg>';
 function custTab(m){ custMode = m; renderCust(); }
 function custLogout(){ localStorage.removeItem(LS_CUST); renderCust(); showToast('Logged out'); }
 let custEdit = false;
@@ -3568,12 +3569,21 @@ function renderCust(){
   }
   const foot = '<div class="cust-foot"><button type="button" class="linklike" onclick="custTab(\'forgot\')">Forgot Password?</button></div>';
   if (custMode === 'forgot'){
+    const waD=/^8801[3-9]\d{8}$/.test(waNum())?waNum():''; const waDisp=waD.startsWith('880')?'0'+waD.slice(3):waD;
     body.innerHTML =
-      '<p class="sub">Reset your password — enter the phone number of your account and a new password.</p>' +
+      '<div style="background:linear-gradient(160deg,#ffffff,#e8f3fe);border:1px solid rgba(30,136,229,.45);border-radius:20px;padding:18px 16px;box-shadow:0 12px 30px rgba(21,101,192,.16),inset 0 1px 0 #fff;margin-bottom:14px;text-align:center">' +
+      '<div style="width:54px;height:54px;margin:0 auto 10px;border-radius:50%;background:linear-gradient(145deg,#2ee06f,#128c4b);display:flex;align-items:center;justify-content:center;box-shadow:0 8px 18px rgba(18,140,75,.38)">'+WA_SVG_H+'</div>' +
+      '<div style="font-weight:900;font-size:16.5px;color:#1565c0">Forgot your password?</div>' +
+      '<p style="margin:8px 0 13px;font-size:13.5px;line-height:1.55;color:#33506e">Contact the shop on WhatsApp — the shop will give you a one-time reset code. Enter it below with a new password; your old account and orders stay the same.</p>' +
+      (waD?'<a href="https://wa.me/'+waD+'?text='+encodeURIComponent('Assalamu alaikum, I forgot my account password. I need a reset code.')+'" target="_blank" rel="noopener" style="display:flex;align-items:center;justify-content:center;gap:9px;background:linear-gradient(135deg,#25d366,#128c4b);color:#fff;font-weight:800;text-decoration:none;padding:13px 16px;border-radius:999px;box-shadow:0 8px 20px rgba(18,140,75,.35)">'+WA_SVG_H+'<span>Contact on WhatsApp'+(waDisp?' \u00b7 '+waDisp:'')+'</span></a>':'') +
+      '</div>' +
+      '<p class="sub">Enter your phone number, the reset code from the shop and a new password.</p>' +
       '<div class="field"><label>Phone Number</label><input id="cuPhone" type="tel" placeholder="01XXXXXXXXX"></div>' +
+      '<div class="field"><label>Reset Code</label><input id="cuCode" type="text" placeholder="Code from the shop" autocomplete="one-time-code" style="text-transform:uppercase;letter-spacing:2px;font-weight:700"></div>' +
       '<div class="field"><label>New Password</label><input id="cuPass" type="password" placeholder="Choose a new password"></div>' +
       '<div class="err" id="custErr"></div>' +
       '<button class="big-btn" type="button" onclick="custReset()">Reset Password</button>' +
+      '<button class="ghost-btn" type="button" onclick="custRequestReset()">Send reset code request</button>' +
       '<button class="ghost-btn" type="button" onclick="custTab(\'login\')">Back to Log In</button>' + foot;
     return;
   }
@@ -3640,19 +3650,7 @@ function custSubmit(){
     else { err.textContent = 'Wrong phone or password. Try again, or create an account.'; err.classList.add('show'); }
   }
 }
-function custReset(){
-  const phone = document.getElementById('cuPhone').value.trim();
-  const pass = document.getElementById('cuPass').value;
-  const err = document.getElementById('custErr');
-  const accs = getAccounts();
-  const a = accs[phone];
-  if (!phone || !pass){ err.textContent = 'Please enter your phone and a new password.'; err.classList.add('show'); return; }
-  if (!a){ err.textContent = 'No account found for this phone number on this device.'; err.classList.add('show'); return; }
-  a.pass = pass; accs[phone] = a; saveAccounts(accs);
-  custMode = 'login';
-  renderCust();
-  showToast('Password reset — please log in with your new password.');
-}
+function custReset(){ /* replaced by admin-assisted reset below */ }
 window.__cust = { openCust, closeCust, custTab, custSubmit, custLogout, getCust, custSaveProfile, custReset, custSaveEdit };
 
 
@@ -3942,13 +3940,48 @@ function renderAdmOrders(body){
   bindChips(body);
   body.querySelectorAll('[data-ord-save]').forEach(b=>b.addEventListener('click',()=>{const i=+b.dataset.ordSave;ords[i].status=parseInt(document.getElementById('ordStatus'+i).dataset.val,10);ords[i].trxid=document.getElementById('ordTrx'+i).value.trim()||'—';save(LS_ORDERS,ords);renderAdmin();showToast('Order updated');}));
 }
+
+/* Customer password reset (admin-assisted): one-time code for old account */
+let pwResetReqsH=null;
+async function loadPwResetReqsH(){
+ const box=document.getElementById('pwResetReqsH');if(!box)return;
+ try{if(!fbReady)await fbInit();const snap=await fbDb.ref('habib/passwordResetRequests').once('value');const v=snap.val()||{};
+  pwResetReqsH=Object.values(v).filter(r=>r&&r.phone&&r.status!=='done').sort((a,b)=>(b.at||0)-(a.at||0));
+ }catch(e){pwResetReqsH=[];}
+ const box2=document.getElementById('pwResetReqsH');if(!box2)return;
+ box2.innerHTML=pwResetReqsH.length?pwResetReqsH.map(r=>'<div class="arow"><div class="ai"><b>'+esc(r.name||r.phone)+'</b><small>'+esc(r.phone)+' \u2022 '+new Date(r.at||Date.now()).toLocaleString()+'</small></div><button class="mini-btn" type="button" onclick="admGenResetCodeH(\''+esc(r.phone)+'\')">Generate code</button></div>').join(''):'<p class="sub">No reset requests.</p>';
+}
+async function admGenResetCodeH(phoneRaw){
+ const phone=String(phoneRaw||((document.getElementById('pwResetPhoneH')||{}).value||'')).replace(/[\s-]/g,'');
+ if(!/^01[3-9]\d{8}$/.test(phone)){showToast('Enter a valid phone number');return;}
+ let uid='',name='';const acc=getAccounts()[phone];if(acc){uid=acc.uid||'';name=acc.name||'';}
+ try{
+  if(!fbReady)await fbInit();
+  if(!uid){const snap=await fbDb.ref('habib/customerCredentials/'+phone).once('value');const r=snap.val();if(r){uid=r.uid||'';name=name||r.name||'';}}
+  if(!uid){const snap=await fbDb.ref('habib/customersByUid').once('value');const v=snap.val()||{};Object.keys(v).forEach(k=>{const c=v[k]||{};if(String(c.phone||'').replace(/[\s-]/g,'')===phone){uid=k;name=name||c.name||'';}});}
+  if(!uid){showToast('No old account found for this number');return;}
+  const alphabet='ABCDEFGHJKMNPQRSTUVWXYZ23456789';const rnd=crypto.getRandomValues(new Uint8Array(8));
+  const code=Array.from(rnd).map(b=>alphabet[b%alphabet.length]).join('');const expiry=Date.now()+30*60*1000;
+  await fbDb.ref('habib/passwordResetCodes/'+phone).set({code:code,uid:uid,expiry:expiry,createdAt:Date.now()});
+  await fbDb.ref('habib/passwordResets/'+phone).set({uid:uid,name:name||'',phone:phone,expiry:expiry,createdAt:Date.now()});
+  try{await fbDb.ref('habib/passwordResetRequests/'+phone+'/status').set('done');}catch(e){}
+  const out=document.getElementById('pwResetOutH');
+  if(out){const wa='https://wa.me/880'+phone.slice(1)+'?text='+encodeURIComponent('Assalamu alaikum, your password reset code: '+code.slice(0,4)+'-'+code.slice(4)+' (use within 30 minutes). On the website tap Forgot Password and enter your phone number, this code and a new password.');
+   out.innerHTML='<div style="text-align:center;padding:14px;border:1px solid rgba(30,136,229,.45);border-radius:16px;background:linear-gradient(160deg,#fff,#e8f3fe)"><small>'+esc(name||phone)+' \u2022 '+esc(phone)+'</small><div style="font-size:30px;font-weight:900;letter-spacing:4px;color:#1565c0;margin:8px 0">'+code.slice(0,4)+'-'+code.slice(4)+'</div><small>One-time use within 30 minutes</small><div style="margin-top:10px;display:flex;gap:8px;justify-content:center;flex-wrap:wrap"><a class="mini-btn" target="_blank" rel="noopener" href="'+wa+'">WhatsApp</a><button class="mini-btn" type="button" onclick="navigator.clipboard&&navigator.clipboard.writeText(\''+code+'\');showToast(\'Copied\')">Copy</button></div></div>';}
+  loadPwResetReqsH();
+ }catch(e){showToast('Code not created — try again');}
+}
+function admPwResetPanel(){
+ setTimeout(loadPwResetReqsH,50);
+ return '<div class="adm-sector"><h3>Customer Password Reset</h3><p class="sub">Customer forgot password? Generate a one-time code and send it on WhatsApp. Their old account and orders stay the same.</p><div id="pwResetReqsH"><p class="sub">Loading…</p></div><div style="display:flex;gap:8px;margin-top:10px;flex-wrap:wrap"><input class="rp-date" id="pwResetPhoneH" type="tel" placeholder="01XXXXXXXXX" style="flex:1;min-width:150px"><button class="mini-btn" type="button" onclick="admGenResetCodeH()">Generate code</button></div><div id="pwResetOutH" style="margin-top:10px"></div></div>';
+}
 function renderAdmCustomers(body){
   const accs=getAccounts(), ords=getOrders();
   const byPhone={};
   Object.values(accs).forEach(a=>byPhone[a.phone]={name:a.name,phone:a.phone,account:true,orders:0,total:0});
   ords.forEach(o=>{if(!byPhone[o.phone])byPhone[o.phone]={name:o.name,phone:o.phone,account:false,orders:0,total:0};byPhone[o.phone].orders++;byPhone[o.phone].total+=parseInt(String(o.total||'').replace(/[^0-9]/g,''),10)||0;});
   const list=Object.values(byPhone);
-  body.innerHTML=list.length?list.map(c=>'<div class="arow"><div class="ai"><b>'+esc(c.name||'Customer')+'</b><small>'+esc(c.phone)+' • '+(c.account?'Account':'Guest')+' • '+c.orders+' orders • '+fmt(c.total)+'</small></div>'+(c.account?'<button class="mini-btn danger adm-del-btn" type="button" data-cust-del="'+esc(c.phone)+'">Delete account</button>':'')+'</div>').join(''):'<p class="sub" style="padding:14px 0">No customers yet.</p>';
+  body.innerHTML=admPwResetPanel()+(list.length?list.map(c=>'<div class="arow"><div class="ai"><b>'+esc(c.name||'Customer')+'</b><small>'+esc(c.phone)+' • '+(c.account?'Account':'Guest')+' • '+c.orders+' orders • '+fmt(c.total)+'</small></div>'+(c.account?'<button class="mini-btn danger adm-del-btn" type="button" data-cust-del="'+esc(c.phone)+'">Delete account</button>':'')+'</div>').join(''):'<p class="sub" style="padding:14px 0">No customers yet.</p>');
   body.querySelectorAll('[data-cust-del]').forEach(b=>b.addEventListener('click',()=>{const a=getAccounts();delete a[b.dataset.custDel];saveAccounts(a);renderAdmin();}));
 }
 function renderAdmComplaints(body){
@@ -4325,6 +4358,48 @@ async function admChangePassword(curPw,newPw,newPw2){
 }
 /* Customer login: Firebase Auth (phone mapped to an internal email) when configured */
 function custEmail(phone){ return String(phone).replace(/[^0-9]/g,'')+'@customers.habibtelecom.app'; }
+
+/* ---------- admin-assisted customer password reset ----------
+   Never reset on phone number alone. Admin generates a one-time code
+   (Admin > Customers); rules validate it server-side. New password is a
+   PBKDF2 hash linked to the SAME uid — old account/orders preserved. */
+function hexOfH(buf){return Array.from(new Uint8Array(buf)).map(b=>b.toString(16).padStart(2,'0')).join('');}
+async function pwHashH(pass,saltHex,iter){const enc=new TextEncoder();const key=await crypto.subtle.importKey('raw',enc.encode(pass),'PBKDF2',false,['deriveBits']);const salt=new Uint8Array(saltHex.match(/../g).map(h=>parseInt(h,16)));const bits=await crypto.subtle.deriveBits({name:'PBKDF2',salt:salt,iterations:iter||120000,hash:'SHA-256'},key,256);return hexOfH(bits);}
+async function makeCredentialH(phone,pass,uid,name,code){const salt=hexOfH(crypto.getRandomValues(new Uint8Array(16)).buffer);const rec={uid:uid,name:name||'',phone:phone,salt:salt,hash:await pwHashH(pass,salt,120000),iter:120000,updatedAt:Date.now()};if(code)rec.code=code;return rec;}
+async function syncCustCredentialH(phone,pass,uid,name){if(!fbDb||!window.crypto||!crypto.subtle)return;try{await fbDb.ref('habib/customerCredentials/'+phone).set(await makeCredentialH(phone,pass,uid,name));}catch(e){}}
+async function tryCredentialLoginH(phone,pass){
+ if(!fbDb||!window.crypto||!crypto.subtle)return false;
+ try{const snap=await fbDb.ref('habib/customerCredentials/'+phone).once('value');const rec=snap.val();
+  if(!rec||!rec.hash||!rec.salt||!rec.uid)return false;
+  if(await pwHashH(pass,rec.salt,rec.iter||120000)!==rec.hash)return false;
+  localStorage.setItem(LS_CUST,JSON.stringify({name:rec.name||'Customer',phone:phone,uid:rec.uid,email:custEmail(phone),recovered:true}));
+  custEdit=false;renderCust();showToast('Welcome back!');return true;
+ }catch(e){return false;}
+}
+async function custRequestReset(){
+ const phone=document.getElementById('cuPhone').value.trim().replace(/[\s-]/g,''),err=document.getElementById('custErr');
+ if(!/^01[3-9]\d{8}$/.test(phone)){err.textContent='Please enter a valid phone number.';err.classList.add('show');return;}
+ try{if(!fbReady)await fbInit();await fbDb.ref('habib/passwordResetRequests/'+phone).set({phone:phone,name:(getCust()&&getCust().name)||'',at:Date.now(),status:'pending'});
+  err.textContent='';err.classList.remove('show');showToast('Request sent — please get the code from the shop.');
+ }catch(e){err.textContent='Could not send — contact the shop on WhatsApp.';err.classList.add('show');}
+}
+custReset=async function(){
+ const phone=document.getElementById('cuPhone').value.trim().replace(/[\s-]/g,'');
+ const code=(document.getElementById('cuCode').value||'').trim().toUpperCase().replace(/[\s-]/g,'');
+ const pass=document.getElementById('cuPass').value,err=document.getElementById('custErr');
+ if(!phone||!code||!pass){err.textContent='Please enter phone, reset code and a new password.';err.classList.add('show');return;}
+ if(pass.length<6){err.textContent='Password must be at least 6 characters.';err.classList.add('show');return;}
+ try{
+  if(!fbReady)await fbInit();
+  const rsnap=await fbDb.ref('habib/passwordResets/'+phone).once('value');const rrec=rsnap.val();
+  if(!rrec||!rrec.uid||(rrec.expiry&&rrec.expiry<Date.now())){err.textContent='Wrong or expired code — please get a new code from the shop.';err.classList.add('show');return;}
+  const rec=await makeCredentialH(phone,pass,rrec.uid,rrec.name||'',code);
+  await fbDb.ref('habib/customerCredentials/'+phone).set(rec);
+  try{await fbDb.ref('habib/customerCredentials/'+phone+'/code').remove();}catch(e){}
+  localStorage.setItem(LS_CUST,JSON.stringify({name:rrec.name||'Customer',phone:phone,uid:rrec.uid,email:custEmail(phone),recovered:true}));
+  custMode='login';custEdit=false;renderCust();showToast('Password reset — welcome back!');
+ }catch(e){err.textContent='Wrong or expired code — please get a new code from the shop.';err.classList.add('show');}
+};
 const _custSubmitLocal=custSubmit;
 custSubmit=async function(){
   if(!fbValid(fbConfig())) return _custSubmitLocal();
@@ -4339,16 +4414,16 @@ custSubmit=async function(){
       if(!name){err.textContent='Please enter your name.';err.classList.add('show');return;}
       cred=await fbAuth.createUserWithEmailAndPassword(custEmail(phone),pass);
       const accs=getAccounts(); accs[phone]={name,phone,uid:cred.user.uid}; saveAccounts(accs); save(LS_ACCOUNTS,accs);
-      localStorage.setItem(LS_CUST,JSON.stringify({name,phone,uid:cred.user.uid,email:custEmail(phone)}));
+      localStorage.setItem(LS_CUST,JSON.stringify({name,phone,uid:cred.user.uid,email:custEmail(phone)}));syncCustCredentialH(phone,pass,cred.user.uid,name);
       if(fbDb){try{await fbDb.ref('habib/customersByUid/'+cred.user.uid).set({name,phone,email:custEmail(phone),updatedAt:Date.now()});}catch(e){}}
     }else{
       cred=await fbAuth.signInWithEmailAndPassword(custEmail(phone),pass);
       let acc=getAccounts()[phone]||{name:'Customer',phone};
       if(fbDb){try{const snap=await fbDb.ref('habib/customersByUid/'+cred.user.uid).once('value');const d=snap.val();if(d&&d.name)acc={name:d.name,phone:d.phone||phone};}catch(e){}}
-      localStorage.setItem(LS_CUST,JSON.stringify({name:acc.name,phone:acc.phone||phone,uid:cred.user.uid,email:custEmail(phone)}));
+      localStorage.setItem(LS_CUST,JSON.stringify({name:acc.name,phone:acc.phone||phone,uid:cred.user.uid,email:custEmail(phone)}));syncCustCredentialH(phone,pass,cred.user.uid,acc.name);
     }
     custEdit=false; renderCust(); showToast('Welcome!');
-  }catch(e){if(e&&e.code==='auth/network-request-failed')return _custSubmitLocal();err.textContent=(e&&e.code==='auth/email-already-in-use')?'This phone already has an account - log in instead.':'Login failed - check phone/password.';err.classList.add('show');}
+  }catch(e){if(custMode!=='signup'&&await tryCredentialLoginH(phone,pass))return;if(e&&e.code==='auth/network-request-failed')return _custSubmitLocal();err.textContent=(e&&e.code==='auth/email-already-in-use')?'This phone already has an account - log in instead.':'Login failed - check phone/password.';err.classList.add('show');}
 };
 const _custLogoutLocal=custLogout;
 custLogout=function(){if(fbAuth&&fbAuth.currentUser&&!isAdminEmail(fbAuth.currentUser.email))fbAuth.signOut().catch(()=>{});_custLogoutLocal();};
