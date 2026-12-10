@@ -1161,6 +1161,52 @@ html.dark .pred-gift{background:linear-gradient(135deg,rgba(154,52,18,.4),rgba(1
 #adminPanel .arow .mini-btn{min-width:76px;flex:0 0 auto}
 #adminPanel .big-btn,#adminPanel .ghost-btn{min-height:52px;display:flex;align-items:center;justify-content:center}
 #adminPanel .adm-chips button{min-height:42px}
+/* Admin unique premium refresh: X closes only, Log Out lives in drawer foot */
+#adminPanel{background:radial-gradient(520px 300px at 92% -40px,rgba(66,165,245,.34),transparent 62%),radial-gradient(460px 320px at -80px 38%,rgba(30,136,229,.18),transparent 60%),linear-gradient(165deg,#eaf4ff,#f8fcff 46%,#e2efff)}
+html.dark #adminPanel{background:radial-gradient(520px 300px at 92% -40px,rgba(66,165,245,.28),transparent 62%),linear-gradient(165deg,#0f172a,#16263f)}
+#adminPanel .sheet{padding-bottom:40px}
+.adm-top{border-radius:0 0 28px 28px;border:1px solid rgba(147,197,253,.55);border-top:0}
+.adm-x{width:42px;height:42px;flex-basis:42px;background:linear-gradient(145deg,#fff,#dbeafe);color:#1565c0;box-shadow:0 8px 18px rgba(21,101,192,.16),inset 0 1px 0 #fff}
+html.dark .adm-x{background:linear-gradient(145deg,#1e293b,#1e3a5f);color:#93c5fd}
+#adminPanel .adm-sector-title{display:flex;align-items:center;gap:10px;margin:4px 2px 14px}
+#adminPanel .adm-sector-title:before{content:"";width:6px;height:24px;border-radius:999px;background:linear-gradient(180deg,#42a5f5,#1565c0);box-shadow:0 5px 12px rgba(21,101,192,.35)}
+#adminPanel .adm-card,#adminPanel .adm-sector{border:1px solid rgba(147,197,253,.55);background:linear-gradient(165deg,var(--card),rgba(219,234,254,.38));box-shadow:0 14px 32px rgba(21,101,192,.11),inset 0 1px 0 rgba(255,255,255,.75)}
+html.dark #adminPanel .adm-card,html.dark #adminPanel .adm-sector{background:linear-gradient(165deg,var(--card),rgba(30,64,175,.22))}
+.adm-drawer{display:flex;flex-direction:column;padding-bottom:14px}
+.adm-drawer>button,.adm-drawer>h4,.adm-drawer>.drawer-head{flex:0 0 auto}
+.adm-drawer>button{padding:8px 12px}
+.adm-drawer-foot{margin-top:auto;padding:16px 2px 2px;border-top:1px solid var(--border)}
+.adm-drawer .adm-drawer-logout{display:flex;align-items:center;gap:11px;width:100%;text-align:left;border:1px solid rgba(239,68,68,.28);background:linear-gradient(145deg,rgba(254,242,242,.96),rgba(254,226,226,.72));color:#b91c1c;font-weight:900;font-size:14px;padding:11px 14px;border-radius:999px;box-shadow:inset 0 1px 0 #fff,0 8px 18px rgba(185,28,28,.10)}
+html.dark .adm-drawer .adm-drawer-logout{background:linear-gradient(145deg,rgba(127,29,29,.42),rgba(69,10,10,.35));color:#fecaca}
+.adm-logout-ic{width:34px;height:34px;flex:0 0 34px;border-radius:50%;display:grid;place-items:center;background:#fff;color:#dc2626;box-shadow:0 5px 12px rgba(185,28,28,.16)}
+.adm-logout-ic svg{width:18px;height:18px}
+.adm-home-welcome{position:relative;overflow:hidden;padding:20px 18px;border-radius:28px;background:radial-gradient(240px 150px at 92% -30px,rgba(255,255,255,.42),transparent 62%),linear-gradient(135deg,#0d47a1,#1e88e5 58%,#42a5f5)}
+.adm-order-card{position:relative;overflow:hidden;border-radius:28px;min-height:98px}
+.adm-order-card:after{content:"";position:absolute;right:-34px;top:-44px;width:118px;height:118px;border-radius:50%;background:rgba(255,255,255,.16)}
+.adm-order-card:nth-child(2){background:linear-gradient(135deg,#1565c0,#2196f3)}
+.adm-order-card:nth-child(3){background:linear-gradient(135deg,#0d47a1,#42a5f5)}
+.adm-order-card .adm-oc-n{position:relative;z-index:1;min-width:54px;height:54px;border-radius:50%;display:grid;place-items:center;background:rgba(255,255,255,.20);box-shadow:inset 0 1px 0 rgba(255,255,255,.55)}
+/* Bottom pill only on home: never steals taps from full-page/Admin buttons */
+body.view-cart .bnav,body.view-detail .bnav,body.view-checkout .bnav,body.view-account .bnav,body.view-adminlogin .bnav,body.adm-open .bnav{display:none!important}
+#homeView footer{margin-bottom:104px}
+/* Admin clean pattern: one Save at very bottom, side toggles, small trash delete */
+.adm-save-bottom{position:sticky;bottom:10px;z-index:8;margin-top:16px}
+.adm-save-bottom .big-btn{width:100%;min-height:54px;border-radius:999px;box-shadow:0 14px 28px rgba(21,101,192,.30)}
+#adminPanel .adm-del-ic{width:44px;height:44px;min-height:44px;flex:0 0 44px;padding:0;border-radius:50%;display:grid;place-items:center}
+#adminPanel .adm-del-ic svg{width:17px;height:17px}
+.va-card{display:flex;align-items:center;gap:12px}
+.va-card .ai{flex:1;min-width:0}.va-card .ai b{display:block;font-size:15px}.va-card .ai small{display:block;color:var(--muted);font-size:11.5px;margin-top:2px}#adminPanel .adm-del-ic{background:#fee2e2!important;color:#dc2626;box-shadow:none}#admBody{padding-bottom:76px}.adm-drawer-foot{position:sticky;bottom:0;background:linear-gradient(180deg,transparent,var(--sheet-bg) 28%)}
+.va-upload{width:100%;margin-top:10px}
+/* Admin pages clean premium: compact cards, minimal buttons, no clutter */
+#adminPanel .adm-card,#adminPanel .adm-sector{padding:14px;margin-bottom:12px;border-radius:22px}
+#adminPanel .adm-card>h3,#adminPanel .adm-sector>h3{font-size:15px;margin:0 0 8px}
+#adminPanel .sub{font-size:12px;line-height:1.45}
+#adminPanel .adm-field{margin-top:10px}
+#adminPanel .adm-guide{font-size:11px;margin:5px 2px 8px}
+#adminPanel .arow{padding:10px 0}
+#adminPanel .mini-btn{min-height:44px;padding:9px 14px;font-size:13px}
+#adminPanel .ghost-btn{min-height:48px}
+.adm-url-field{display:none!important}
 @media print{body>*{display:none!important}#adminPanel{display:block!important;position:static!important}#adminPanel .sheet{height:auto;max-height:none;overflow:visible;max-width:none}.adm-top,.adm-tabs,.adm-actions,#adminPanel .ghost-btn{display:none!important}}
 
 
@@ -1521,6 +1567,7 @@ html.dark .slide-txt p{color:#b8c7db}
     <button type="button" data-admtab="complaints" onclick="admGo('complaints')"><span class="menu-ic"><img src="https://res.cloudinary.com/ddeyhpd2/image/upload/v1796862847/habib-telecom/svc-replace.jpg" alt=""></span><span class="menu-lb">Complaints</span></button>
     <button type="button" data-admtab="exchange" onclick="admGo('exchange')"><span class="menu-ic"><img src="https://res.cloudinary.com/ddeyhpd2/image/upload/v1796855622/habib-telecom/s21.webp" alt=""></span><span class="menu-lb">Exchange</span></button>
     <button type="button" data-admtab="reviews" onclick="admGo('reviews')"><span class="menu-ic"><img src="https://res.cloudinary.com/ddeyhpd2/image/upload/v1796855592/habib-telecom/c55.webp" alt=""></span><span class="menu-lb">Reviews</span></button>
+    <div class="adm-drawer-foot"><button type="button" class="adm-drawer-logout" id="admLogoutBtn" onclick="admLogout()"><span class="adm-logout-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 21H6a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h3"/><path d="M16 17l5-5-5-5"/><path d="M21 12H9"/></svg></span><span class="menu-lb">Log Out</span></button></div>
   </aside>
   <div class="sheet">
     <div class="adm-top">
@@ -1548,8 +1595,6 @@ html.dark .slide-txt p{color:#b8c7db}
     </div>
     <h3 class="adm-sector-title" id="admSectorTitle">Admin Home</h3>
     <div id="admBody"></div>
-    <button class="ghost-btn" id="admCloseBtn" type="button" onclick="closePanel()">Close Panel</button>
-    <button class="ghost-btn" id="admLogoutBtn" type="button" onclick="admLogout()">Log Out</button>
   </div>
 </div>
 
@@ -1803,7 +1848,7 @@ let uiState = {lang:'en', theme:'light'};const BN = {
 'Exchange available • 7-day replacement':'এক্সচেঞ্জ সুবিধা • 7 দিনের রিপ্লেসমেন্ট','EMI from ':'EMI থেকে ','/mo • 0% EMI up to 12 months':'/মাস • 12 মাস পর্যন্ত 0% EMI',
 'Delivery charge advance required for COD orders.':'COD অর্ডারের জন্য ডেলিভারি চার্জ অগ্রিম দিতে হবে।',
 'Admin Login':'অ্যাডমিন লগইন','Email (Gmail)':'ইমেইল (Gmail)','Password':'পাসওয়ার্ড','Wrong email or password. Try again.':'ভুল ইমেইল বা পাসওয়ার্ড। আবার চেষ্টা করুন।',
-'Log In':'লগ ইন','Cancel':'বাতিল','Admin Panel':'অ্যাডমিন প্যানেল','Products':'পণ্য','Orders':'অর্ডার','Exchange':'এক্সচেঞ্জ','Close Panel':'প্যানেল বন্ধ করুন','Log Out':'লগ আউট',
+'Log In':'লগ ইন','Cancel':'বাতিল','Admin Panel':'অ্যাডমিন প্যানেল','Products':'পণ্য','Orders':'অর্ডার','Exchange':'এক্সচেঞ্জ','Log Out':'লগ আউট',
 'Manage products, offers, orders and shop settings. Changes save in this browser and the storefront updates at once. Design is locked for safety.':'দোকান পরিচালনা করুন। পরিবর্তন এই ব্রাউজারে সংরক্ষিত হয় এবং দোকান সাথে সাথে আপডেট হয়। (ডেমো অ্যাডমিন — পুরো প্যানেল ফাইনাল ভার্সনে আসবে।)',
 'Shop owner only. Sign in with the admin Gmail and password to manage products, offers and orders. No admin account can be created here — customers, please use My Account to log in.':'শুধু দোকানের মালিকের জন্য। পণ্য, অফার ও অর্ডার পরিচালনা করতে অ্যাডমিন Gmail ও পাসওয়ার্ড দিয়ে লগ ইন করুন। এখানে অ্যাডমিন অ্যাকাউন্ট তৈরি করা যায় না — গ্রাহকরা My Account দিয়ে লগ ইন করুন।',
 'Saved — the storefront now shows the new price.':'সংরক্ষিত — দোকানে এখন নতুন দাম দেখাবে।','Saved — the offer tiles now follow these switches.':'সংরক্ষিত — অফার টাইল এখন এই সুইচ অনুযায়ী দেখাবে।',
@@ -2770,12 +2815,12 @@ window.__bnav = { go: bnavGo };
 function admSessionEmail(){ try{ const em=sessionStorage.getItem('habib_admin_email')||localStorage.getItem('habib_admin_email')||''; if(em && typeof isAdminEmail==='function' && isAdminEmail(em)) return em; }catch(e){} if(typeof fbAuth!=='undefined' && fbAuth && fbAuth.currentUser && typeof isAdminEmail==='function' && isAdminEmail(fbAuth.currentUser.email)) return fbAuth.currentUser.email; return ''; }
 function openLogin(){ if (admSessionEmail()){ openPanel(); return; } if (currentView === 'adminlogin') return; showView('adminlogin', null, true); }
 function closeLogin(){ goBack(); }
-function openPanel(){ renderAdmin(); document.getElementById('adminPanel').classList.add('open'); try{sessionStorage.setItem('habib_adm_state',JSON.stringify({open:true,tab:admTab}));}catch(e){} }
-function closePanel(){ document.body.classList.remove('adm-menu-open'); const h=document.getElementById('admHamb'); if(h)h.setAttribute('aria-expanded','false'); document.getElementById('adminPanel').classList.remove('open'); try{sessionStorage.removeItem('habib_adm_state');}catch(e){} if (currentView === 'adminlogin'){ viewStack=[]; showView('home'); } }
+function openPanel(){ renderAdmin(); document.body.classList.add('adm-open'); document.getElementById('adminPanel').classList.add('open'); try{sessionStorage.setItem('habib_adm_state',JSON.stringify({open:true,tab:admTab}));}catch(e){} }
+function closePanel(){ document.body.classList.remove('adm-menu-open','adm-open'); const h=document.getElementById('admHamb'); if(h)h.setAttribute('aria-expanded','false'); document.getElementById('adminPanel').classList.remove('open'); try{sessionStorage.removeItem('habib_adm_state');}catch(e){} if (currentView === 'adminlogin'){ viewStack=[]; showView('home'); } }
 async function admLogout(){ try{sessionStorage.removeItem('habib_admin_email');localStorage.removeItem('habib_admin_email');}catch(e){} try{ if(typeof fbAuth!=='undefined' && fbAuth && fbAuth.currentUser && isAdminEmail(fbAuth.currentUser.email)) await fbAuth.signOut(); }catch(e){} admTab='home'; closePanel(); showToast('Logged out'); }
 function toggleAdmMenu(){ document.body.classList.toggle('adm-menu-open'); const b=document.getElementById('admHamb'); if(b)b.setAttribute('aria-expanded',document.body.classList.contains('adm-menu-open')); }
 function closeAdmMenu(){ document.body.classList.remove('adm-menu-open'); }
-function admGo(tab){ admTab=tab; closeAdmMenu(); renderAdmin(); try{sessionStorage.setItem('habib_adm_state',JSON.stringify({open:true,tab:admTab}));}catch(e){} const sh=document.querySelector('#adminPanel .sheet'); if(sh)sh.scrollTop=0; }
+function admGo(tab){ if(tab==='videoad')admVaDraft=null; admTab=tab; closeAdmMenu(); renderAdmin(); try{sessionStorage.setItem('habib_adm_state',JSON.stringify({open:true,tab:admTab}));}catch(e){} const sh=document.querySelector('#adminPanel .sheet'); if(sh)sh.scrollTop=0; }
 document.getElementById('loginForm').addEventListener('submit', async e => {
   e.preventDefault();
   const em = document.getElementById('admEmail').value.trim();
@@ -2950,6 +2995,7 @@ function votePred(choice){
 }
 function admSwitch(id,on,label){return '<div class="arow"><div class="ai"><b>'+label+'</b></div><button type="button" class="switch-btn" role="switch" aria-checked="'+on+'" id="'+id+'"><span class="sw-track"><span class="sw-knob"></span></span><span>'+(on?'On':'Off')+'</span></button></div>';}
 function admGuide(t){return '<p class="adm-guide">Image: '+t+'</p>';}
+function admUrlField(id,label,val){return '<div class="adm-field adm-url-field"><label>'+label+'</label><input id="'+id+'" type="text" value="'+esc(val)+'"></div>';}
 function admField(id,label,val){return '<div class="adm-field"><label>'+label+'</label><input id="'+id+'" type="text" value="'+esc(val)+'"></div>';}
 function admPassField(id,label,auto){return '<div class="adm-field"><label>'+label+'</label><input id="'+id+'" type="password" autocomplete="'+auto+'" value=""></div>';}
 function renderAdmSponsor(body){
@@ -2964,10 +3010,10 @@ function renderAdmSponsor(body){
     admSwitch('spOn'+i,x.active!==false,'Show this poster')+
     admField('spTitle'+i,'Event title',x.title)+admField('spSub'+i,'Subtitle',x.sub)+
     admField('spDate'+i,'Date / season',x.date)+admField('spLink'+i,'CTA link',x.link)+
-    admField('spImg'+i,'Image URL',x.img)+admGuide('PNG/JPG • 1200×600 px wide poster')+
+    admUrlField('spImg'+i,'Image URL',x.img)+admGuide('PNG/JPG • 1200×600 px wide poster')+
     '<div class="adm-actions"><button class="mini-btn" type="button" data-sp-up="'+i+'">Upload image</button>'+
-    (slides.length>1?'<button class="mini-btn danger" type="button" data-sp-del="'+i+'">Delete poster</button>':'')+'</div></div>').join('')+
-   '<div class="adm-actions"><button class="mini-btn" type="button" id="spSave">Save banner frame</button>'+
+    (slides.length>1?'<button class="mini-btn danger adm-del-ic" type="button" data-sp-del="'+i+'"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16"/><path d="M9 7V5a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2"/><path d="M6 7l1 13a1 1 0 0 0 1 1h8a1 1 0 0 0 1-1l1-13"/></svg></button>':'')+'</div></div>').join('')+
+   '<div class="adm-actions"><span class="adm-save-bottom" style="display:block"><button class="mini-btn" type="button" id="spSave">Save</button></span>'+
    (slides.length<3?'<button class="mini-btn" type="button" id="spAdd">Add poster (max 3)</button>':'')+'</div><div class="saved" id="admSaved">Saved.</div>';
   bindChips(body);
   const collect=()=>{ sponsor.mode=document.getElementById('bnMode').dataset.val; sponsor.enabled=sponsor.mode!=='off';
@@ -2998,7 +3044,7 @@ function renderAdmPred(body){
    '<button type="button" class="'+(!pred.correct?'on':'')+'" data-v="">Not decided</button>'+
    '<button type="button" class="'+(pred.correct===pred.opt1?'on':'')+'" data-v="'+esc(pred.opt1)+'">'+esc(pred.opt1)+'</button>'+
    '<button type="button" class="'+(pred.correct===pred.opt2?'on':'')+'" data-v="'+esc(pred.opt2)+'">'+esc(pred.opt2)+'</button></div></div>'+
-   '<div class="adm-actions"><button class="mini-btn" type="button" id="prSave">Save prediction</button><button class="mini-btn" type="button" id="prExport">Export voters CSV</button></div>'+
+   '<div class="adm-actions"><button class="mini-btn" type="button" id="prSave">Save</button><button class="mini-btn" type="button" id="prExport">Export voters CSV</button></div>'+
    '<div class="saved" id="admSaved">Saved.</div></div>'+
    '<div class="adm-sector lottery-card"><h3>Gift lottery draw</h3><p class="sub">Close voting, set the correct answer, then draw one winner randomly from the correct voters.</p>'+
    '<div class="adm-stats"><div class="adm-stat"><small>Correct voters</small><b>'+elig.length+'</b><span>'+(pred.correct?'voted '+esc(pred.correct):'set correct answer first')+'</span></div>'+
@@ -3011,12 +3057,12 @@ function renderAdmPred(body){
    admSwitch('wpOn'+i,po.active!==false&&po.enabled!==false,'Show this winner poster')+
    admField('wpTitle'+i,'Poster title',po.title||'Prediction Winner')+admField('wpName'+i,'Winner name',i===0?winnerPosterData().name:(po.name||''))+
    admField('wpGift'+i,'Gift won',i===0?winnerPosterData().gift:(po.gift||''))+admField('wpMsg'+i,'Congratulations message',po.message||'')+
-   admField('wpPhoto'+i,'Winner photo URL',po.photo||'')+admGuide('PNG/JPG • 1200×600 px wide poster, winner on right side')+
+   admUrlField('wpPhoto'+i,'Winner photo URL',po.photo||'')+admGuide('PNG/JPG • 1200×600 px wide poster, winner on right side')+
    (po.photo?'<img class="adm-poster-prev" src="'+esc(po.photo)+'" alt="Winner photo preview">':'')+
    '<div class="adm-actions"><button class="mini-btn" type="button" data-wp-up="'+i+'">Upload winner photo</button>'+
    (i===0?'<button class="mini-btn" type="button" id="wpUseWinner" '+(pred.winner?'':'disabled style="opacity:.45"')+'>Use lottery winner</button>':'')+
-   (winnerPosters().length>1?'<button class="mini-btn danger" type="button" data-wp-del="'+i+'">Delete poster</button>':'')+'</div></div>').join('')+
-   '<div class="adm-actions"><button class="mini-btn" type="button" id="wpSave">Save winner posters</button>'+
+   (winnerPosters().length>1?'<button class="mini-btn danger adm-del-ic" type="button" data-wp-del="'+i+'"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16"/><path d="M9 7V5a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2"/><path d="M6 7l1 13a1 1 0 0 0 1 1h8a1 1 0 0 0 1-1l1-13"/></svg></button>':'')+'</div></div>').join('')+
+   '<div class="adm-actions"><span class="adm-save-bottom" style="display:block"><button class="mini-btn" type="button" id="wpSave">Save</button></span>'+
    (winnerPosters().length<3?'<button class="mini-btn" type="button" id="wpAdd">Add poster (max 3)</button>':'')+'</div>'+
    '<div class="adm-sector"><h3>Voters report</h3><p class="sub"><b>'+total+' votes</b> • '+esc(pred.opt1)+': '+c1+' ('+(total?Math.round(c1/total*100):0)+'%) • '+esc(pred.opt2)+': '+(total-c1)+' ('+(total?100-Math.round(c1/total*100):0)+'%)</p>'+
    (votes.length?votes.map(v=>'<div class="arow"><div class="ai"><b>'+esc(v.name)+' • '+esc(v.choice)+'</b><small>'+esc(v.phone)+' • '+esc((v.time||'').slice(0,16).replace('T',' '))+'</small></div></div>').join(''):'<p class="sub">No votes yet.</p>')+'</div>';
@@ -3198,30 +3244,27 @@ function adGo(i){
   setTimeout(()=>{ cur.pause(); adSwitching=false; preloadNextAd(); },1300);
 }
 function adNext(d){ const n=adList().length; if(n) adGo(((adIdx+d)%n+n)%n); }
+let admVaDraft=null;
 function renderAdmVideoAd(body){
-  body.innerHTML=admSwitch('vaOn',videoAd.enabled,'Video ad section (direct MP4 playlist)')+
-   videoAd.ads.map((a,i)=>'<div class="arow"><div class="ai"><b>'+esc(a.title)+'</b><small>'+esc(a.src||'')+'</small></div>'+
-    '<button type="button" class="mini-btn" data-va-tog="'+i+'">'+(a.enabled?'On':'Off')+'</button>'+
-    '<button type="button" class="mini-btn" data-va-up="'+i+'">↑</button>'+
-    '<button type="button" class="mini-btn" data-va-del="'+i+'">Delete</button></div>'+
-    admGuide('Video: MP4 • 854×480 or 1280×720 px, short ad')+'<button class="mini-btn" type="button" data-va-upload="'+i+'">Upload video from gallery</button>'+admField('vaSrc'+i,'MP4 video URL (auto after upload)',a.src||'')).join('')+
-   '<button class="mini-btn" type="button" id="vaSave">Save video URLs</button>'+
-   admField('vaTitle','New ad title','')+admGuide('Video: MP4 • 854×480 or 1280×720 px, short ad')+'<button class="mini-btn" type="button" id="vaNewUpload">Upload new video from gallery</button>'+admField('vaNewSrc','New ad MP4 URL (auto after upload)','')+
-   '<button class="mini-btn" type="button" id="vaAdd">Add ad</button><div class="saved" id="admSaved">Saved.</div>';
-  body.querySelectorAll('[data-va-upload]').forEach(b=>b.addEventListener('click',()=>{const i=+b.dataset.vaUpload;admUploadVideo(u=>{videoAd.ads[i].src=u;delete videoAd.ads[i].yt;save(LS_VIDEOAD,videoAd);renderVideoAd();renderAdmin();});}));
-  document.getElementById('vaNewUpload').addEventListener('click',()=>admUploadVideo(u=>{document.getElementById('vaNewSrc').value=u;}));
-  document.getElementById('vaOn').addEventListener('click',()=>{videoAd.enabled=!videoAd.enabled;save(LS_VIDEOAD,videoAd);renderVideoAd();renderAdmin();});
-  body.querySelectorAll('[data-va-tog]').forEach(b=>b.addEventListener('click',()=>{const a=videoAd.ads[+b.dataset.vaTog];a.enabled=!a.enabled;save(LS_VIDEOAD,videoAd);renderVideoAd();renderAdmin();}));
-  body.querySelectorAll('[data-va-del]').forEach(b=>b.addEventListener('click',()=>{videoAd.ads.splice(+b.dataset.vaDel,1);save(LS_VIDEOAD,videoAd);renderVideoAd();renderAdmin();}));
-  body.querySelectorAll('[data-va-up]').forEach(b=>b.addEventListener('click',()=>{const i=+b.dataset.vaUp;if(i>0){const t=videoAd.ads[i-1];videoAd.ads[i-1]=videoAd.ads[i];videoAd.ads[i]=t;save(LS_VIDEOAD,videoAd);renderVideoAd();renderAdmin();}}));
+  if(!admVaDraft) admVaDraft=JSON.parse(JSON.stringify(videoAd));
+  const d=admVaDraft;
+  const trash='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16"/><path d="M9 7V5a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2"/><path d="M6 7l1 13a1 1 0 0 0 1 1h8a1 1 0 0 0 1-1l1-13"/></svg>';
+  body.innerHTML='<div class="adm-sector">'+admSwitch('vaOn',d.enabled,'Video ads on website')+'</div>'+
+   d.ads.map((a,i)=>'<div class="adm-sector"><div class="va-card"><div class="ai"><b>Video '+(i+1)+'</b><small>'+(a.src?'Video added':'No video yet')+'</small></div>'+
+    '<button type="button" class="switch-btn" role="switch" aria-checked="'+!!a.enabled+'" data-va-tog="'+i+'"><span class="sw-track"><span class="sw-knob"></span></span><span>'+(a.enabled?'On':'Off')+'</span></button>'+
+    '<button type="button" class="mini-btn danger adm-del-ic" data-va-del="'+i+'" aria-label="Delete video '+(i+1)+'">'+trash+'</button></div>'+
+    '<p class="adm-guide">Video: MP4 • 854×480 or 1280×720 px, short ad</p>'+
+    '<button class="mini-btn va-upload" type="button" data-va-upload="'+i+'">Upload video from gallery</button></div>').join('')+
+   '<button class="ghost-btn" type="button" id="vaNewUpload">+ Add video from gallery</button>'+
+   '<div class="adm-save-bottom"><button class="big-btn" type="button" id="vaSave">Save</button></div><div class="saved" id="admSaved">Saved — website updated.</div>';
+  body.querySelectorAll('[data-va-upload]').forEach(b=>b.addEventListener('click',()=>{const i=+b.dataset.vaUpload;admUploadVideo(u=>{d.ads[i].src=u;delete d.ads[i].yt;renderAdmin();showToast('Video ready — tap Save');});}));
+  document.getElementById('vaNewUpload').addEventListener('click',()=>admUploadVideo(u=>{d.ads.push({title:'Video '+(d.ads.length+1),enabled:true,src:u});renderAdmin();showToast('Video added — tap Save');}));
+  document.getElementById('vaOn').addEventListener('click',()=>{d.enabled=!d.enabled;renderAdmin();});
+  body.querySelectorAll('[data-va-tog]').forEach(b=>b.addEventListener('click',()=>{const a=d.ads[+b.dataset.vaTog];a.enabled=!a.enabled;renderAdmin();}));
+  body.querySelectorAll('[data-va-del]').forEach(b=>b.addEventListener('click',()=>{d.ads.splice(+b.dataset.vaDel,1);renderAdmin();}));
   document.getElementById('vaSave').addEventListener('click',()=>{
-    videoAd.ads.forEach((a,i)=>{ const v=document.getElementById('vaSrc'+i).value.trim(); if(v){ a.src=v; delete a.yt; } });
-    save(LS_VIDEOAD,videoAd); renderVideoAd(); renderAdmin();
-  });
-  document.getElementById('vaAdd').addEventListener('click',()=>{
-    const t=document.getElementById('vaTitle').value.trim(), src=document.getElementById('vaNewSrc').value.trim();
-    if(!t||!src) return;
-    videoAd.ads.push({title:t,enabled:true,src}); save(LS_VIDEOAD,videoAd); renderVideoAd(); renderAdmin();
+    videoAd=JSON.parse(JSON.stringify(d)); admVaDraft=null;
+    save(LS_VIDEOAD,videoAd); renderVideoAd(); renderAdmin(); showToast('Saved — website updated');
   });
 }
 /* ---------- customer account: signup + login (localStorage) ---------- */
@@ -3449,7 +3492,7 @@ function renderAdmProducts(body){
    '<div class="adm-grid2">'+admField('apPrice','Price (৳)',p.price)+admField('apOld','Old price (৳)',p.old)+'</div>'+
    '<div class="adm-field"><label>Type</label>'+admChips('apCond',[['new','New Phone'],['used','Used Phone'],['accessory','Accessory']],p.cond)+'</div>'+
    '<div class="adm-grid2">'+admField('apStock','Stock / Grade',p.stock)+admField('apQty','Stock quantity',p.qty??'')+'</div>'+
-   admField('apImg','Main photo URL',p.img)+admGuide('PNG/JPG • 800×800 px square')+'<button class="mini-btn" type="button" id="apUpload">Upload main photo</button>'+admGuide('Gallery photos: PNG/JPG • 800×800 px square each')+
+   admUrlField('apImg','Main photo URL',p.img)+admGuide('PNG/JPG • 800×800 px square')+'<button class="mini-btn" type="button" id="apUpload">Upload main photo</button>'+admGuide('Gallery photos: PNG/JPG • 800×800 px square each')+
    admArea('apGal','Gallery photo URLs (one per line)',(p.gal||[]).join('\n'))+'<button class="mini-btn" type="button" id="apGalUpload">Upload gallery photo</button>'+
    admField('apColors','Colours (comma separated)',(p.colors||[]).join(', '))+
    admField('apVariants','RAM/Storage variants (comma separated)',(p.variants&&p.variants.length?p.variants:[ramOf(p)]).filter(Boolean).join(', '))+
@@ -3461,7 +3504,7 @@ function renderAdmProducts(body){
    '<button class="big-btn" type="button" id="apSave">'+(admEditId?'Save product':'Add product')+'</button>'+(admEditId?'<button class="ghost-btn" type="button" id="apCancel">Cancel edit</button>':'')+
    '<div class="saved" id="admSaved">Saved — storefront updated.</div></div>'+
    '<h3 class="adm-h">All products ('+products.length+')</h3>'+
-   products.map(x=>'<div class="arow"><img src="'+esc(x.img)+'" alt=""><div class="ai"><b>'+esc(x.name)+'</b><small>'+esc(x.brandName)+' • '+esc(x.cond)+' • '+fmt(x.price)+' • '+esc(x.stock)+'</small></div><button class="mini-btn" type="button" data-apedit="'+x.id+'">Edit</button><button class="mini-btn danger" type="button" data-apdel="'+x.id+'">Delete</button></div>').join('');
+   products.map(x=>'<div class="arow"><img src="'+esc(x.img)+'" alt=""><div class="ai"><b>'+esc(x.name)+'</b><small>'+esc(x.brandName)+' • '+esc(x.cond)+' • '+fmt(x.price)+' • '+esc(x.stock)+'</small></div><button class="mini-btn" type="button" data-apedit="'+x.id+'">Edit</button><button class="mini-btn danger adm-del-ic" type="button" data-apdel="'+x.id+'"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16"/><path d="M9 7V5a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2"/><path d="M6 7l1 13a1 1 0 0 0 1 1h8a1 1 0 0 0 1-1l1-13"/></svg></button></div>').join('');
   bindChips(body);
   let best=!!p.best; const bs=document.getElementById('apBest'); bs.addEventListener('click',()=>{best=!best;bs.setAttribute('aria-checked',best);bs.querySelector('span:last-child').textContent=best?'On':'Off';});
   document.getElementById('apUpload').addEventListener('click',()=>admUpload(u=>{document.getElementById('apImg').value=u;}));
@@ -3482,10 +3525,10 @@ function renderAdmProducts(body){
 }
 function renderAdmCats(body){
   body.innerHTML='<p class="sub">Category name, photo and which products it opens. Design stays locked.</p>'+
-   shopCats.map((c,i)=>'<div class="adm-card"><div class="arow"><img src="'+esc(c.img)+'" alt=""><div class="ai"><b>'+esc(c.name)+'</b><small>Opens: '+esc(c.filter)+'</small></div><button class="mini-btn" type="button" data-cat-tog="'+i+'">'+(c.active?'On':'Off')+'</button><button class="mini-btn danger" type="button" data-cat-del="'+i+'">Delete</button></div>'+
-   admField('catName'+i,'Category name',c.name)+admField('catImg'+i,'Photo URL',c.img)+admGuide('PNG/JPG • 800×800 px square')+'<button class="mini-btn" type="button" data-cat-up="'+i+'">Upload photo</button>'+
+   shopCats.map((c,i)=>'<div class="adm-card"><div class="arow"><img src="'+esc(c.img)+'" alt=""><div class="ai"><b>'+esc(c.name)+'</b><small>Opens: '+esc(c.filter)+'</small></div><button class="mini-btn" type="button" data-cat-tog="'+i+'">'+(c.active?'On':'Off')+'</button><button class="mini-btn danger adm-del-ic" type="button" data-cat-del="'+i+'"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16"/><path d="M9 7V5a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2"/><path d="M6 7l1 13a1 1 0 0 0 1 1h8a1 1 0 0 0 1-1l1-13"/></svg></button></div>'+
+   admField('catName'+i,'Category name',c.name)+admUrlField('catImg'+i,'Photo URL',c.img)+admGuide('PNG/JPG • 800×800 px square')+'<button class="mini-btn" type="button" data-cat-up="'+i+'">Upload photo</button>'+
    '<div class="adm-field"><label>Opens</label>'+admChips('catFilter'+i,[['all','All'],['new','New'],['used','Used'],['accessory','Accessories']],c.filter)+'</div></div>').join('')+
-   '<button class="big-btn" type="button" id="catSave">Save categories</button><button class="ghost-btn" type="button" id="catAdd">Add category</button><div class="saved" id="admSaved">Saved.</div>';
+   '<span class="adm-save-bottom" style="display:block"><button class="big-btn" type="button" id="catSave">Save</button></span><button class="ghost-btn" type="button" id="catAdd">Add category</button><div class="saved" id="admSaved">Saved.</div>';
   bindChips(body);
   body.querySelectorAll('[data-cat-tog]').forEach(b=>b.addEventListener('click',()=>{const c=shopCats[+b.dataset.catTog];c.active=!c.active;save(LS_CATS,shopCats);renderCats();renderAdmin();}));
   body.querySelectorAll('[data-cat-del]').forEach(b=>b.addEventListener('click',()=>{shopCats.splice(+b.dataset.catDel,1);save(LS_CATS,shopCats);renderCats();renderAdmin();}));
@@ -3495,9 +3538,9 @@ function renderAdmCats(body){
 }
 function renderAdmBanners(body){
   body.innerHTML='<p class="sub">Top hero carousel posters (3 or more). Add, edit, on/off or delete slides. Photo + text only — layout locked.</p>'+
-   shopBanners.map((b,i)=>'<div class="adm-card"><div class="arow"><img src="'+esc(b.img)+'" alt=""><div class="ai"><b>'+esc(b.title)+'</b></div><button class="mini-btn" type="button" data-bn-tog="'+i+'">'+(b.active?'On':'Off')+'</button><button class="mini-btn danger" type="button" data-bn-del="'+i+'">Delete</button></div>'+
-   admField('bnKick'+i,'Small top text',b.kick)+admField('bnTitle'+i,'Title',b.title)+admArea('bnSub'+i,'Subtitle',b.sub)+admField('bnCta'+i,'Button text',b.cta||'Shop Now')+admField('bnImg'+i,'Photo URL',b.img)+admGuide('PNG/JPG • 1200×600 px wide poster')+'<button class="mini-btn" type="button" data-bn-up="'+i+'">Upload photo</button></div>').join('')+
-   '<button class="big-btn" type="button" id="bnSave">Save banners</button><button class="ghost-btn" type="button" id="bnAdd">Add banner</button><div class="saved" id="admSaved">Saved.</div>';
+   shopBanners.map((b,i)=>'<div class="adm-card"><div class="arow"><img src="'+esc(b.img)+'" alt=""><div class="ai"><b>'+esc(b.title)+'</b></div><button class="mini-btn" type="button" data-bn-tog="'+i+'">'+(b.active?'On':'Off')+'</button><button class="mini-btn danger adm-del-ic" type="button" data-bn-del="'+i+'"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16"/><path d="M9 7V5a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2"/><path d="M6 7l1 13a1 1 0 0 0 1 1h8a1 1 0 0 0 1-1l1-13"/></svg></button></div>'+
+   admField('bnKick'+i,'Small top text',b.kick)+admField('bnTitle'+i,'Title',b.title)+admArea('bnSub'+i,'Subtitle',b.sub)+admField('bnCta'+i,'Button text',b.cta||'Shop Now')+admUrlField('bnImg'+i,'Photo URL',b.img)+admGuide('PNG/JPG • 1200×600 px wide poster')+'<button class="mini-btn" type="button" data-bn-up="'+i+'">Upload photo</button></div>').join('')+
+   '<span class="adm-save-bottom" style="display:block"><button class="big-btn" type="button" id="bnSave">Save</button></span><button class="ghost-btn" type="button" id="bnAdd">Add banner</button><div class="saved" id="admSaved">Saved.</div>';
   body.querySelectorAll('[data-bn-tog]').forEach(b=>b.addEventListener('click',()=>{const x=shopBanners[+b.dataset.bnTog];x.active=!x.active;save(LS_BANNERS,shopBanners);renderCarousel();renderAdmin();}));
   body.querySelectorAll('[data-bn-del]').forEach(b=>b.addEventListener('click',()=>{shopBanners.splice(+b.dataset.bnDel,1);save(LS_BANNERS,shopBanners);renderCarousel();renderAdmin();}));
   body.querySelectorAll('[data-bn-up]').forEach(b=>b.addEventListener('click',()=>admUpload(u=>{document.getElementById('bnImg'+b.dataset.bnUp).value=u;})));
@@ -3505,11 +3548,11 @@ function renderAdmBanners(body){
   document.getElementById('bnSave').addEventListener('click',()=>{shopBanners.forEach((b,i)=>{b.kick=document.getElementById('bnKick'+i).value;b.title=document.getElementById('bnTitle'+i).value;b.sub=document.getElementById('bnSub'+i).value;b.cta=document.getElementById('bnCta'+i).value;b.img=document.getElementById('bnImg'+i).value;});save(LS_BANNERS,shopBanners);renderCarousel();admSaved(body);});
 }
 function renderAdmOffers(body){
-  body.innerHTML=tiles.map((o,i)=>'<div class="adm-card"><div class="arow"><div class="ai"><b>'+esc(o.title)+'</b><small>'+esc(o.tag)+'</small></div><button class="mini-btn" type="button" data-of-tog="'+i+'">'+(o.active?'On':'Off')+'</button><button class="mini-btn danger" type="button" data-of-del="'+i+'">Delete</button></div>'+
+  body.innerHTML=tiles.map((o,i)=>'<div class="adm-card"><div class="arow"><div class="ai"><b>'+esc(o.title)+'</b><small>'+esc(o.tag)+'</small></div><button class="mini-btn" type="button" data-of-tog="'+i+'">'+(o.active?'On':'Off')+'</button><button class="mini-btn danger adm-del-ic" type="button" data-of-del="'+i+'"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16"/><path d="M9 7V5a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2"/><path d="M6 7l1 13a1 1 0 0 0 1 1h8a1 1 0 0 0 1-1l1-13"/></svg></button></div>'+
    admField('ofTag'+i,'Tag (e.g. -20%)',o.tag)+admField('ofTitle'+i,'Title',o.title)+admField('ofSub'+i,'Subtitle',o.sub)+
    admField('ofBrand'+i,'Opens brand key (blank = none)',o.filter&&o.filter.brand||'')+
    '<div class="adm-field"><label>Opens type</label>'+admChips('ofCond'+i,[['all','All'],['new','New'],['used','Used'],['accessory','Accessories']],o.filter&&o.filter.cond||'all')+'</div></div>').join('')+
-   '<button class="big-btn" type="button" id="ofSave">Save offers</button><button class="ghost-btn" type="button" id="ofAdd">Add offer</button><div class="saved" id="admSaved">Saved.</div>';
+   '<span class="adm-save-bottom" style="display:block"><button class="big-btn" type="button" id="ofSave">Save</button></span><button class="ghost-btn" type="button" id="ofAdd">Add offer</button><div class="saved" id="admSaved">Saved.</div>';
   bindChips(body);
   body.querySelectorAll('[data-of-tog]').forEach(b=>b.addEventListener('click',()=>{const o=tiles[+b.dataset.ofTog];o.active=!o.active;save(LS_OFFERS,tiles);renderTiles();renderAdmin();}));
   body.querySelectorAll('[data-of-del]').forEach(b=>b.addEventListener('click',()=>{tiles.splice(+b.dataset.ofDel,1);save(LS_OFFERS,tiles);renderTiles();renderAdmin();}));
@@ -3519,8 +3562,8 @@ function renderAdmOffers(body){
 function renderAdmServices(body){
   body.innerHTML='<p class="sub">Service title, text and photo. Card design locked.</p>'+
    shopServices.map((s,i)=>'<div class="adm-card"><div class="arow"><img src="'+esc(s.img)+'" alt=""><div class="ai"><b>'+esc(s.title)+'</b></div><button class="mini-btn" type="button" data-sv-tog="'+i+'">'+(s.active?'On':'Off')+'</button></div>'+
-   admField('svTitle'+i,'Title',s.title)+admField('svSub'+i,'Text',s.sub)+admField('svImg'+i,'Photo URL',s.img)+admGuide('PNG/JPG • 800×600 px')+'<button class="mini-btn" type="button" data-sv-up="'+i+'">Upload photo</button></div>').join('')+
-   '<button class="big-btn" type="button" id="svSave">Save services</button><div class="saved" id="admSaved">Saved.</div>';
+   admField('svTitle'+i,'Title',s.title)+admField('svSub'+i,'Text',s.sub)+admUrlField('svImg'+i,'Photo URL',s.img)+admGuide('PNG/JPG • 800×600 px')+'<button class="mini-btn" type="button" data-sv-up="'+i+'">Upload photo</button></div>').join('')+
+   '<span class="adm-save-bottom" style="display:block"><button class="big-btn" type="button" id="svSave">Save</button></span><div class="saved" id="admSaved">Saved.</div>';
   body.querySelectorAll('[data-sv-tog]').forEach(b=>b.addEventListener('click',()=>{const s=shopServices[+b.dataset.svTog];s.active=!s.active;save(LS_SERVICES,shopServices);renderServices();renderAdmin();}));
   body.querySelectorAll('[data-sv-up]').forEach(b=>b.addEventListener('click',()=>admUpload(u=>{document.getElementById('svImg'+b.dataset.svUp).value=u;})));
   document.getElementById('svSave').addEventListener('click',()=>{shopServices.forEach((s,i)=>{s.title=document.getElementById('svTitle'+i).value;s.sub=document.getElementById('svSub'+i).value;s.img=document.getElementById('svImg'+i).value;});save(LS_SERVICES,shopServices);renderServices();admSaved(body);});
@@ -3532,7 +3575,7 @@ function renderAdmShop(body){
    admField('stWhatsapp','WhatsApp number (8801...)',s.whatsapp)+admField('stFacebook','Facebook page link',s.facebook)+'</div>'+
    '<div class="adm-card"><h3>Payment numbers (Send Money)</h3>'+admField('stBkash','bKash number',s.bkash)+admField('stNagad','Nagad number',s.nagad)+admField('stRocket','Rocket number',s.rocket)+'</div>'+
    '<div class="adm-card"><h3>Delivery charges</h3><div class="adm-grid2">'+admField('stDelDhaka','Inside Dhaka (৳)',s.delDhaka)+admField('stDelOutside','Outside Dhaka (৳)',s.delOutside)+'</div>'+admField('stFreeOver','FREE delivery over (৳)',s.freeOver)+'</div>'+
-   '<button class="big-btn" type="button" id="stSave">Save shop settings</button><div class="saved" id="admSaved">Saved — shop updated everywhere.</div>'+
+   '<span class="adm-save-bottom" style="display:block"><button class="big-btn" type="button" id="stSave">Save</button></span><div class="saved" id="admSaved">Saved — shop updated everywhere.</div>'+
    '<div class="adm-card"><h3>Admin login emails</h3><p class="sub">Only these emails can open admin. Admin accounts are created only in Firebase Console Authentication by the owner — never on this website. Handover: add the client email here, create that user in Firebase Console, then remove the old email. The last admin email cannot be removed.</p>'+
    getAdminEmails().map(e=>'<div class="arow"><div class="ai"><b>'+esc(e)+'</b></div><button class="mini-btn danger" type="button" data-adm-email-del="'+esc(e)+'">Remove</button></div>').join('')+
    admField('stNewAdminEmail','New admin email (Gmail)','')+'<button class="mini-btn" type="button" id="stAddAdminEmail">Add admin email</button><div class="saved" id="admEmailSaved">Saved — admin emails updated.</div></div>'+
