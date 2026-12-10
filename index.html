@@ -935,7 +935,12 @@ html.dark .toast{background:linear-gradient(160deg,rgba(30,41,59,.96),rgba(30,64
 .toast .toast-ic{flex:0 0 26px;width:26px;height:26px;border-radius:50%;display:grid;place-items:center;background:linear-gradient(135deg,#42A5F5,#1565C0);color:#fff;box-shadow:0 5px 12px rgba(21,101,192,.4),inset 0 1px 0 rgba(255,255,255,.6)}
 .toast .toast-ic svg{width:15px;height:15px}
 /* sponsor banner + prediction */
-.sponsor{position:relative;border-radius:26px;overflow:hidden;aspect-ratio:2/1;min-height:168px;background:linear-gradient(120deg,#0b3c6c,#1565C0 55%,#42A5F5);color:#fff;box-shadow:0 18px 18px rgba(21,101,192,.30),inset 0 1px 0 rgba(255,255,255,.5);display:flex}
+.sponsor{position:relative;border-radius:26px;overflow:hidden;aspect-ratio:2/1;min-height:168px;background:linear-gradient(120deg,#0b3c6c,#1565C0 55%,#42A5F5);color:#fff;box-shadow:0 18px 18px rgba(21,101,192,.30),inset 0 1px 0 rgba(255,255,255,.5)}
+.banner-track{display:flex;height:100%;transition:transform .65s cubic-bezier(.22,1,.36,1)}
+.banner-slide{position:relative;flex:0 0 100%;min-width:100%;height:100%;display:flex;overflow:hidden}
+.banner-dots{position:absolute;left:0;right:0;bottom:8px;display:flex;gap:6px;justify-content:center;z-index:3}
+.banner-dots button{width:8px;height:8px;border-radius:999px;border:0;padding:0;background:rgba(255,255,255,.5);box-shadow:0 1px 4px rgba(0,0,0,.35)}
+.banner-dots button.on{width:20px;background:#fff}
 .sponsor-img{position:absolute;right:0;top:0;width:46%;height:100%;object-fit:cover;opacity:.92;-webkit-mask-image:linear-gradient(90deg,transparent,#000 32%);mask-image:linear-gradient(90deg,transparent,#000 32%)}
 .sponsor-txt{position:relative;z-index:1;padding:18px;max-width:68%;display:flex;flex-direction:column;justify-content:center;gap:5px}
 .sponsor-txt .kick{font-size:10px;font-weight:900;letter-spacing:.16em;text-transform:uppercase;color:#bfdbfe}
@@ -1104,6 +1109,18 @@ html.dark .pred-gift{background:linear-gradient(135deg,rgba(154,52,18,.4),rgba(1
 .pred-winner span{font-size:13px;color:#dbeafe}
 .lottery-card{text-align:center}
 .lottery-card .pred-winner{margin-top:10px}
+/* prediction winner poster (separate from sponsor banner) */
+.winner-poster{position:relative;border-radius:26px;overflow:hidden;min-height:190px;background:linear-gradient(120deg,#08345f,#1565C0 58%,#42A5F5);color:#fff;box-shadow:0 18px 18px rgba(21,101,192,.28),inset 0 1px 0 rgba(255,255,255,.5);display:flex}
+.winner-poster-img{position:absolute;right:0;top:0;width:44%;height:100%;object-fit:cover;object-position:center top;-webkit-mask-image:linear-gradient(90deg,transparent,#000 30%);mask-image:linear-gradient(90deg,transparent,#000 30%)}
+.winner-txt{position:relative;z-index:1;padding:18px;max-width:66%;display:flex;flex-direction:column;justify-content:center;gap:5px}
+.winner-txt .kick{font-size:10px;font-weight:900;letter-spacing:.16em;text-transform:uppercase;color:#fde68a}
+.winner-txt h3{font-size:22px;line-height:1.15;margin:0}
+.winner-txt p{font-size:12.5px;margin:0;color:#dbeafe}
+.winner-gift{align-self:flex-start;margin-top:6px;background:#fff;color:#1565C0;border-radius:999px;padding:7px 14px;font-weight:900;font-size:12px;box-shadow:0 8px 18px rgba(0,0,0,.20)}
+.winner-medal{width:38px;height:38px;border-radius:50%;display:grid;place-items:center;background:linear-gradient(145deg,#fde68a,#f59e0b);color:#713f12;box-shadow:0 8px 18px rgba(0,0,0,.25),inset 0 1px 0 #fff}
+.winner-medal svg{width:21px;height:21px}
+.adm-poster-prev{width:100%;max-height:190px;object-fit:cover;object-position:center top;border-radius:18px;margin-top:10px;border:1px solid var(--border)}
+@media(max-width:430px){.winner-txt{padding:14px 16px;max-width:68%}.winner-txt h3{font-size:19px}.winner-medal{width:32px;height:32px}}
 .cust-report{margin-top:14px}
 @media print{body>*{display:none!important}#adminPanel{display:block!important;position:static!important}#adminPanel .sheet{height:auto;max-height:none;overflow:visible;max-width:none}.adm-top,.adm-tabs,.adm-actions,#adminPanel .ghost-btn{display:none!important}}
 
@@ -1601,7 +1618,8 @@ const DEFAULT_PRODUCTS = [
 ];
 const HERO_SLIDES = [
   {kick:'HABIB TELECOM \u2022 AUTHORISED DEALER', title:'Your Trusted Mobile Destination', sub:'Genuine phones from Samsung, Xiaomi, realme, TECNO, Infinix & itel \u2014 with official warranty.', img:'https://res.cloudinary.com/ddeyhpd2/image/upload/v1796858708/habib-telecom/hero/note13-cut.png', cta:'Shop Now'},
-  {kick:'NEW ARRIVALS', title:'Latest phones from top brands', sub:'Galaxy A55, Redmi Note 13, realme 11 and more \u2014 fresh stock, honest prices.', img:'https://res.cloudinary.com/ddeyhpd2/image/upload/v1796858707/habib-telecom/hero/a55-cut.png', cta:'Shop Now'}
+  {kick:'NEW ARRIVALS', title:'Latest phones from top brands', sub:'Galaxy A55, Redmi Note 13, realme 11 and more \u2014 fresh stock, honest prices.', img:'https://res.cloudinary.com/ddeyhpd2/image/upload/v1796858707/habib-telecom/hero/a55-cut.png', cta:'Shop Now'},
+  {kick:'0% EMI \u2022 EXCHANGE', title:'Easy EMI & exchange offers', sub:'Trade in your old phone and pay in easy monthly instalments \u2014 0% EMI on eligible phones.', img:'https://res.cloudinary.com/ddeyhpd2/image/upload/v1796858705/habib-telecom/hero/a15-cut.png', cta:'Shop Now'}
 ];
 const DEFAULT_TILES = [
   {id:'t1', tag:'\u221220%', title:'Phone Offers', sub:'Up to 20% off Samsung Galaxy phones.', active:true, filter:{brand:'samsung'}},
@@ -1731,7 +1749,7 @@ let uiState = {lang:'en', theme:'light'};const BN = {
 'Your Cart (' :'আপনার কার্ট (','Proceed to Checkout':'চেকআউট করুন','Continue Shopping':'কেনাকাটা চালিয়ে যান','Your cart is empty. Add a phone to get started.':'আপনার কার্ট খালি। শুরু করতে একটি ফোন যোগ করুন।',
 'Delivery Method':'ডেলিভারির ধরন','Subtotal':'সাবটোটাল','Delivery':'ডেলিভারি','Total (products)':'মোট (পণ্য)','Total':'মোট','Remove':'সরান','Checkout':'চেকআউট',
 '1 Shipping':'1 ডেলিভারি','2 Payment':'2 পেমেন্ট','3 Done':'3 সম্পন্ন','How do you want your order?':'আপনি কীভাবে অর্ডার পেতে চান?','Pickup from Shop':'দোকান থেকে নিন',
-'Full Name':'পুরো নাম','Phone Number':'ফোন নম্বর','Delivery Address':'ডেলিভারির ঠিকানা','District':'জেলা','Upazila / Thana':'উপজেলা / থানা','Select your district':'আপনার জেলা বেছে নিন','Select your thana':'আপনার থানা বেছে নিন','Search district':'জেলা খুঁজুন','Search thana':'থানা খুঁজুন','Please select your district first':'আগে আপনার জেলা বেছে নিন','Loading checkout…':'চেকআউট লোড হচ্ছে…','Loading payment…':'পেমেন্ট লোড হচ্ছে…','Proud Sponsor':'গর্বিত স্পন্সর','Learn More':'আরও জানুন','Prediction':'প্রেডিকশন','Tap to vote':'ভোট দিতে ট্যাপ করুন','votes':'ভোট','total votes':'মোট ভোট','Voting closed':'ভোট বন্ধ','LIVE':'লাইভ','Voting starts in':'ভোট শুরু হতে বাকি','Voting ends in':'ভোট শেষ হতে বাকি','Not live yet':'এখনো লাইভ হয়নি','Voting open':'ভোট চলছে','You voted for':'আপনি ভোট দিয়েছেন','You already voted':'আপনি ইতিমধ্যে ভোট দিয়েছেন','Please enter your name and phone to vote':'ভোট দিতে নাম ও ফোন নম্বর দিন','Vote counted — thank you!':'ভোট গণনা হয়েছে — ধন্যবাদ!','Gift for the winner':'বিজয়ীর জন্য উপহার','Winner':'বিজয়ী','Congratulations':'অভিনন্দন','My Reports':'আমার রিপোর্ট','Your orders':'আপনার অর্ডার','Voting as':'ভোট দিচ্ছেন','Your name':'আপনার নাম','Write your review':'আপনার মতামত লিখুন','Gallery photo':'গ্যালারির ছবি','Take photo':'ছবি তুলুন','Post Review':'মতামত দিন','Remove photo':'ছবি সরান','Please write your review':'আপনার মতামত লিখুন','Review posted — thank you!':'মতামত প্রকাশ হয়েছে — ধন্যবাদ!','Track Order':'অর্ডার ট্র্যাক করুন','Fullscreen':'ফুলস্ক্রিন','Order Placed':'অর্ডার দেওয়া হয়েছে','Confirmed':'নিশ্চিত হয়েছে','Packed':'প্যাক করা হয়েছে','Shipped':'পাঠানো হয়েছে','Delivered':'ডেলিভারি হয়েছে','Ready for Pickup':'নেওয়ার জন্য প্রস্তুত','Collected':'সংগ্রহ করা হয়েছে','Current status':'বর্তমান অবস্থা','Done':'সম্পন্ন','Pending':'বাকি আছে','Order not found — check ID and phone':'অর্ডার পাওয়া যায়নি — আইডি ও ফোন যাচাই করুন','No matches':'কিছু পাওয়া যায়নি',
+'Full Name':'পুরো নাম','Phone Number':'ফোন নম্বর','Delivery Address':'ডেলিভারির ঠিকানা','District':'জেলা','Upazila / Thana':'উপজেলা / থানা','Select your district':'আপনার জেলা বেছে নিন','Select your thana':'আপনার থানা বেছে নিন','Search district':'জেলা খুঁজুন','Search thana':'থানা খুঁজুন','Please select your district first':'আগে আপনার জেলা বেছে নিন','Loading checkout…':'চেকআউট লোড হচ্ছে…','Loading payment…':'পেমেন্ট লোড হচ্ছে…','Proud Sponsor':'গর্বিত স্পন্সর','Learn More':'আরও জানুন','Prediction':'প্রেডিকশন','Tap to vote':'ভোট দিতে ট্যাপ করুন','votes':'ভোট','total votes':'মোট ভোট','Voting closed':'ভোট বন্ধ','LIVE':'লাইভ','Voting starts in':'ভোট শুরু হতে বাকি','Voting ends in':'ভোট শেষ হতে বাকি','Not live yet':'এখনো লাইভ হয়নি','Voting open':'ভোট চলছে','You voted for':'আপনি ভোট দিয়েছেন','You already voted':'আপনি ইতিমধ্যে ভোট দিয়েছেন','Please enter your name and phone to vote':'ভোট দিতে নাম ও ফোন নম্বর দিন','Vote counted — thank you!':'ভোট গণনা হয়েছে — ধন্যবাদ!','Gift for the winner':'বিজয়ীর জন্য উপহার','Winner':'বিজয়ী','Congratulations':'অভিনন্দন','Prediction Winner':'প্রেডিকশন বিজয়ী','Congratulations to our winner!':'আমাদের বিজয়ীকে অভিনন্দন!','Won':'জিতেছেন','Thank you to everyone who joined the prediction.':'প্রেডিকশনে অংশ নেওয়ার জন্য সবাইকে ধন্যবাদ।','My Reports':'আমার রিপোর্ট','Your orders':'আপনার অর্ডার','Voting as':'ভোট দিচ্ছেন','Your name':'আপনার নাম','Write your review':'আপনার মতামত লিখুন','Gallery photo':'গ্যালারির ছবি','Take photo':'ছবি তুলুন','Post Review':'মতামত দিন','Remove photo':'ছবি সরান','Please write your review':'আপনার মতামত লিখুন','Review posted — thank you!':'মতামত প্রকাশ হয়েছে — ধন্যবাদ!','Track Order':'অর্ডার ট্র্যাক করুন','Fullscreen':'ফুলস্ক্রিন','Order Placed':'অর্ডার দেওয়া হয়েছে','Confirmed':'নিশ্চিত হয়েছে','Packed':'প্যাক করা হয়েছে','Shipped':'পাঠানো হয়েছে','Delivered':'ডেলিভারি হয়েছে','Ready for Pickup':'নেওয়ার জন্য প্রস্তুত','Collected':'সংগ্রহ করা হয়েছে','Current status':'বর্তমান অবস্থা','Done':'সম্পন্ন','Pending':'বাকি আছে','Order not found — check ID and phone':'অর্ডার পাওয়া যায়নি — আইডি ও ফোন যাচাই করুন','No matches':'কিছু পাওয়া যায়নি',
 'Continue to Payment':'পেমেন্টে যান','Back to Cart':'কার্টে ফিরুন','Back':'ফিরুন',
 'Mobile Banking Prepayment — Pay Full Amount':'মোবাইল ব্যাংকিং প্রিপেমেন্ট — পুরো টাকা দিন',
 'Place Order':'অর্ডার করুন','prepaid':'প্রিপেইড','on delivery':'ডেলিভারিতে','pay at shop':'দোকানে দেবেন','Pickup':'দোকান থেকে নিন','Deliver to ':'ডেলিভারি: ',
@@ -1951,7 +1969,7 @@ function toggleTheme(){
 
 const _revealObs = ('IntersectionObserver' in window) ? new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting){ e.target.classList.remove('in'); void e.target.offsetWidth; e.target.classList.add('in'); } else { e.target.classList.remove('in'); } }), {threshold:.05, rootMargin:'0px 0px -2% 0px'}) : null;
 function initReveal(){
-  const containers = document.querySelectorAll('.slide-txt, .hero-txt, .wide-banner, .feat .fbody, .why, .svc .svc-body, .news, .sec-t, .sponsor-txt, .pred-txt');
+  const containers = document.querySelectorAll('.slide-txt, .hero-txt, .wide-banner, .feat .fbody, .why, .svc .svc-body, .news, .sec-t, .sponsor-txt, .winner-txt, .pred-txt');
   if(!containers.length) return;
   const reduced = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
   containers.forEach(box => {
@@ -2783,22 +2801,62 @@ window.__admin = { openLogin, openPanel };
 
 /* ---------- sponsor banner + prediction voting (localStorage; Firebase later) ---------- */
 const LS_SPONSOR='habib_sponsor_v1', LS_PRED='habib_prediction_v1', LS_VOTES='habib_votes_v1', LS_MYVOTE='habib_myvote_v1';
-const DEF_SPONSOR={enabled:true,title:'Dhaka Premier Cricket League',sub:'Habib Telecom proudly supports local cricket',date:'Season 2026',link:'#',img:''};
-const DEF_PRED={enabled:true,closed:false,question:'Who will win the big match?',opt1:'Bangladesh',opt2:'India',deadline:'Voting closes before the match starts',startAt:'',endAt:'',gift:'',correct:'',winner:null};
+const DEF_SPONSOR={enabled:true,mode:'sponsor',title:'Dhaka Premier Cricket League',sub:'Habib Telecom proudly supports local cricket',date:'Season 2026',link:'#',img:'',slides:null};
+const DEF_PRED={enabled:true,closed:false,question:'Who will win the big match?',opt1:'Bangladesh',opt2:'India',deadline:'Voting closes before the match starts',startAt:'',endAt:'',gift:'',correct:'',winner:null,poster:{enabled:true,title:'Prediction Winner',name:'',gift:'',photo:'',message:'Thank you to everyone who joined the prediction.'},posters:null};
 let sponsor=load(LS_SPONSOR,DEF_SPONSOR), pred=load(LS_PRED,DEF_PRED);
 function esc(x){return String(x||'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/"/g,'&quot;');}
-function renderSponsor(){
-  const el=document.getElementById('sponsorBanner'); if(!el) return;
-  el.style.display=sponsor.enabled?'':'none';
-  if(!sponsor.enabled) return;
-  const img=sponsor.img||'https://res.cloudinary.com/ddeyhpd2/image/upload/v1796862840/habib-telecom/svc-genuine.webp';
-  el.innerHTML='<img class="sponsor-img" src="'+esc(img)+'" alt="">'+
-   '<div class="sponsor-txt"><img class="sponsor-logo" src="https://res.cloudinary.com/ddeyhpd2/image/upload/v1796855631/habib-telecom/logo.jpg" alt="Habib Telecom">'+
-   '<span class="kick">'+tr('Proud Sponsor')+'</span><h3>'+esc(sponsor.title)+'</h3><p>'+esc(sponsor.sub)+'</p><p><b>'+esc(sponsor.date)+'</b></p>'+
-   '<button class="sponsor-cta" type="button" onclick="sponsorGo()">'+tr('Learn More')+'</button></div>';
-  const t=el.querySelector('.sponsor-txt'); t._observed=false; initReveal();
+function sponsorSlides(){
+  if(!Array.isArray(sponsor.slides)||!sponsor.slides.length)
+    sponsor.slides=[{title:sponsor.title||'Dhaka Premier Cricket League',sub:sponsor.sub||'',date:sponsor.date||'',link:sponsor.link||'#',img:sponsor.img||'',active:true}];
+  return sponsor.slides.slice(0,3);
 }
-function sponsorGo(){ if(sponsor.link&&sponsor.link!=='#') window.open(sponsor.link,'_blank'); else showToast(tr('Proud Sponsor')); }
+function winnerPosters(){
+  if(!Array.isArray(pred.posters)||!pred.posters.length)
+    pred.posters=[Object.assign({enabled:true,title:'Prediction Winner',name:'',gift:'',photo:'',message:'Thank you to everyone who joined the prediction.',active:true},pred.poster||{})];
+  return pred.posters.slice(0,3);
+}
+function winnerPosterData(){ const po=winnerPosters()[0]||{}; const o=Object.assign({enabled:true,title:'Prediction Winner',name:'',gift:'',photo:'',message:'Thank you to everyone who joined the prediction.'},po);
+  if(!o.name&&pred.winner)o.name=pred.winner.name||''; if(!o.gift)o.gift=(pred.winner&&pred.winner.gift)||pred.gift||''; return o; }
+function bannerMode(){ if(sponsor.enabled===false)return 'off'; return sponsor.mode||'sponsor'; }
+let bannerIdx=0,bannerTimer=null,bannerCount=0;
+function bannerGo(i){ if(!bannerCount)return; bannerIdx=((i%bannerCount)+bannerCount)%bannerCount;
+  const t=document.getElementById('bannerTrack'); if(t)t.style.transform='translateX('+(-bannerIdx*100)+'%)';
+  document.querySelectorAll('#bannerDots button').forEach((d,j)=>d.classList.toggle('on',j===bannerIdx));
+  clearInterval(bannerTimer); if(bannerCount>1)bannerTimer=setInterval(()=>bannerGo(bannerIdx+1),5000); }
+function sponsorSlideHTML(x){
+  const img=x.img||'https://res.cloudinary.com/ddeyhpd2/image/upload/v1796862840/habib-telecom/svc-genuine.webp';
+  return '<div class="banner-slide"><img class="sponsor-img" src="'+esc(img)+'" alt="">'+
+   '<div class="sponsor-txt"><img class="sponsor-logo" src="https://res.cloudinary.com/ddeyhpd2/image/upload/v1796855631/habib-telecom/logo.jpg" alt="Habib Telecom">'+
+   '<span class="kick">'+tr('Proud Sponsor')+'</span><h3>'+esc(x.title)+'</h3><p>'+esc(x.sub)+'</p><p><b>'+esc(x.date)+'</b></p>'+
+   '<button class="sponsor-cta" type="button" onclick="sponsorGo(\''+esc(x.link||'#').replace(/'/g,"\\'")+'\')">'+tr('Learn More')+'</button></div></div>';
+}
+function winnerSlideHTML(po){
+  return '<div class="banner-slide"><img class="winner-poster-img" src="'+esc(po.photo)+'" alt="'+esc(po.name)+'">'+
+   '<div class="winner-txt"><span class="winner-medal"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="12" cy="14" r="5"/><path d="M8.5 10L6 3h4l2 4 2-4h4l-2.5 7"/></svg></span>'+
+   '<span class="kick">'+esc(tr(po.title||'Prediction Winner'))+'</span><h3>'+esc(po.name)+'</h3>'+
+   '<p><b>'+tr('Congratulations to our winner!')+'</b></p>'+(po.message?'<p>'+esc(tr(po.message))+'</p>':'')+
+   (po.gift?'<span class="winner-gift">'+tr('Won')+': '+esc(po.gift)+'</span>':'')+'</div></div>';
+}
+function renderBannerFrame(){
+  const el=document.getElementById('sponsorBanner'); if(!el)return;
+  const mode=bannerMode(); let slides=[];
+  if(mode==='sponsor') slides=sponsorSlides().filter(x=>x.active!==false).map(sponsorSlideHTML);
+  else if(mode==='winner') slides=winnerPosters().map((po,i)=>{const o=Object.assign({},po); if(i===0){const d=winnerPosterData();o.name=o.name||d.name;o.gift=o.gift||d.gift;} return o;})
+    .filter(po=>po.active!==false&&po.enabled!==false&&po.name&&po.photo).map(winnerSlideHTML);
+  bannerCount=slides.length; bannerIdx=0; clearInterval(bannerTimer);
+  if(!slides.length){ el.style.display='none'; el.innerHTML=''; return; }
+  el.style.display='';
+  el.innerHTML='<div class="banner-track" id="bannerTrack">'+slides.join('')+'</div>'+
+    (slides.length>1?'<div class="banner-dots" id="bannerDots">'+slides.map((_,i)=>'<button type="button" class="'+(i===0?'on':'')+'" data-i="'+i+'" aria-label="Poster '+(i+1)+'"></button>').join('')+'</div>':'');
+  el.querySelectorAll('#bannerDots button').forEach(d=>d.addEventListener('click',()=>bannerGo(+d.dataset.i)));
+  let sx=null; el.ontouchstart=e=>{sx=e.touches[0].clientX;clearInterval(bannerTimer);};
+  el.ontouchend=e=>{ if(sx===null)return; const dx=e.changedTouches[0].clientX-sx; if(Math.abs(dx)>40)bannerGo(bannerIdx+(dx<0?1:-1)); else bannerGo(bannerIdx); sx=null; };
+  el.querySelectorAll('.sponsor-txt,.winner-txt').forEach(t=>{t._observed=false;}); initReveal();
+  if(bannerCount>1)bannerTimer=setInterval(()=>bannerGo(bannerIdx+1),5000);
+}
+function renderSponsor(){ renderBannerFrame(); }
+function renderWinnerPoster(){ renderBannerFrame(); }
+function sponsorGo(link){ link=link||sponsor.link; if(link&&link!=='#')window.open(link,'_blank'); else showToast(tr('Proud Sponsor')); }
 function getVotes(){ return load(LS_VOTES,[]); }
 function predFlag(name){
   const n=String(name||'').toLowerCase();
@@ -2851,23 +2909,33 @@ function votePred(choice){
 function admSwitch(id,on,label){return '<div class="arow"><div class="ai"><b>'+label+'</b></div><button type="button" class="switch-btn" role="switch" aria-checked="'+on+'" id="'+id+'"><span class="sw-track"><span class="sw-knob"></span></span><span>'+(on?'On':'Off')+'</span></button></div>';}
 function admField(id,label,val){return '<div class="adm-field"><label>'+label+'</label><input id="'+id+'" type="text" value="'+esc(val)+'"></div>';}
 function renderAdmSponsor(body){
-  body.innerHTML=admSwitch('spOn',sponsor.enabled,'Sponsor banner (1200×600, 2:1)')+
-   admField('spTitle','Event title',sponsor.title)+admField('spSub','Subtitle',sponsor.sub)+
-   admField('spDate','Date / season',sponsor.date)+admField('spLink','CTA link',sponsor.link)+
-   admField('spImg','Image URL (1200×600)',sponsor.img)+
-   '<button class="mini-btn" type="button" id="spUpload">Upload image</button> <button class="mini-btn" type="button" id="spSave">Save sponsor</button><div class="saved" id="admSaved">Saved.</div>';
-  document.getElementById('spOn').addEventListener('click',()=>{sponsor.enabled=!sponsor.enabled;save(LS_SPONSOR,sponsor);renderSponsor();renderAdmin();});
-  document.getElementById('spUpload').addEventListener('click',()=>{
-    const inp=document.createElement('input'); inp.type='file'; inp.accept='image/*';
-    inp.addEventListener('change',()=>{ const f=inp.files[0]; if(!f) return; const r=new FileReader(); r.onload=()=>{ sponsor.img=r.result; save(LS_SPONSOR,sponsor); renderSponsor(); renderAdmin(); }; r.readAsDataURL(f); });
-    inp.click();
-  });
-  document.getElementById('spSave').addEventListener('click',()=>{
-    sponsor.title=document.getElementById('spTitle').value; sponsor.sub=document.getElementById('spSub').value;
-    sponsor.date=document.getElementById('spDate').value; sponsor.link=document.getElementById('spLink').value;
-    sponsor.img=document.getElementById('spImg').value; save(LS_SPONSOR,sponsor); renderSponsor();
-    document.getElementById('admSaved').classList.add('show');
-  });
+  const slides=sponsorSlides(), mode=bannerMode();
+  body.innerHTML='<div class="adm-sector"><h3>Sponsor / Winner banner frame</h3><p class="sub">One banner frame on the homepage. Choose what it shows — up to 3 posters slide side to side.</p>'+
+   '<div class="adm-field"><label>Banner mode</label><div class="adm-chips" id="bnMode" data-val="'+mode+'">'+
+   '<button type="button" class="'+(mode==='sponsor'?'on':'')+'" data-v="sponsor">Sponsor</button>'+
+   '<button type="button" class="'+(mode==='winner'?'on':'')+'" data-v="winner">Winner Poster</button>'+
+   '<button type="button" class="'+(mode==='off'?'on':'')+'" data-v="off">Off</button></div></div>'+
+   '<p class="sub">Winner posters are edited in Prediction &amp; Lottery. No winner photo = frame hidden in Winner mode.</p></div>'+
+   slides.map((x,i)=>'<div class="adm-sector"><h3>Sponsor poster '+(i+1)+' of '+slides.length+'</h3>'+
+    admSwitch('spOn'+i,x.active!==false,'Show this poster')+
+    admField('spTitle'+i,'Event title',x.title)+admField('spSub'+i,'Subtitle',x.sub)+
+    admField('spDate'+i,'Date / season',x.date)+admField('spLink'+i,'CTA link',x.link)+
+    admField('spImg'+i,'Image URL (1200×600)',x.img)+
+    '<div class="adm-actions"><button class="mini-btn" type="button" data-sp-up="'+i+'">Upload image</button>'+
+    (slides.length>1?'<button class="mini-btn danger" type="button" data-sp-del="'+i+'">Delete poster</button>':'')+'</div></div>').join('')+
+   '<div class="adm-actions"><button class="mini-btn" type="button" id="spSave">Save banner frame</button>'+
+   (slides.length<3?'<button class="mini-btn" type="button" id="spAdd">Add poster (max 3)</button>':'')+'</div><div class="saved" id="admSaved">Saved.</div>';
+  bindChips(body);
+  const collect=()=>{ sponsor.mode=document.getElementById('bnMode').dataset.val; sponsor.enabled=sponsor.mode!=='off';
+    sponsor.slides=slides.map((x,i)=>({title:document.getElementById('spTitle'+i).value,sub:document.getElementById('spSub'+i).value,date:document.getElementById('spDate'+i).value,link:document.getElementById('spLink'+i).value,img:document.getElementById('spImg'+i).value,active:x.active!==false}));
+    const f=sponsor.slides[0]||{}; sponsor.title=f.title;sponsor.sub=f.sub;sponsor.date=f.date;sponsor.link=f.link;sponsor.img=f.img;
+    save(LS_SPONSOR,sponsor); renderBannerFrame(); };
+  slides.forEach((x,i)=>document.getElementById('spOn'+i).addEventListener('click',()=>{collect();sponsor.slides[i].active=sponsor.slides[i].active===false;save(LS_SPONSOR,sponsor);renderBannerFrame();renderAdmin();}));
+  body.querySelectorAll('[data-sp-up]').forEach(b=>b.addEventListener('click',()=>{const i=+b.dataset.spUp;const inp=document.createElement('input');inp.type='file';inp.accept='image/*';
+    inp.addEventListener('change',async()=>{const f=inp.files[0];if(!f)return;try{const fd=new FormData();fd.append('file',f);fd.append('upload_preset','habib-telecom');const r=await fetch('https://api.cloudinary.com/v1_1/ddeyhpd2/image/upload',{method:'POST',body:fd});const j=await r.json();if(j.secure_url){document.getElementById('spImg'+i).value=j.secure_url;collect();renderAdmin();return;}throw 0;}catch(e){const rd=new FileReader();rd.onload=()=>{document.getElementById('spImg'+i).value=rd.result;collect();renderAdmin();};rd.readAsDataURL(f);}});inp.click();}));
+  body.querySelectorAll('[data-sp-del]').forEach(b=>b.addEventListener('click',()=>{collect();sponsor.slides.splice(+b.dataset.spDel,1);save(LS_SPONSOR,sponsor);renderBannerFrame();renderAdmin();}));
+  const add=document.getElementById('spAdd'); if(add)add.addEventListener('click',()=>{collect();if(sponsor.slides.length<3)sponsor.slides.push({title:'New Sponsor Poster',sub:'',date:'',link:'#',img:'',active:true});save(LS_SPONSOR,sponsor);renderAdmin();});
+  document.getElementById('spSave').addEventListener('click',()=>{collect();renderAdmin();showToast('Banner frame saved');});
 }
 function predEligible(){ return getVotes().filter(v=>pred.correct&&v.choice===pred.correct); }
 function renderAdmPred(body){
@@ -2895,6 +2963,17 @@ function renderAdmPred(body){
    '<div class="adm-actions" style="justify-content:center"><button class="mini-btn" type="button" id="prDraw" '+(canDraw?'':'disabled style="opacity:.45"')+'>'+(pred.winner?'Draw again (lottery)':'Draw winner (lottery)')+'</button>'+
    (pred.winner?'<button class="mini-btn danger" type="button" id="prClearWinner">Clear winner</button>':'')+'</div>'+
    (canDraw?'':'<p class="sub" style="margin-top:8px">Draw unlocks when voting is closed, correct answer is set and at least one correct voter exists.</p>')+'</div>'+
+   winnerPosters().map((po,i)=>'<div class="adm-sector"><h3>Winner poster '+(i+1)+' of '+winnerPosters().length+'</h3><p class="sub">Shows in the sponsor banner frame when Banner mode = Winner Poster. Up to 3 posters slide. No photo = not shown.</p>'+
+   admSwitch('wpOn'+i,po.active!==false&&po.enabled!==false,'Show this winner poster')+
+   admField('wpTitle'+i,'Poster title',po.title||'Prediction Winner')+admField('wpName'+i,'Winner name',i===0?winnerPosterData().name:(po.name||''))+
+   admField('wpGift'+i,'Gift won',i===0?winnerPosterData().gift:(po.gift||''))+admField('wpMsg'+i,'Congratulations message',po.message||'')+
+   admField('wpPhoto'+i,'Winner photo URL',po.photo||'')+
+   (po.photo?'<img class="adm-poster-prev" src="'+esc(po.photo)+'" alt="Winner photo preview">':'')+
+   '<div class="adm-actions"><button class="mini-btn" type="button" data-wp-up="'+i+'">Upload winner photo</button>'+
+   (i===0?'<button class="mini-btn" type="button" id="wpUseWinner" '+(pred.winner?'':'disabled style="opacity:.45"')+'>Use lottery winner</button>':'')+
+   (winnerPosters().length>1?'<button class="mini-btn danger" type="button" data-wp-del="'+i+'">Delete poster</button>':'')+'</div></div>').join('')+
+   '<div class="adm-actions"><button class="mini-btn" type="button" id="wpSave">Save winner posters</button>'+
+   (winnerPosters().length<3?'<button class="mini-btn" type="button" id="wpAdd">Add poster (max 3)</button>':'')+'</div>'+
    '<div class="adm-sector"><h3>Voters report</h3><p class="sub"><b>'+total+' votes</b> • '+esc(pred.opt1)+': '+c1+' ('+(total?Math.round(c1/total*100):0)+'%) • '+esc(pred.opt2)+': '+(total-c1)+' ('+(total?100-Math.round(c1/total*100):0)+'%)</p>'+
    (votes.length?votes.map(v=>'<div class="arow"><div class="ai"><b>'+esc(v.name)+' • '+esc(v.choice)+'</b><small>'+esc(v.phone)+' • '+esc((v.time||'').slice(0,16).replace('T',' '))+'</small></div></div>').join(''):'<p class="sub">No votes yet.</p>')+'</div>';
   bindChips(body);
@@ -2908,6 +2987,18 @@ function renderAdmPred(body){
     pred.correct=document.getElementById('prCorrect').dataset.val||'';
     save(LS_PRED,pred); renderPrediction(); renderAdmin(); showToast('Prediction saved');
   });
+  const wpCollect=()=>{ const old=winnerPosters(); pred.posters=old.map((po,i)=>({enabled:true,active:po.active!==false&&po.enabled!==false,title:document.getElementById('wpTitle'+i).value.trim()||'Prediction Winner',name:document.getElementById('wpName'+i).value.trim(),gift:document.getElementById('wpGift'+i).value.trim(),message:document.getElementById('wpMsg'+i).value.trim(),photo:document.getElementById('wpPhoto'+i).value.trim()})); pred.poster=pred.posters[0]; save(LS_PRED,pred); renderBannerFrame(); };
+  winnerPosters().forEach((po,i)=>document.getElementById('wpOn'+i).addEventListener('click',()=>{wpCollect();pred.posters[i].active=pred.posters[i].active===false;pred.poster=pred.posters[0];save(LS_PRED,pred);renderBannerFrame();renderAdmin();}));
+  document.getElementById('wpSave').addEventListener('click',()=>{wpCollect();renderAdmin();showToast('Winner posters saved');});
+  const wpAdd=document.getElementById('wpAdd'); if(wpAdd)wpAdd.addEventListener('click',()=>{wpCollect();if(pred.posters.length<3)pred.posters.push({enabled:true,active:true,title:'Prediction Winner',name:'',gift:'',photo:'',message:'Thank you to everyone who joined the prediction.'});save(LS_PRED,pred);renderAdmin();});
+  body.querySelectorAll('[data-wp-del]').forEach(b=>b.addEventListener('click',()=>{wpCollect();pred.posters.splice(+b.dataset.wpDel,1);pred.poster=pred.posters[0];save(LS_PRED,pred);renderBannerFrame();renderAdmin();}));
+  const wpUse=document.getElementById('wpUseWinner');
+  if(wpUse&&pred.winner)wpUse.addEventListener('click',()=>{wpCollect();pred.posters[0].name=pred.winner.name||pred.posters[0].name;pred.posters[0].gift=pred.winner.gift||pred.gift||pred.posters[0].gift;pred.posters[0].active=true;pred.poster=pred.posters[0];save(LS_PRED,pred);renderBannerFrame();renderAdmin();showToast('Poster filled from lottery winner');});
+  body.querySelectorAll('[data-wp-up]').forEach(b=>b.addEventListener('click',()=>{const i=+b.dataset.wpUp;const inp=document.createElement('input');inp.type='file';inp.accept='image/*';
+    inp.addEventListener('change',async()=>{const f=inp.files[0];if(!f)return;showToast('Uploading winner photo…');
+      const done=url=>{wpCollect();pred.posters[i].photo=url;pred.posters[i].active=true;pred.poster=pred.posters[0];save(LS_PRED,pred);renderBannerFrame();renderAdmin();showToast('Winner photo uploaded');};
+      try{const fd=new FormData();fd.append('file',f);fd.append('upload_preset','habib-telecom');const res=await fetch('https://api.cloudinary.com/v1_1/ddeyhpd2/image/upload',{method:'POST',body:fd});const j=await res.json();if(j.secure_url){done(j.secure_url);return;}throw 0;}
+      catch(e){const r=new FileReader();r.onload=()=>done(r.result);r.readAsDataURL(f);}});inp.click();}));
   document.getElementById('prExport').addEventListener('click',()=>downloadCSV('prediction-voters.csv',[['name','phone','choice','time']].concat(votes.map(v=>[v.name,v.phone,v.choice,v.time]))));
   const drawBtn=document.getElementById('prDraw');
   if(drawBtn&&canDraw)drawBtn.addEventListener('click',()=>{
@@ -2916,10 +3007,11 @@ function renderAdmPred(body){
     let idx=0; try{const a=new Uint32Array(1);crypto.getRandomValues(a);idx=a[0]%pool.length;}catch(e){idx=Math.floor(Math.random()*pool.length);}
     const w=pool[idx];
     pred.winner={name:w.name,phone:w.phone,choice:w.choice,gift:pred.gift||'',drawnAt:new Date().toISOString()};
-    save(LS_PRED,pred); renderPrediction(); renderAdmin(); showToast('Winner: '+w.name);
+    const po=winnerPosters()[0]; po.name=w.name; po.gift=pred.winner.gift||po.gift; po.active=true; po.enabled=true; pred.poster=po;
+    save(LS_PRED,pred); renderPrediction(); renderWinnerPoster(); renderAdmin(); showToast('Winner: '+w.name);
   });
   const cw=document.getElementById('prClearWinner');
-  if(cw)cw.addEventListener('click',()=>{pred.winner=null;save(LS_PRED,pred);renderPrediction();renderAdmin();});
+  if(cw)cw.addEventListener('click',()=>{pred.winner=null;const po=winnerPosters()[0];po.name='';pred.poster=po;save(LS_PRED,pred);renderPrediction();renderWinnerPoster();renderAdmin();});
 }
 
 
@@ -3225,7 +3317,7 @@ const DEF_CATS=[
  {id:'c7',name:'Chargers',img:'https://res.cloudinary.com/ddeyhpd2/image/upload/v1796855600/habib-telecom/charger.jpg',filter:'accessory',active:true},
  {id:'c8',name:'Cases & Covers',img:'https://res.cloudinary.com/ddeyhpd2/image/upload/v1796855599/habib-telecom/case.webp',filter:'accessory',active:true}];
 let shopCats=load(LS_CATS,DEF_CATS);
-let shopBanners=load(LS_BANNERS,HERO_SLIDES.map((s,i)=>Object.assign({id:'b'+i,active:true},s)));
+let shopBanners=load(LS_BANNERS,HERO_SLIDES.map((s,i)=>Object.assign({id:'b'+i,active:true},s))); if(shopBanners.length<3){HERO_SLIDES.slice(shopBanners.length,3).forEach((s,i)=>shopBanners.push(Object.assign({id:'b'+(shopBanners.length),active:true},s)));}
 const DEF_SERVICES=[
  {id:'s1',title:'100% Genuine',sub:'Original products only — zero tolerance for fakes',img:'https://res.cloudinary.com/ddeyhpd2/image/upload/v1796862840/habib-telecom/svc-genuine.webp',active:true},
  {id:'s2',title:'0% EMI',sub:'Up to 12/36 months in easy instalments',img:'https://res.cloudinary.com/ddeyhpd2/image/upload/v1796855589/habib-telecom/a55.png',active:true},
@@ -3348,7 +3440,7 @@ function renderAdmCats(body){
   document.getElementById('catSave').addEventListener('click',()=>{shopCats.forEach((c,i)=>{c.name=document.getElementById('catName'+i).value.trim()||c.name;c.img=document.getElementById('catImg'+i).value.trim();c.filter=document.getElementById('catFilter'+i).dataset.val;});save(LS_CATS,shopCats);renderCats();admSaved(body);});
 }
 function renderAdmBanners(body){
-  body.innerHTML='<p class="sub">Top offer banners / posters. Photo + text only — layout locked.</p>'+
+  body.innerHTML='<p class="sub">Top hero carousel posters (3 or more). Add, edit, on/off or delete slides. Photo + text only — layout locked.</p>'+
    shopBanners.map((b,i)=>'<div class="adm-card"><div class="arow"><img src="'+esc(b.img)+'" alt=""><div class="ai"><b>'+esc(b.title)+'</b></div><button class="mini-btn" type="button" data-bn-tog="'+i+'">'+(b.active?'On':'Off')+'</button><button class="mini-btn danger" type="button" data-bn-del="'+i+'">Delete</button></div>'+
    admField('bnKick'+i,'Small top text',b.kick)+admField('bnTitle'+i,'Title',b.title)+admArea('bnSub'+i,'Subtitle',b.sub)+admField('bnCta'+i,'Button text',b.cta||'Shop Now')+admField('bnImg'+i,'Photo URL',b.img)+'<button class="mini-btn" type="button" data-bn-up="'+i+'">Upload photo</button></div>').join('')+
    '<button class="big-btn" type="button" id="bnSave">Save banners</button><button class="ghost-btn" type="button" id="bnAdd">Add banner</button><div class="saved" id="admSaved">Saved.</div>';
@@ -3608,7 +3700,7 @@ async function fbPull(){
   if(d.videoAd){videoAd=d.videoAd;put(LS_VIDEOAD,videoAd);}
   put(LS_ORDERS,d.orders); put(LS_COMPLAINTS,d.complaints); put(LS_EXCH,d.exchange);
   put(LS_REVIEWS,d.reviews); put(LS_VOTES,d.votes); put(LS_ACCOUNTS,d.customers);
-  applyShop(); renderCarousel(); renderTiles(); renderGrid(); renderSponsor(); renderPrediction(); renderVideoAd();
+  applyShop(); renderCarousel(); renderTiles(); renderGrid(); renderSponsor(); renderWinnerPoster(); renderPrediction(); renderVideoAd();
 }
 /* Admin login: Firebase Auth, allowlisted emails only (incl. Mohammed). No demo fallback while Firebase configured. */
 async function admLoginAttempt(em,pw){em=String(em||'').trim().toLowerCase();
@@ -3660,7 +3752,7 @@ renderTiles();
 renderGrid();
 applyI18n();
 applyTheme();
-applyShop(); fbInit(); renderSponsor(); renderPrediction(); renderVideoAd();
+applyShop(); fbInit(); renderSponsor(); renderWinnerPoster(); renderPrediction(); renderVideoAd();
 initReveal();
 (function restoreInitialView(){
   let saved = null;
