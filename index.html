@@ -1122,6 +1122,45 @@ html.dark .pred-gift{background:linear-gradient(135deg,rgba(154,52,18,.4),rgba(1
 .adm-poster-prev{width:100%;max-height:190px;object-fit:cover;object-position:center top;border-radius:18px;margin-top:10px;border:1px solid var(--border)}
 @media(max-width:430px){.winner-txt{padding:14px 16px;max-width:68%}.winner-txt h3{font-size:19px}.winner-medal{width:32px;height:32px}}
 .cust-report{margin-top:14px}
+/* Admin clean home + equal frames (Mohammed 2026-12-10) */
+#adminPanel .adm-tabs{display:none!important}
+#adminPanel .sheet{padding:14px 14px 96px}
+#adminPanel .adm-card,#adminPanel .adm-sector{width:100%;box-sizing:border-box;padding:16px 14px;margin:0 0 14px;border-radius:24px}
+#adminPanel .adm-field{margin-top:12px}
+#adminPanel .adm-field label{display:block;min-height:17px;margin-bottom:6px;font-size:12.5px;font-weight:800;color:var(--muted)}
+#adminPanel .adm-field input,#adminPanel .adm-field textarea{width:100%;box-sizing:border-box;min-height:48px;padding:12px 16px;border-radius:999px}
+#adminPanel .adm-field textarea{border-radius:18px}
+#adminPanel .adm-grid2{display:grid;grid-template-columns:1fr 1fr;gap:10px;align-items:start}
+#adminPanel .ghost-btn{width:100%;min-height:50px;margin-top:10px}
+#adminPanel .adm-sector-title{font-size:19px;font-weight:900;margin:2px 2px 12px;color:var(--text)}
+.adm-home-welcome{padding:18px 16px;border-radius:24px;color:#fff;background:linear-gradient(135deg,#1565c0,#42a5f5);box-shadow:0 14px 30px rgba(21,101,192,.28),inset 0 1px 0 rgba(255,255,255,.5);margin-bottom:14px}
+.adm-home-welcome small{display:block;font-size:10px;font-weight:900;letter-spacing:.16em;text-transform:uppercase;color:#bfdbfe}
+.adm-home-welcome h3{margin:4px 0 2px;font-size:21px}
+.adm-home-welcome p{margin:0;font-size:12.5px;color:#dbeafe}
+.adm-shortcuts{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.adm-shortcut{min-height:104px;border:1px solid var(--border);border-radius:24px;background:var(--card);color:var(--text);padding:14px;text-align:left;box-shadow:0 12px 28px rgba(21,101,192,.10),var(--gloss-line);display:flex;flex-direction:column;justify-content:center;gap:3px}
+.adm-shortcut b{font-size:15.5px}
+.adm-shortcut span{font-size:11.5px;color:var(--muted);font-weight:700}
+.adm-shortcut .adm-sc-ic{width:38px;height:38px;border-radius:50%;overflow:hidden;margin-bottom:5px;border:2px solid #dbeafe}
+.adm-shortcut .adm-sc-ic img{width:100%;height:100%;object-fit:cover}
+#adminPanel textarea{resize:none!important;height:84px;min-height:84px;max-height:84px}
+#adminPanel input{height:48px}
+.adm-guide{margin:6px 2px 10px;font-size:11.5px;font-weight:800;color:var(--accent2)}
+.adm-order-cards{display:grid;grid-template-columns:1fr;gap:12px}
+.adm-order-card{min-height:92px;border:0;border-radius:24px;padding:16px;text-align:left;color:#fff;background:linear-gradient(135deg,#1565c0,#42a5f5);box-shadow:0 14px 30px rgba(21,101,192,.26),inset 0 1px 0 rgba(255,255,255,.5);display:flex;align-items:center;gap:14px;width:100%}
+.adm-order-card small{display:block;font-size:10px;font-weight:900;letter-spacing:.14em;text-transform:uppercase;color:#bfdbfe}
+.adm-order-card b{font-size:17px}
+.adm-order-card .adm-oc-n{margin-left:auto;font-size:30px;font-weight:900}
+.adm-order-card span{font-size:12px;color:#dbeafe}
+#accountPage.page-in .auth-panel,#adminLoginPage.page-in .auth-panel{animation:pageIn .45s cubic-bezier(.22,1,.36,1) both}
+#adminPanel.open .sheet{animation:admIn .42s cubic-bezier(.22,1,.36,1) both}
+@keyframes admIn{from{opacity:0;transform:translateY(22px)}to{opacity:1;transform:none}}
+#adminPanel .mini-btn{min-height:44px;padding:10px 16px;display:inline-flex;align-items:center;justify-content:center;text-align:center}
+#adminPanel .adm-actions{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+#adminPanel .adm-actions .mini-btn{width:100%}
+#adminPanel .arow .mini-btn{min-width:76px;flex:0 0 auto}
+#adminPanel .big-btn,#adminPanel .ghost-btn{min-height:52px;display:flex;align-items:center;justify-content:center}
+#adminPanel .adm-chips button{min-height:42px}
 @media print{body>*{display:none!important}#adminPanel{display:block!important;position:static!important}#adminPanel .sheet{height:auto;max-height:none;overflow:visible;max-width:none}.adm-top,.adm-tabs,.adm-actions,#adminPanel .ghost-btn{display:none!important}}
 
 
@@ -1464,6 +1503,7 @@ html.dark .slide-txt p{color:#b8c7db}
   <div class="adm-scrim" onclick="closeAdmMenu()"></div>
   <aside class="adm-drawer" id="admDrawer" aria-label="Admin menu">
     <div class="drawer-head"><span class="logo-ring"><img src="https://res.cloudinary.com/ddeyhpd2/image/upload/v1796855631/habib-telecom/logo.jpg" alt="Habib Telecom logo"></span><span class="drawer-brand"><b class="shop-name" data-shop-name><span class="sn-a">HABIB</span> <span class="sn-b">TELECOM</span></b><small class="tagline">Admin Panel</small></span></div>
+    <button type="button" data-admtab="home" onclick="admGo('home')"><span class="menu-ic"><img src="https://res.cloudinary.com/ddeyhpd2/image/upload/v1796855631/habib-telecom/logo.jpg" alt=""></span><span class="menu-lb">Admin Home</span></button>
     <h4>Manage shop</h4>
     <button type="button" data-admtab="products" onclick="admGo('products')"><span class="menu-ic"><img src="https://res.cloudinary.com/ddeyhpd2/image/upload/v1796855589/habib-telecom/a55.png" alt=""></span><span class="menu-lb">Products</span></button>
     <button type="button" data-admtab="categories" onclick="admGo('categories')"><span class="menu-ic"><img src="https://res.cloudinary.com/ddeyhpd2/image/upload/v1796855602/habib-telecom/earbuds.jpg" alt=""></span><span class="menu-lb">Categories</span></button>
@@ -1487,9 +1527,8 @@ html.dark .slide-txt p{color:#b8c7db}
       <button class="adm-hamb" id="admHamb" type="button" onclick="toggleAdmMenu()" aria-label="Admin menu" aria-expanded="false"><span class="hb-line"></span><span class="hb-line"></span><span class="hb-line"></span></button>
       <span class="logo-ring"><img src="https://res.cloudinary.com/ddeyhpd2/image/upload/v1796855631/habib-telecom/logo.jpg" alt="Habib Telecom logo"></span>
       <div><small>Habib Telecom</small><h2>Admin Panel</h2></div>
-      <button class="adm-x" type="button" onclick="closePanel()" aria-label="Close admin">&times;</button>
+      <button class="adm-x" id="admXBtn" type="button" onclick="closePanel()" aria-label="Close admin">&times;</button>
     </div>
-    <p class="sub">Every sector is separate — tap the three lines for the menu. All reports are inside Admin. Design is locked for safety.</p>
     <div class="adm-tabs">
       <button type="button" data-tab="products" class="on">Products</button>
       <button type="button" data-tab="categories">Categories</button>
@@ -1507,9 +1546,10 @@ html.dark .slide-txt p{color:#b8c7db}
       <button type="button" data-tab="reviews">Reviews</button>
       <button type="button" data-tab="reports">Reports</button>
     </div>
+    <h3 class="adm-sector-title" id="admSectorTitle">Admin Home</h3>
     <div id="admBody"></div>
-    <button class="ghost-btn" type="button" onclick="closePanel()">Close Panel</button>
-    <button class="ghost-btn" type="button" onclick="closePanel()">Log Out</button>
+    <button class="ghost-btn" id="admCloseBtn" type="button" onclick="closePanel()">Close Panel</button>
+    <button class="ghost-btn" id="admLogoutBtn" type="button" onclick="admLogout()">Log Out</button>
   </div>
 </div>
 
@@ -2727,13 +2767,15 @@ function bnavGo(i, target){
 window.__bnav = { go: bnavGo };
 
 /* ---------- admin: login modal + panel stub ---------- */
-function openLogin(){ if (currentView === 'adminlogin') return; showView('adminlogin', null, true); }
+function admSessionEmail(){ try{ const em=sessionStorage.getItem('habib_admin_email')||localStorage.getItem('habib_admin_email')||''; if(em && typeof isAdminEmail==='function' && isAdminEmail(em)) return em; }catch(e){} if(typeof fbAuth!=='undefined' && fbAuth && fbAuth.currentUser && typeof isAdminEmail==='function' && isAdminEmail(fbAuth.currentUser.email)) return fbAuth.currentUser.email; return ''; }
+function openLogin(){ if (admSessionEmail()){ openPanel(); return; } if (currentView === 'adminlogin') return; showView('adminlogin', null, true); }
 function closeLogin(){ goBack(); }
-function openPanel(){ renderAdmin(); document.getElementById('adminPanel').classList.add('open'); }
-function closePanel(){ document.body.classList.remove('adm-menu-open'); document.getElementById('adminPanel').classList.remove('open'); if (currentView === 'adminlogin') goBack(); }
+function openPanel(){ renderAdmin(); document.getElementById('adminPanel').classList.add('open'); try{sessionStorage.setItem('habib_adm_state',JSON.stringify({open:true,tab:admTab}));}catch(e){} }
+function closePanel(){ document.body.classList.remove('adm-menu-open'); const h=document.getElementById('admHamb'); if(h)h.setAttribute('aria-expanded','false'); document.getElementById('adminPanel').classList.remove('open'); try{sessionStorage.removeItem('habib_adm_state');}catch(e){} if (currentView === 'adminlogin'){ viewStack=[]; showView('home'); } }
+async function admLogout(){ try{sessionStorage.removeItem('habib_admin_email');localStorage.removeItem('habib_admin_email');}catch(e){} try{ if(typeof fbAuth!=='undefined' && fbAuth && fbAuth.currentUser && isAdminEmail(fbAuth.currentUser.email)) await fbAuth.signOut(); }catch(e){} admTab='home'; closePanel(); showToast('Logged out'); }
 function toggleAdmMenu(){ document.body.classList.toggle('adm-menu-open'); const b=document.getElementById('admHamb'); if(b)b.setAttribute('aria-expanded',document.body.classList.contains('adm-menu-open')); }
 function closeAdmMenu(){ document.body.classList.remove('adm-menu-open'); }
-function admGo(tab){ admTab=tab; closeAdmMenu(); renderAdmin(); const sh=document.querySelector('#adminPanel .sheet'); if(sh)sh.scrollTop=0; }
+function admGo(tab){ admTab=tab; closeAdmMenu(); renderAdmin(); try{sessionStorage.setItem('habib_adm_state',JSON.stringify({open:true,tab:admTab}));}catch(e){} const sh=document.querySelector('#adminPanel .sheet'); if(sh)sh.scrollTop=0; }
 document.getElementById('loginForm').addEventListener('submit', async e => {
   e.preventDefault();
   const em = document.getElementById('admEmail').value.trim();
@@ -2741,12 +2783,12 @@ document.getElementById('loginForm').addEventListener('submit', async e => {
   let _ok=false; try{ _ok = await admLoginAttempt(em,pw); }catch(err){ _ok=false; }
   if (_ok){
     document.getElementById('loginErr').classList.remove('show');
-    openPanel();
+    admTab='home'; openPanel();
   } else {
     document.getElementById('loginErr').classList.add('show');
   }
 });
-let admTab = 'products';
+let admTab = 'home';
 function renderAdmin(){
   document.querySelectorAll('.adm-tabs button').forEach(b => b.classList.toggle('on', b.dataset.tab === admTab));
   const body = document.getElementById('admBody');
@@ -2907,6 +2949,7 @@ function votePred(choice){
   renderPrediction(); showToast(tr('Vote counted — thank you!'));
 }
 function admSwitch(id,on,label){return '<div class="arow"><div class="ai"><b>'+label+'</b></div><button type="button" class="switch-btn" role="switch" aria-checked="'+on+'" id="'+id+'"><span class="sw-track"><span class="sw-knob"></span></span><span>'+(on?'On':'Off')+'</span></button></div>';}
+function admGuide(t){return '<p class="adm-guide">Image: '+t+'</p>';}
 function admField(id,label,val){return '<div class="adm-field"><label>'+label+'</label><input id="'+id+'" type="text" value="'+esc(val)+'"></div>';}
 function admPassField(id,label,auto){return '<div class="adm-field"><label>'+label+'</label><input id="'+id+'" type="password" autocomplete="'+auto+'" value=""></div>';}
 function renderAdmSponsor(body){
@@ -2921,7 +2964,7 @@ function renderAdmSponsor(body){
     admSwitch('spOn'+i,x.active!==false,'Show this poster')+
     admField('spTitle'+i,'Event title',x.title)+admField('spSub'+i,'Subtitle',x.sub)+
     admField('spDate'+i,'Date / season',x.date)+admField('spLink'+i,'CTA link',x.link)+
-    admField('spImg'+i,'Image URL (1200×600)',x.img)+
+    admField('spImg'+i,'Image URL',x.img)+admGuide('PNG/JPG • 1200×600 px wide poster')+
     '<div class="adm-actions"><button class="mini-btn" type="button" data-sp-up="'+i+'">Upload image</button>'+
     (slides.length>1?'<button class="mini-btn danger" type="button" data-sp-del="'+i+'">Delete poster</button>':'')+'</div></div>').join('')+
    '<div class="adm-actions"><button class="mini-btn" type="button" id="spSave">Save banner frame</button>'+
@@ -2968,7 +3011,7 @@ function renderAdmPred(body){
    admSwitch('wpOn'+i,po.active!==false&&po.enabled!==false,'Show this winner poster')+
    admField('wpTitle'+i,'Poster title',po.title||'Prediction Winner')+admField('wpName'+i,'Winner name',i===0?winnerPosterData().name:(po.name||''))+
    admField('wpGift'+i,'Gift won',i===0?winnerPosterData().gift:(po.gift||''))+admField('wpMsg'+i,'Congratulations message',po.message||'')+
-   admField('wpPhoto'+i,'Winner photo URL',po.photo||'')+
+   admField('wpPhoto'+i,'Winner photo URL',po.photo||'')+admGuide('PNG/JPG • 1200×600 px wide poster, winner on right side')+
    (po.photo?'<img class="adm-poster-prev" src="'+esc(po.photo)+'" alt="Winner photo preview">':'')+
    '<div class="adm-actions"><button class="mini-btn" type="button" data-wp-up="'+i+'">Upload winner photo</button>'+
    (i===0?'<button class="mini-btn" type="button" id="wpUseWinner" '+(pred.winner?'':'disabled style="opacity:.45"')+'>Use lottery winner</button>':'')+
@@ -3161,10 +3204,12 @@ function renderAdmVideoAd(body){
     '<button type="button" class="mini-btn" data-va-tog="'+i+'">'+(a.enabled?'On':'Off')+'</button>'+
     '<button type="button" class="mini-btn" data-va-up="'+i+'">↑</button>'+
     '<button type="button" class="mini-btn" data-va-del="'+i+'">Delete</button></div>'+
-    admField('vaSrc'+i,'MP4 video URL — '+esc(a.title),a.src||'')).join('')+
+    admGuide('Video: MP4 • 854×480 or 1280×720 px, short ad')+'<button class="mini-btn" type="button" data-va-upload="'+i+'">Upload video from gallery</button>'+admField('vaSrc'+i,'MP4 video URL (auto after upload)',a.src||'')).join('')+
    '<button class="mini-btn" type="button" id="vaSave">Save video URLs</button>'+
-   admField('vaTitle','New ad title','')+admField('vaNewSrc','New ad MP4 video URL','')+
+   admField('vaTitle','New ad title','')+admGuide('Video: MP4 • 854×480 or 1280×720 px, short ad')+'<button class="mini-btn" type="button" id="vaNewUpload">Upload new video from gallery</button>'+admField('vaNewSrc','New ad MP4 URL (auto after upload)','')+
    '<button class="mini-btn" type="button" id="vaAdd">Add ad</button><div class="saved" id="admSaved">Saved.</div>';
+  body.querySelectorAll('[data-va-upload]').forEach(b=>b.addEventListener('click',()=>{const i=+b.dataset.vaUpload;admUploadVideo(u=>{videoAd.ads[i].src=u;delete videoAd.ads[i].yt;save(LS_VIDEOAD,videoAd);renderVideoAd();renderAdmin();});}));
+  document.getElementById('vaNewUpload').addEventListener('click',()=>admUploadVideo(u=>{document.getElementById('vaNewSrc').value=u;}));
   document.getElementById('vaOn').addEventListener('click',()=>{videoAd.enabled=!videoAd.enabled;save(LS_VIDEOAD,videoAd);renderVideoAd();renderAdmin();});
   body.querySelectorAll('[data-va-tog]').forEach(b=>b.addEventListener('click',()=>{const a=videoAd.ads[+b.dataset.vaTog];a.enabled=!a.enabled;save(LS_VIDEOAD,videoAd);renderVideoAd();renderAdmin();}));
   body.querySelectorAll('[data-va-del]').forEach(b=>b.addEventListener('click',()=>{videoAd.ads.splice(+b.dataset.vaDel,1);save(LS_VIDEOAD,videoAd);renderVideoAd();renderAdmin();}));
@@ -3390,15 +3435,22 @@ function admChips(id,opts,val){ return '<div class="adm-chips" id="'+id+'" data-
 function bindChips(body){ body.querySelectorAll('.adm-chips').forEach(c=>c.querySelectorAll('button').forEach(b=>b.addEventListener('click',()=>{c.dataset.val=b.dataset.v;c.querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===b));}))); }
 function admArea(id,label,val){return '<div class="adm-field"><label>'+label+'</label><textarea id="'+id+'" rows="3">'+esc(val||'')+'</textarea></div>';}
 let admEditId=null;
+function admUploadVideo(cb){const inp=document.createElement('input');inp.type='file';inp.accept='video/mp4,video/*';
+ inp.addEventListener('change',async()=>{const f=inp.files[0];if(!f)return;showToast('Uploading video…');
+  try{const fd=new FormData();fd.append('file',f);fd.append('upload_preset','habib-telecom');
+   const r=await fetch('https://api.cloudinary.com/v1_1/ddeyhpd2/video/upload',{method:'POST',body:fd});const j=await r.json();
+   if(j.secure_url){cb(j.secure_url);showToast('Video uploaded');return;}throw 0;}
+  catch(e){showToast('Video upload failed — check internet');}});
+ inp.click();}
 function renderAdmProducts(body){
   const p=products.find(x=>x.id===admEditId)||{name:'',brand:'samsung',brandName:'Samsung',price:'',old:'',cond:'new',stock:'In Stock',qty:'',img:'',gal:[],colors:[],variants:[],badges:[],spec:'',warranty:'1-year official warranty',rating:4.5,reviews:0,best:false};
   body.innerHTML='<div class="adm-card"><h3>'+(admEditId?'Edit product':'Add new product')+'</h3>'+
    admField('apName','Product name',p.name)+admField('apBrandName','Brand name',p.brandName)+admField('apBrand','Brand key (samsung/xiaomi/realme/tecno/infinix/itel)',p.brand)+
    '<div class="adm-grid2">'+admField('apPrice','Price (৳)',p.price)+admField('apOld','Old price (৳)',p.old)+'</div>'+
    '<div class="adm-field"><label>Type</label>'+admChips('apCond',[['new','New Phone'],['used','Used Phone'],['accessory','Accessory']],p.cond)+'</div>'+
-   '<div class="adm-grid2">'+admField('apStock','Stock text (In Stock / Grade A • Battery 91%)',p.stock)+admField('apQty','Stock quantity',p.qty??'')+'</div>'+
-   admField('apImg','Main photo URL',p.img)+'<button class="mini-btn" type="button" id="apUpload">Upload main photo</button>'+
-   admArea('apGal','Gallery photo URLs (one per line)',(p.gal||[]).join('\n'))+
+   '<div class="adm-grid2">'+admField('apStock','Stock / Grade',p.stock)+admField('apQty','Stock quantity',p.qty??'')+'</div>'+
+   admField('apImg','Main photo URL',p.img)+admGuide('PNG/JPG • 800×800 px square')+'<button class="mini-btn" type="button" id="apUpload">Upload main photo</button>'+admGuide('Gallery photos: PNG/JPG • 800×800 px square each')+
+   admArea('apGal','Gallery photo URLs (one per line)',(p.gal||[]).join('\n'))+'<button class="mini-btn" type="button" id="apGalUpload">Upload gallery photo</button>'+
    admField('apColors','Colours (comma separated)',(p.colors||[]).join(', '))+
    admField('apVariants','RAM/Storage variants (comma separated)',(p.variants&&p.variants.length?p.variants:[ramOf(p)]).filter(Boolean).join(', '))+
    admField('apBadges','Badges (comma separated)',(p.badges||[]).join(', '))+
@@ -3413,6 +3465,7 @@ function renderAdmProducts(body){
   bindChips(body);
   let best=!!p.best; const bs=document.getElementById('apBest'); bs.addEventListener('click',()=>{best=!best;bs.setAttribute('aria-checked',best);bs.querySelector('span:last-child').textContent=best?'On':'Off';});
   document.getElementById('apUpload').addEventListener('click',()=>admUpload(u=>{document.getElementById('apImg').value=u;}));
+  document.getElementById('apGalUpload').addEventListener('click',()=>admUpload(u=>{const t=document.getElementById('apGal');t.value=(t.value.trim()?t.value.trim()+'\n':'')+u;}));
   const cancel=document.getElementById('apCancel'); if(cancel)cancel.addEventListener('click',()=>{admEditId=null;renderAdmin();});
   body.querySelectorAll('[data-apedit]').forEach(b=>b.addEventListener('click',()=>{admEditId=b.dataset.apedit;renderAdmin();document.getElementById('adminPanel').querySelector('.sheet').scrollTop=0;}));
   body.querySelectorAll('[data-apdel]').forEach(b=>b.addEventListener('click',()=>{ if(b.dataset.confirm){products=products.filter(x=>x.id!==b.dataset.apdel);save(LS_PRODUCTS,products);renderGrid();renderAdmin();}else{b.dataset.confirm='1';b.textContent='Sure?';} }));
@@ -3430,7 +3483,7 @@ function renderAdmProducts(body){
 function renderAdmCats(body){
   body.innerHTML='<p class="sub">Category name, photo and which products it opens. Design stays locked.</p>'+
    shopCats.map((c,i)=>'<div class="adm-card"><div class="arow"><img src="'+esc(c.img)+'" alt=""><div class="ai"><b>'+esc(c.name)+'</b><small>Opens: '+esc(c.filter)+'</small></div><button class="mini-btn" type="button" data-cat-tog="'+i+'">'+(c.active?'On':'Off')+'</button><button class="mini-btn danger" type="button" data-cat-del="'+i+'">Delete</button></div>'+
-   admField('catName'+i,'Category name',c.name)+admField('catImg'+i,'Photo URL',c.img)+'<button class="mini-btn" type="button" data-cat-up="'+i+'">Upload photo</button>'+
+   admField('catName'+i,'Category name',c.name)+admField('catImg'+i,'Photo URL',c.img)+admGuide('PNG/JPG • 800×800 px square')+'<button class="mini-btn" type="button" data-cat-up="'+i+'">Upload photo</button>'+
    '<div class="adm-field"><label>Opens</label>'+admChips('catFilter'+i,[['all','All'],['new','New'],['used','Used'],['accessory','Accessories']],c.filter)+'</div></div>').join('')+
    '<button class="big-btn" type="button" id="catSave">Save categories</button><button class="ghost-btn" type="button" id="catAdd">Add category</button><div class="saved" id="admSaved">Saved.</div>';
   bindChips(body);
@@ -3443,7 +3496,7 @@ function renderAdmCats(body){
 function renderAdmBanners(body){
   body.innerHTML='<p class="sub">Top hero carousel posters (3 or more). Add, edit, on/off or delete slides. Photo + text only — layout locked.</p>'+
    shopBanners.map((b,i)=>'<div class="adm-card"><div class="arow"><img src="'+esc(b.img)+'" alt=""><div class="ai"><b>'+esc(b.title)+'</b></div><button class="mini-btn" type="button" data-bn-tog="'+i+'">'+(b.active?'On':'Off')+'</button><button class="mini-btn danger" type="button" data-bn-del="'+i+'">Delete</button></div>'+
-   admField('bnKick'+i,'Small top text',b.kick)+admField('bnTitle'+i,'Title',b.title)+admArea('bnSub'+i,'Subtitle',b.sub)+admField('bnCta'+i,'Button text',b.cta||'Shop Now')+admField('bnImg'+i,'Photo URL',b.img)+'<button class="mini-btn" type="button" data-bn-up="'+i+'">Upload photo</button></div>').join('')+
+   admField('bnKick'+i,'Small top text',b.kick)+admField('bnTitle'+i,'Title',b.title)+admArea('bnSub'+i,'Subtitle',b.sub)+admField('bnCta'+i,'Button text',b.cta||'Shop Now')+admField('bnImg'+i,'Photo URL',b.img)+admGuide('PNG/JPG • 1200×600 px wide poster')+'<button class="mini-btn" type="button" data-bn-up="'+i+'">Upload photo</button></div>').join('')+
    '<button class="big-btn" type="button" id="bnSave">Save banners</button><button class="ghost-btn" type="button" id="bnAdd">Add banner</button><div class="saved" id="admSaved">Saved.</div>';
   body.querySelectorAll('[data-bn-tog]').forEach(b=>b.addEventListener('click',()=>{const x=shopBanners[+b.dataset.bnTog];x.active=!x.active;save(LS_BANNERS,shopBanners);renderCarousel();renderAdmin();}));
   body.querySelectorAll('[data-bn-del]').forEach(b=>b.addEventListener('click',()=>{shopBanners.splice(+b.dataset.bnDel,1);save(LS_BANNERS,shopBanners);renderCarousel();renderAdmin();}));
@@ -3466,7 +3519,7 @@ function renderAdmOffers(body){
 function renderAdmServices(body){
   body.innerHTML='<p class="sub">Service title, text and photo. Card design locked.</p>'+
    shopServices.map((s,i)=>'<div class="adm-card"><div class="arow"><img src="'+esc(s.img)+'" alt=""><div class="ai"><b>'+esc(s.title)+'</b></div><button class="mini-btn" type="button" data-sv-tog="'+i+'">'+(s.active?'On':'Off')+'</button></div>'+
-   admField('svTitle'+i,'Title',s.title)+admField('svSub'+i,'Text',s.sub)+admField('svImg'+i,'Photo URL',s.img)+'<button class="mini-btn" type="button" data-sv-up="'+i+'">Upload photo</button></div>').join('')+
+   admField('svTitle'+i,'Title',s.title)+admField('svSub'+i,'Text',s.sub)+admField('svImg'+i,'Photo URL',s.img)+admGuide('PNG/JPG • 800×600 px')+'<button class="mini-btn" type="button" data-sv-up="'+i+'">Upload photo</button></div>').join('')+
    '<button class="big-btn" type="button" id="svSave">Save services</button><div class="saved" id="admSaved">Saved.</div>';
   body.querySelectorAll('[data-sv-tog]').forEach(b=>b.addEventListener('click',()=>{const s=shopServices[+b.dataset.svTog];s.active=!s.active;save(LS_SERVICES,shopServices);renderServices();renderAdmin();}));
   body.querySelectorAll('[data-sv-up]').forEach(b=>b.addEventListener('click',()=>admUpload(u=>{document.getElementById('svImg'+b.dataset.svUp).value=u;})));
@@ -3522,11 +3575,15 @@ function renderAdmShop(body){
 }
 function renderAdmOrders(body){
   const ords=getOrders();
-  body.innerHTML=ords.length?ords.map((o,i)=>{const steps=o.delivery==='Pickup from Shop'?TRACK_STEPS_PICKUP:TRACK_STEPS;
+  const isDel=o=>String(o.delivery||'').toLowerCase().indexOf('pickup')<0;
+  const keep=o=>admOrderFilter==='new'?(o.status||0)===0:admOrderFilter==='active'?(o.status||0)<4:admOrderFilter==='delivery'?(isDel(o)&&(o.status||0)<4):true;
+  const chips='<div class="adm-chips" style="margin-bottom:12px">'+[['all','All Orders'],['new','New'],['active','Active'],['delivery','Delivery']].map(x=>'<button type="button" class="'+(admOrderFilter===x[0]?'on':'')+'" onclick="admOrdersGo(\''+x[0]+'\')">'+x[1]+'</button>').join('')+'</div>';
+  const shown=ords.map((o,i)=>({o,i})).filter(x=>keep(x.o));
+  body.innerHTML=chips+(shown.length?shown.map(({o,i})=>{const steps=o.delivery==='Pickup from Shop'?TRACK_STEPS_PICKUP:TRACK_STEPS;
    return '<div class="adm-card"><div class="ai"><b>'+esc(o.id)+' • '+esc(o.total||'')+'</b><small>'+esc(o.name||'')+' • '+esc(o.phone||'')+'<br>'+esc(o.items||'')+'<br>'+esc(displayPaymentMethod(o))+' • '+esc(o.delivery||'')+'<br>'+esc(o.address||'')+'</small></div>'+
    '<div class="adm-field"><label>Status</label>'+admChips('ordStatus'+i,steps.map((st,j)=>[String(j),st]),String(o.status||0))+'</div>'+
    admField('ordTrx'+i,'TrxID',o.trxid||'')+'<button class="mini-btn" type="button" data-ord-save="'+i+'">Save order</button></div>';}).join('')
-   :'<p class="sub" style="padding:14px 0">No orders yet.</p>';
+   :'<p class="sub" style="padding:14px 0">No orders in this list.</p>');
   bindChips(body);
   body.querySelectorAll('[data-ord-save]').forEach(b=>b.addEventListener('click',()=>{const i=+b.dataset.ordSave;ords[i].status=parseInt(document.getElementById('ordStatus'+i).dataset.val,10);ords[i].trxid=document.getElementById('ordTrx'+i).value.trim()||'—';save(LS_ORDERS,ords);renderAdmin();showToast('Order updated');}));
 }
@@ -3624,10 +3681,29 @@ function custReportCsv(){
   downloadCSV('my-habib-report.csv',[['order','date','items','total','payment','delivery','trxid']].concat(ords.map(o=>[o.id,o.date||'',o.items,o.total,o.method,o.delivery,o.trxid])));
 }
 
+let admOrderFilter='all';
+function admOrdersGo(f){ admOrderFilter=f; admGo('orders'); }
+function renderAdmHome(body){
+  const ords=getOrders();
+  const isDel=o=>String(o.delivery||'').toLowerCase().indexOf('pickup')<0;
+  const nw=ords.filter(o=>(o.status||0)===0).length;
+  const act=ords.filter(o=>(o.status||0)<4).length;
+  const del=ords.filter(o=>isDel(o)&&(o.status||0)<4).length;
+  const card=(f,t,d,n)=>'<button type="button" class="adm-order-card" data-adm-order="'+f+'" onclick="admOrdersGo(\''+f+'\')"><span><small>Orders</small><b>'+t+'</b><br><span>'+d+'</span></span><span class="adm-oc-n">'+n+'</span></button>';
+  body.innerHTML='<div class="adm-home-welcome"><small>Habib Telecom</small><h3>Admin Home</h3><p>Three lines = every sector.</p></div><div class="adm-order-cards">'
+   +card('new','New Orders','Just placed — check first',nw)
+   +card('active','Active Orders','Not delivered yet',act)
+   +card('delivery','Delivery Orders','Home delivery running',del)
+   +'</div>';
+}
 renderAdmin=function(){
   document.querySelectorAll('.adm-tabs button').forEach(b=>b.classList.toggle('on',b.dataset.tab===admTab));
   document.querySelectorAll('[data-admtab]').forEach(b=>b.classList.toggle('on',b.dataset.admtab===admTab));
+  const titles={home:'Admin Home',products:'Products',categories:'Categories',banners:'Banners',offers:'Offers',sponsor:'Sponsor / Winner Poster',prediction:'Prediction & Lottery',videoad:'Video Ad',services:'Services',shop:'Shop Settings',orders:'Orders',customers:'Customers',complaints:'Complaints',exchange:'Exchange',reviews:'Reviews',reports:'All Reports'};
+  const st=document.getElementById('admSectorTitle'); if(st)st.textContent=titles[admTab]||'Admin';
   const body=document.getElementById('admBody');
+  if(admTab==='home')renderAdmHome(body);
+  else
   if(admTab==='products')renderAdmProducts(body);
   else if(admTab==='categories')renderAdmCats(body);
   else if(admTab==='banners')renderAdmBanners(body);
@@ -3688,7 +3764,7 @@ async function fbInit(){
   }catch(e){ fbReady=false; return false; }
 }
 function fbOnAuth(user){if(!user)return;const em=String(user.email||'').toLowerCase();
- if(isAdminEmail(em)){try{sessionStorage.setItem('habib_admin_email',em);}catch(e){}return;}
+ if(isAdminEmail(em)){try{sessionStorage.setItem('habib_admin_email',em);localStorage.setItem('habib_admin_email',em);}catch(e){}return;}
  if(em.endsWith('@customers.habibtelecom.app')){const phone=em.split('@')[0];const known=getAccounts()[phone]||getCust()||{};
   const prof={name:known.name||'Customer',phone:known.phone||phone,uid:user.uid,email:em};
   localStorage.setItem(LS_CUST,JSON.stringify(prof));
@@ -3718,7 +3794,7 @@ async function admLoginAttempt(em,pw){em=String(em||'').trim().toLowerCase();
   const cred=await fbAuth.signInWithEmailAndPassword(em,pw);
   const signed=String((cred&&cred.user&&cred.user.email)||'').toLowerCase();
   if(!isAdminEmail(signed)){try{await fbAuth.signOut();}catch(e){}return false;}
-  try{sessionStorage.setItem('habib_admin_email',signed);}catch(e){}
+  try{sessionStorage.setItem('habib_admin_email',signed);localStorage.setItem('habib_admin_email',signed);}catch(e){}
   try{await fbPull();}catch(e){}return true;}
  return em===ADMIN.email&&pw===ADMIN.password;}
 /* Change admin password: reauthenticate with current password, then updatePassword.
@@ -3791,6 +3867,8 @@ initReveal();
   let saved = null;
   try { saved = JSON.parse(sessionStorage.getItem(SS_VIEW) || 'null'); } catch(e){}
   const st = (history.state && history.state.view) ? history.state : (saved && saved.view ? saved : {view: 'home'});
+  let admState=null; try{admState=JSON.parse(sessionStorage.getItem('habib_adm_state')||'null');}catch(e){}
+  if(admState && admState.open && admSessionEmail()){ admTab=admState.tab||'home'; viewStack=[]; showView('home',null,false); openPanel(); return; }
   if (st.view === 'checkout' && cart.length) {
     loadCheckoutDraft();
     viewStack = [{view: 'cart', param: null}, {view: 'checkout', param: null}];
