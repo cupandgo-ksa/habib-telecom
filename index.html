@@ -1393,7 +1393,7 @@ html.dark .slide-txt p{color:#b8c7db}
   <section class="auth-panel" aria-label="Admin login">
     <div class="login-head"><span class="home-logo"><img src="https://res.cloudinary.com/ddeyhpd2/image/upload/v1796855631/habib-telecom/logo.jpg" alt="Habib Telecom"></span><b class="shop-name" data-shop-name><span class="sn-a">HABIB</span> <span class="sn-b">TELECOM</span></b><small>Shop Owner</small></div>
     <h2>Admin Login</h2>
-    <p class="sub">Shop owner only. Sign in with the admin Gmail and password to manage products, offers and orders. First time with an approved admin email? Set your own password with Create Admin Account below. Customers, please use My Account to log in.</p>
+    <p class="sub">Shop owner only. Sign in with the admin email and password created in Firebase Console to manage products, offers and orders. Admin accounts cannot be created on this website. Customers, please use My Account to log in.</p>
     <form id="loginForm">
       <div class="field"><label for="admEmail">Email (Gmail)</label>
         <input id="admEmail" type="email" placeholder="admin@habibtelecom.com" autocomplete="username" required></div>
@@ -1401,7 +1401,6 @@ html.dark .slide-txt p{color:#b8c7db}
         <input id="admPass" type="password" placeholder="Password" autocomplete="current-password" required></div>
       <div class="err" id="loginErr">Wrong email or password. Try again.</div>
       <button class="big-btn" type="submit">Log In</button>
-      <button class="ghost-btn" type="button" id="admCreateBtn">First time? Create Admin Account</button>
     </form>
     <button class="ghost-btn" type="button" onclick="closeLogin()">Cancel</button>
   </section>
@@ -2729,13 +2728,6 @@ document.getElementById('loginForm').addEventListener('submit', async e => {
     document.getElementById('loginErr').classList.add('show');
   }
 });
-document.getElementById('admCreateBtn').addEventListener('click', async () => {
-  const em = document.getElementById('admEmail').value.trim();
-  const pw = document.getElementById('admPass').value;
-  let _ok=false; try{ _ok = await admCreateAttempt(em,pw); }catch(err){ _ok=false; }
-  if (_ok){ document.getElementById('loginErr').classList.remove('show'); openPanel(); }
-  else { const e=document.getElementById('loginErr'); e.textContent='Cannot create: use an approved admin email and a password of 6+ characters. If the account already exists, Log In.'; e.classList.add('show'); }
-});
 let admTab = 'products';
 function renderAdmin(){
   document.querySelectorAll('.adm-tabs button').forEach(b => b.classList.toggle('on', b.dataset.tab === admTab));
@@ -3395,7 +3387,7 @@ function renderAdmShop(body){
    '<div class="adm-card"><h3>Payment numbers (Send Money)</h3>'+admField('stBkash','bKash number',s.bkash)+admField('stNagad','Nagad number',s.nagad)+admField('stRocket','Rocket number',s.rocket)+'</div>'+
    '<div class="adm-card"><h3>Delivery charges</h3><div class="adm-grid2">'+admField('stDelDhaka','Inside Dhaka (৳)',s.delDhaka)+admField('stDelOutside','Outside Dhaka (৳)',s.delOutside)+'</div>'+admField('stFreeOver','FREE delivery over (৳)',s.freeOver)+'</div>'+
    '<button class="big-btn" type="button" id="stSave">Save shop settings</button><div class="saved" id="admSaved">Saved — shop updated everywhere.</div>'+
-   '<div class="adm-card"><h3>Admin login emails</h3><p class="sub">Only these emails can open admin. Handover: add the client email here, the client creates the admin account with their own password on the Admin Login page, then remove the old email. The last admin email cannot be removed.</p>'+
+   '<div class="adm-card"><h3>Admin login emails</h3><p class="sub">Only these emails can open admin. Admin accounts are created only in Firebase Console Authentication by the owner — never on this website. Handover: add the client email here, create that user in Firebase Console, then remove the old email. The last admin email cannot be removed.</p>'+
    getAdminEmails().map(e=>'<div class="arow"><div class="ai"><b>'+esc(e)+'</b></div><button class="mini-btn danger" type="button" data-adm-email-del="'+esc(e)+'">Remove</button></div>').join('')+
    admField('stNewAdminEmail','New admin email (Gmail)','')+'<button class="mini-btn" type="button" id="stAddAdminEmail">Add admin email</button><div class="saved" id="admEmailSaved">Saved — admin emails updated.</div></div>'+
    '<div class="adm-card"><h3>Firebase connected</h3><p class="sub">Project habib-telecom-b704c is built into the site. Admin login: Firebase Auth, only the Admin login emails above. Optional override config for this browser only:</p>'+admArea('stFbConfig','Firebase config JSON',localStorage.getItem(LS_FB_CONFIG)||'')+'<button class="mini-btn" type="button" id="stFbSave">Save Firebase config</button></div>'+
@@ -3627,15 +3619,6 @@ async function admLoginAttempt(em,pw){em=String(em||'').trim().toLowerCase();
   try{sessionStorage.setItem('habib_admin_email',signed);}catch(e){}
   try{await fbPull();}catch(e){}return true;}
  return em===ADMIN.email&&pw===ADMIN.password;}
-async function admCreateAttempt(em,pw){em=String(em||'').trim().toLowerCase();
- if(!fbValid(fbConfig()))return false;
- if(!fbReady)await fbInit();await fbRefreshAdminEmails();
- if(!isAdminEmail(em)||!fbAuth)return false;
- const cred=await fbAuth.createUserWithEmailAndPassword(em,pw);
- const signed=String((cred&&cred.user&&cred.user.email)||'').toLowerCase();
- if(!isAdminEmail(signed)){try{await fbAuth.signOut();}catch(e){}return false;}
- try{sessionStorage.setItem('habib_admin_email',signed);}catch(e){}
- try{await fbPull();}catch(e){}return true;}
 /* Customer login: Firebase Auth (phone mapped to an internal email) when configured */
 function custEmail(phone){ return String(phone).replace(/[^0-9]/g,'')+'@customers.habibtelecom.app'; }
 const _custSubmitLocal=custSubmit;
