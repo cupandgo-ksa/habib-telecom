@@ -4581,5 +4581,57 @@ fit();window.addEventListener('resize',fit);window.addEventListener('load',fit);
 if(window.ResizeObserver){var h=document.querySelector('.adm-top');if(h)new ResizeObserver(fit).observe(h);}
 setInterval(fit,1500);})();
 </script>
+
+<style>
+#igBack{position:fixed;inset:0;background:rgba(0,0,0,.6);backdrop-filter:blur(5px);-webkit-backdrop-filter:blur(5px);z-index:9999;display:none;align-items:center;justify-content:center;padding:18px}
+#igBack.on{display:flex}
+#igCard{position:relative;width:min(336px,100%);background:linear-gradient(160deg,#eaf5ff,#fff 42%,#e3f0ff);color:#0d2b45;border:1.5px solid rgba(30,136,229,.28);border-radius:26px;padding:20px 18px 14px;box-shadow:0 24px 60px rgba(0,0,0,.45),inset 0 1px 0 rgba(255,255,255,.35);animation:igPop .32s cubic-bezier(.2,1.4,.4,1);overflow:hidden}
+#igCard:before{content:"";position:absolute;inset:0;background:linear-gradient(115deg,transparent 30%,rgba(255,255,255,.16) 48%,transparent 62%);pointer-events:none}
+@keyframes igPop{from{transform:scale(.9) translateY(14px);opacity:0}}
+#igTop{display:flex;align-items:center;justify-content:flex-end;margin-bottom:8px;position:relative}
+#igX{width:30px;height:30px;border:1px solid rgba(30,136,229,.28);border-radius:50%;background:rgba(30,136,229,.07);color:#0d2b45;font-size:14px;cursor:pointer}
+#igHero{display:flex;align-items:center;gap:12px;margin-bottom:6px;position:relative}
+#igIcon{flex:0 0 54px;height:54px;border-radius:17px;background:#fff;border:1.5px solid rgba(30,136,229,.28);display:flex;align-items:center;justify-content:center;box-shadow:0 8px 20px rgba(0,0,0,.28);overflow:hidden;padding:4px;box-sizing:border-box}
+#igLogo{width:100%;height:100%;object-fit:contain;display:block}
+#igCard h3{margin:0;font-size:17.5px;line-height:1.25}
+#igCard .igSub{font-size:12.5px;color:#4a6a86;margin:2px 0 12px 66px;line-height:1.45;position:relative}
+.igStep{display:flex;gap:11px;align-items:center;margin:8px 0;font-size:13.5px;line-height:1.45;background:rgba(30,136,229,.07);border:1px solid rgba(30,136,229,.28);border-radius:15px;padding:9px 11px;position:relative}
+.igNum{flex:0 0 26px;height:26px;border-radius:50%;background:linear-gradient(135deg,#1e88e5,#1565c0);color:#fff;font-weight:800;display:flex;align-items:center;justify-content:center;font-size:13.5px;box-shadow:0 4px 10px rgba(0,0,0,.25)}
+.igSafe{background:rgba(30,136,229,.11);border:1px solid rgba(30,136,229,.28);border-radius:15px;padding:10px 12px;font-size:12.5px;line-height:1.5;margin:11px 0;position:relative}
+#igGo{width:100%;border:0;border-radius:999px;background:linear-gradient(135deg,#1e88e5,#1565c0);color:#fff;font-weight:800;font-size:15px;padding:13px;cursor:pointer;box-shadow:0 10px 24px rgba(0,0,0,.32);position:relative}
+#igGo:active{transform:scale(.98)}
+#igCancel{width:100%;border:0;background:none;color:#4a6a86;font-size:13px;font-weight:600;padding:9px;cursor:pointer;position:relative}
+</style>
+<div id="igBack"><div id="igCard" role="dialog" aria-modal="true">
+<div id="igTop"><button id="igX" aria-label="Close">✕</button></div>
+<div id="igHero"><div id="igIcon"><img id="igLogo" alt=""></div><h3 id="igTitle"></h3></div><div class="igSub" id="igSub"></div>
+<div class="igStep"><span class="igNum">1</span><span id="igS1"></span></div>
+<div class="igStep"><span class="igNum">2</span><span id="igS2"></span></div>
+<div class="igStep"><span class="igNum">3</span><span id="igS3"></span></div>
+<div class="igSafe" id="igSafe"></div>
+<button id="igGo"></button><button id="igCancel"></button>
+</div></div>
+<script>
+(function(){
+var KEY="habib_app_install_popup_v1",href="",curLang="en";
+var T={en:{t:"Install our app — easy!",sub:"Get the shop app on your phone. A warning may appear — don't worry:",s1:"Tap <b>Download Android App</b> below.",s2:"Open the file. If asked, tap <b>Allow / Install anyway</b> (Play Protect: <b>More details → Install anyway</b>).",s3:"Tap <b>Install</b>, then open the app. Done!",safe:"🛡 Official shop app. The warning is only because it is not from Play Store yet. No need to turn off Play Protect.",go:"⬇ Download Android App",cancel:"Later"},
+bn:{t:"আমাদের অ্যাপ ইনস্টল করুন — সহজ!",sub:"দোকানের অ্যাপ ফোনে নিন। সতর্কবার্তা আসতে পারে — ভয় নেই:",s1:"নিচে <b>অ্যান্ড্রয়েড অ্যাপ ডাউনলোড</b> চাপুন।",s2:"ফাইলটি খুলুন। জিজ্ঞেস করলে <b>Allow / Install anyway</b> চাপুন (Play Protect: <b>More details → Install anyway</b>)।",s3:"<b>Install</b> চাপুন, তারপর অ্যাপ খুলুন। হয়ে গেছে!",safe:"🛡 দোকানের অফিসিয়াল অ্যাপ। প্লে স্টোরে নেই বলেই সতর্কবার্তা। Play Protect বন্ধ করার দরকার নেই।",go:"⬇ অ্যান্ড্রয়েড অ্যাপ ডাউনলোড",cancel:"পরে"}};
+function inApp(){return !!(window.MRElectricApp||window.HabibCustomerApp||matchMedia('(display-mode: standalone)').matches||navigator.standalone);}
+function seen(){try{return localStorage.getItem(KEY);}catch(e){return null;}}
+function mark(v){try{localStorage.setItem(KEY,v);}catch(e){}}
+function siteLang(){return document.documentElement.lang==='bn'?'bn':'en';}
+function setLogo(){var imgs=document.querySelectorAll('header img, .logo-img, img[alt*="logo" i]');for(var i=0;i<imgs.length;i++){var src=imgs[i].currentSrc||imgs[i].src;if(src&&(src.indexOf('data:image')===0||/logo/i.test(src))){igLogo.src=src;return;}}}
+function apply(l){curLang=l;var t=T[l];igTitle.textContent=t.t;igSub.textContent=t.sub;igS1.innerHTML=t.s1;igS2.innerHTML=t.s2;igS3.innerHTML=t.s3;igSafe.textContent=t.safe;igGo.textContent=t.go;igCancel.textContent=t.cancel;}
+new MutationObserver(function(){if(igBack.classList.contains('on'))apply(siteLang());}).observe(document.documentElement,{attributes:true,attributeFilter:['lang']});
+function show(){var el=document.querySelector('[data-app-download]');if(!el)return;href=el.getAttribute('href')||((el.getAttribute('onclick')||'').match(/https:[^']+/)||[])[0]||'';setLogo();apply(siteLang());igBack.classList.add('on');}
+function close(v){igBack.classList.remove('on');if(v)mark(v);}
+document.addEventListener('click',function(e){var el=e.target.closest('[data-app-download]');if(!el)return;e.preventDefault();e.stopPropagation();show();},true);
+igGo.onclick=function(){close('installed');if(href)location.href=href;};
+igCancel.onclick=function(){close('dismissed');};
+igX.onclick=function(){close('dismissed');};
+igBack.addEventListener('click',function(e){if(e.target===igBack)close('dismissed');});
+window.addEventListener('load',function(){setTimeout(function(){if(!seen()&&!inApp())show();},1400);});
+})();
+</script>
 </body>
 </html>
