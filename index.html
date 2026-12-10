@@ -1200,7 +1200,7 @@ body.view-cart .bnav,body.view-detail .bnav,body.view-checkout .bnav,body.view-a
 #adminPanel .adm-del-ic{width:44px;height:44px;min-height:44px;flex:0 0 44px;padding:0;border-radius:50%;display:grid;place-items:center}
 #adminPanel .adm-del-ic svg{width:17px;height:17px}
 .va-card{display:flex;align-items:center;gap:12px}
-.va-card .ai{flex:1;min-width:0}.va-card .ai b{display:block;font-size:15px}.va-card .ai small{display:block;color:var(--muted);font-size:11.5px;margin-top:2px}#adminPanel .adm-del-ic{background:#fee2e2!important;color:#dc2626;box-shadow:none}#admBody{padding-bottom:76px}.adm-drawer-foot{position:sticky;bottom:0;background:linear-gradient(180deg,transparent,var(--sheet-bg) 28%)}
+.va-card .ai{flex:1;min-width:0}.va-card .ai b{display:block;font-size:15px}.va-card .ai small{display:block;color:var(--muted);font-size:11.5px;margin-top:2px}#adminPanel .adm-del-ic{background:#fee2e2!important;color:#dc2626;box-shadow:none}#admBody{padding-bottom:76px}
 .va-upload{width:100%;margin-top:10px}
 /* Admin pages clean premium: compact cards, minimal buttons, no clutter */
 #adminPanel .adm-card,#adminPanel .adm-sector{padding:14px;margin-bottom:12px;border-radius:22px}
@@ -1212,6 +1212,52 @@ body.view-cart .bnav,body.view-detail .bnav,body.view-checkout .bnav,body.view-a
 #adminPanel .mini-btn{min-height:44px;padding:9px 14px;font-size:13px}
 #adminPanel .ghost-btn{min-height:48px}
 .adm-url-field{display:none!important}
+.adm-pick{position:relative}
+.adm-pick-btn{width:100%;min-height:48px;display:flex;align-items:center;justify-content:space-between;gap:10px;padding:12px 16px;border:1px solid var(--border);border-radius:999px;background:var(--input-bg,#fff);color:var(--text);font:inherit;font-size:13.5px;font-weight:800;text-align:left;box-shadow:inset 0 1px 0 rgba(255,255,255,.7)}
+.adm-pick-btn svg{width:18px;height:18px;flex:0 0 18px;color:#1565c0;transition:transform .25s}
+.adm-pick.open .adm-pick-btn{border-color:#42a5f5;box-shadow:0 0 0 3px rgba(66,165,245,.20)}
+.adm-pick.open .adm-pick-btn svg{transform:rotate(180deg)}
+.adm-pick-menu{display:none;margin-top:8px;padding:8px;border:1px solid rgba(147,197,253,.65);border-radius:20px;background:var(--card);box-shadow:0 16px 34px rgba(21,101,192,.18)}
+.adm-pick.open .adm-pick-menu{display:block;animation:admPickIn .22s cubic-bezier(.22,1,.36,1) both}
+@keyframes admPickIn{from{opacity:0;transform:translateY(-6px)}to{opacity:1;transform:none}}
+.adm-pick-opt{width:100%;min-height:44px;display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 14px;border:0;border-radius:999px;background:transparent;color:var(--text);font:inherit;font-size:13.5px;font-weight:700;text-align:left}
+.adm-pick-opt.on{background:linear-gradient(135deg,#42a5f5,#1565c0);color:#fff;box-shadow:0 8px 18px rgba(21,101,192,.25)}
+.adm-pick-opt .adm-pick-check{opacity:0;font-weight:900}.adm-pick-opt.on .adm-pick-check{opacity:1}
+.adm-multi{display:flex;flex-wrap:wrap;gap:7px}
+.adm-multi button{min-height:40px;border:1px solid var(--border);background:var(--card);color:var(--text);font-weight:800;font-size:12px;padding:8px 13px;border-radius:999px}
+.adm-multi button.on{background:linear-gradient(135deg,#42a5f5,#1565c0);color:#fff;border-color:#1565c0}
+.adm-photo-slots{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:8px}
+.adm-photo-slot{border:1px solid rgba(147,197,253,.65);border-radius:20px;padding:10px;background:linear-gradient(165deg,var(--card),rgba(219,234,254,.35));text-align:center;box-shadow:0 10px 24px rgba(21,101,192,.10)}
+.adm-photo-slot b{display:block;font-size:12px;margin-bottom:8px}
+.adm-photo-slot .adm-photo-main{display:inline-block;margin-left:5px;padding:2px 7px;border-radius:999px;background:#1565c0;color:#fff;font-size:9px;letter-spacing:.06em;text-transform:uppercase}
+.adm-photo-thumb{height:92px;border-radius:16px;overflow:hidden;background:linear-gradient(145deg,#e0f2fe,#eff6ff);display:grid;place-items:center;color:#1565c0;font-size:11px;font-weight:900;padding:8px;box-sizing:border-box}
+.adm-photo-thumb img{width:100%;height:100%;object-fit:contain}
+.adm-photo-slot .mini-btn{width:100%;margin-top:8px;min-height:40px;padding:8px 6px;font-size:12px}
+.adm-photo-slot .adm-photo-remove{background:#fee2e2!important;color:#dc2626;box-shadow:none}
+.adm-thumb{width:100%;height:130px;object-fit:contain;border-radius:18px;border:1px solid var(--border);background:linear-gradient(145deg,#e0f2fe,#eff6ff);margin:8px 0}
+.adm-var-row{border:1px solid rgba(147,197,253,.65);border-radius:20px;padding:12px;margin-top:10px;background:linear-gradient(165deg,var(--card),rgba(219,234,254,.30))}
+.adm-var-row .adm-var-head{display:flex;align-items:center;justify-content:space-between}
+.adm-var-row .adm-var-head b{font-size:13px}
+.adm-var-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+/* Delete = same premium pill shape/size as On/Off toggle, everywhere in Admin */
+#adminPanel .switch-btn{width:96px;height:44px;min-height:44px;flex:0 0 96px;box-sizing:border-box;justify-content:space-between;padding:5px 12px 5px 5px;border-radius:999px;background:linear-gradient(145deg,#fff,#eaf4ff);border:1px solid rgba(147,197,253,.75);box-shadow:0 8px 18px rgba(21,101,192,.14),inset 0 1px 0 #fff}
+html.dark #adminPanel .switch-btn{background:linear-gradient(145deg,#1e293b,#16345f)}
+#adminPanel .switch-btn .sw-track{width:44px;height:30px;flex:0 0 44px;box-sizing:border-box;padding:3px}
+#adminPanel .switch-btn .sw-knob{width:22px;height:22px}
+#adminPanel .switch-btn[aria-checked="true"] .sw-knob{transform:translateX(16px)}
+#adminPanel .adm-del-ic,#adminPanel .adm-del-btn,#adminPanel .adm-photo-remove{width:96px!important;height:44px!important;min-height:44px!important;flex:0 0 96px;box-sizing:border-box;display:inline-flex!important;align-items:center;justify-content:center;gap:7px;padding:5px 10px!important;border-radius:999px!important;border:1px solid rgba(248,113,113,.55)!important;background:linear-gradient(145deg,#fff1f2,#ffe4e6)!important;color:#dc2626!important;font-weight:900;font-size:12.5px;box-shadow:0 8px 18px rgba(220,38,38,.16),inset 0 1px 0 #fff!important}
+html.dark #adminPanel .adm-del-ic,html.dark #adminPanel .adm-del-btn,html.dark #adminPanel .adm-photo-remove{background:linear-gradient(145deg,rgba(127,29,29,.55),rgba(69,10,10,.45))!important;color:#fecaca!important}
+#adminPanel .adm-del-ic svg{width:16px;height:16px;flex:0 0 16px}
+#adminPanel .adm-del-ic::after{content:"Delete"}
+#adminPanel .adm-del-ic.confirming::after{content:""}
+#adminPanel .adm-photo-remove{width:100%!important;flex:none}
+.adm-photo-slot .mini-btn{height:44px;white-space:nowrap;font-size:11.5px;padding:8px 4px}
+/* Drawer foot: static at very bottom after scroll, smaller beautiful buttons */
+.adm-drawer-foot{position:static!important;margin-top:auto;padding:14px 2px 4px;gap:8px;background:none}
+.adm-drawer .adm-drawer-view,.adm-drawer .adm-drawer-logout{height:42px;min-height:42px;box-sizing:border-box;gap:9px;padding:6px 12px 6px 6px;font-size:13px}
+.adm-view-ic,.adm-logout-ic{width:28px;height:28px;flex:0 0 28px}
+.adm-view-ic svg,.adm-logout-ic svg{width:15px;height:15px}
+@media(max-width:430px){.adm-photo-slots{gap:7px}.adm-photo-slot{padding:8px 6px}.adm-photo-thumb{height:76px}}
 @media print{body>*{display:none!important}#adminPanel{display:block!important;position:static!important}#adminPanel .sheet{height:auto;max-height:none;overflow:visible;max-width:none}.adm-top,.adm-tabs,.adm-actions,#adminPanel .ghost-btn{display:none!important}}
 
 
@@ -1802,7 +1848,7 @@ window.addEventListener('popstate', e => {
   else viewStack.push({view: st.view, param: st.param || null});
   if (st.view === 'detail' && st.param){
     const pp = products.find(x => x.id === st.param);
-    if (pp){ dId = st.param; dIdx = 0; dQty = 1; dColor = (pp.colors && pp.colors.length) ? pp.colors[0] : null; dRam = ramOf(pp); document.getElementById('dPageTitle').textContent = pp.name; renderDetail(); }
+    if (pp){ dId = st.param; dIdx = 0; dQty = 1; dColor = (pp.colors && pp.colors.length) ? pp.colors[0] : null; dRam = (normVariants(pp)[0]||{}).label || ramOf(pp); document.getElementById('dPageTitle').textContent = pp.name; renderDetail(); }
   }
   if (st.view === 'cart') renderCart();
   if (st.view === 'checkout') renderCheckout();
@@ -2093,7 +2139,7 @@ function ckPlaceLabel(pay, sub, del, isPickup){
   return tr('Place Order') + ' — ' + part;
 }
 function cartCount(){ return cart.reduce((s, it) => s + it.qty, 0); }
-function cartTotal(){ return cart.reduce((s, it) => { const p = products.find(x => x.id === it.id); return p ? s + p.price * it.qty : s; }, 0); }
+function cartTotal(){ return cart.reduce((s, it) => { const p = products.find(x => x.id === it.id); return p ? s + (it.price||p.price) * it.qty : s; }, 0); }
 function syncCartBadge(){ document.getElementById('cartN').textContent = cartCount(); saveCart(); }
 
 /* ---------- carousel: auto-advance 5s + touch swipe + dots + arrows ---------- */
@@ -2244,10 +2290,11 @@ function filterCond(cond){
   document.querySelectorAll('.brand-logos-in button').forEach(x => x.classList.remove('on'));
   renderGrid(); scrollToBest();
 }
-function addToCart(id, qty){
+function addToCart(id, qty, variant){
   const q = qty || 1;
-  const line = cart.find(x => x.id === id);
-  if (line) line.qty = Math.min(9, line.qty + q); else cart.push({id: id, qty: q});
+  const vlabel=variant?variant.label:'', vprice=variant?variant.price:null;
+  const line = cart.find(x => x.id === id && (x.variant||'')===vlabel);
+  if (line) line.qty = Math.min(9, line.qty + q); else cart.push({id: id, qty: q, variant:vlabel, price:vprice});
   syncCartBadge();
   showToast('Added to cart');
 }
@@ -2331,6 +2378,16 @@ window.addEventListener('scroll', () => {
 
 /* ---------- product detail / photo gallery ---------- */
 let dId = null, dIdx = 0, galDir = 1, lastGalSrc = '', dQty = 1, dColor = null, dRam = null;
+function normVariants(p){
+  const raw=(p&&p.variants&&p.variants.length)?p.variants:[];
+  const out=raw.map(v=>{
+    if(v&&typeof v==='object'){const ram=v.ram||'',storage=v.storage||'';return {ram,storage,price:+v.price||p.price,label:v.label||[ram,storage].filter(Boolean).join(' / ')};}
+    const str=String(v);const m=str.match(/(\d+GB)\s*[/+]\s*(\d+GB|1TB)/i);const m2=str.match(/^(\d+GB|1TB)$/i);
+    return {ram:m?m[1].toUpperCase():'',storage:m?m[2].toUpperCase():(m2?m2[1].toUpperCase():''),price:p.price,label:str.replace(' + ',' / ')};
+  }).filter(v=>v.label);
+  if(!out.length&&ramOf(p))out.push({ram:'',storage:'',price:p.price,label:ramOf(p).replace(' + ',' / ')});
+  return out;
+}
 function ramOf(p){
   const bs = p.badges || [];
   const ram = bs.find(b => /^([468]|12)GB$/.test(b));
@@ -2341,7 +2398,7 @@ function openDetail(id, push){
   const p = products.find(x => x.id === id);
   if (!p) return;
   dId = id; dIdx = 0; dQty = 1; dColor = (p.colors && p.colors.length) ? p.colors[0] : null;
-  dRam = ramOf(p);
+  dRam = (normVariants(p)[0]||{}).label || ramOf(p);
   document.getElementById('dPageTitle').textContent = p.name;
   renderDetail();
   showView('detail', id, push !== false);
@@ -2377,8 +2434,9 @@ function renderDetail(){
   document.getElementById('dTitle').textContent = p.name;
   renderReviews();
   document.getElementById('dMeta').innerHTML = STAR_SVG + ' ' + p.rating.toFixed(1) + ' (' + p.reviews + ' reviews) \u2022 ' + p.stock;
-  document.getElementById('dPrice').innerHTML = fmt(p.price) + (p.old > p.price ? '<s>' + fmt(p.old) + '</s><span class="off">' + disc + '% OFF</span>' : '');
-  document.getElementById('dEmi').textContent = p.cond === 'used' ? tr('Exchange available \u2022 7-day replacement') : tr('EMI from ') + fmt(Math.ceil(p.price / 12)) + tr('/mo \u2022 0% EMI up to 12 months');
+  const _vars0=normVariants(p); const _sel=_vars0.find(v=>v.label===dRam)||_vars0[0]; const _price=_sel?_sel.price:p.price; const _old=p.old>p.price?p.old+(_price-p.price):0; const _disc=_old>_price?Math.round((1-_price/_old)*100):0;
+  document.getElementById('dPrice').innerHTML = fmt(_price) + (_old > _price ? '<s>' + fmt(_old) + '</s><span class="off">' + _disc + '% OFF</span>' : '');
+  document.getElementById('dEmi').textContent = p.cond === 'used' ? tr('Exchange available \u2022 7-day replacement') : tr('EMI from ') + fmt(Math.ceil(_price / 12)) + tr('/mo \u2022 0% EMI up to 12 months');
   document.getElementById('dWarr').innerHTML = '<span class="wchip">' + CHECK_SVG + ' ' + (p.warranty || '') + '</span><span class="wchip">' + CHECK_SVG + ' 100% Genuine</span><span class="wchip">' + CHECK_SVG + ' 7-Day Replacement</span>';
   document.getElementById('dSpecs').innerHTML = specRows(p);
   document.getElementById('dColors').innerHTML = (p.colors || []).map(c => {
@@ -2386,7 +2444,7 @@ function renderDetail(){
     const chk = c === dColor ? '<svg viewBox="0 0 24 24" fill="none" stroke="' + swCheck(hex) + '" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5l5 5L20 6.5"/></svg>' : '';
     return '<button type="button" class="swatch' + (c === dColor ? ' on' : '') + '" data-c="' + c + '"><span class="sw" style="background:' + hex + '">' + chk + '</span>' + c + '</button>';
   }).join('');
-  const _vars=(p.variants&&p.variants.length)?p.variants:(dRam?[dRam]:[]); if(!_vars.includes(dRam))dRam=_vars[0]||null; document.getElementById('dRam').innerHTML=_vars.map(v=>'<button type="button" class="'+(v===dRam?'on':'')+'" data-var="'+v.replace(/"/g,'&quot;')+'">'+v+'</button>').join(''); document.querySelectorAll('#dRam button').forEach(b=>b.addEventListener('click',()=>{dRam=b.dataset.var;renderDetail();}));
+  const _vars=normVariants(p); if(!_vars.some(v=>v.label===dRam))dRam=_vars.length?_vars[0].label:null; document.getElementById('dRam').innerHTML=_vars.map(v=>'<button type="button" class="'+(v.label===dRam?'on':'')+'" data-var="'+v.label.replace(/"/g,'&quot;')+'">'+v.label+' • '+fmt(v.price)+'</button>').join(''); document.querySelectorAll('#dRam button').forEach(b=>b.addEventListener('click',()=>{dRam=b.dataset.var;renderDetail();}));
   document.querySelectorAll('#dColors button').forEach(b => b.addEventListener('click', () => { dColor = b.dataset.c; renderDetail(); }));
   document.getElementById('dQty').textContent = dQty;
   const rel = products.filter(x => x.id !== p.id).slice(0, 4);
@@ -2406,13 +2464,13 @@ function galQty(d){ dQty = Math.max(1, Math.min(9, dQty + d)); document.getEleme
 function detailAdd(){
   const p = products.find(x => x.id === dId);
   if (!p) return;
-  addToCart(dId, dQty);
+  addToCart(dId, dQty, normVariants(p).find(x=>x.label===dRam));
   showToast('Added ' + dQty + ' \u00D7 ' + p.name + ' to cart');
 }
 function detailBuy(){
   const p = products.find(x => x.id === dId);
   if (!p) return;
-  addToCart(dId, dQty);
+  addToCart(dId, dQty, normVariants(p).find(x=>x.label===dRam));
   openCart();
 }
 function bindGallerySwipe(){
@@ -2479,14 +2537,14 @@ function renderCart(){
     return;
   }
   document.getElementById('checkoutBtn').style.display = '';
-  body.innerHTML = cart.map(it => {
+  body.innerHTML = cart.map((it,idx) => {
     const p = products.find(x => x.id === it.id);
     if (!p) return '';
-    return '<div class="cart-line"><img src="' + p.img + '" alt=""><div class="ci"><b>' + p.name +
-      '</b><span>' + fmt(p.price) + ' each</span></div>' +
-      '<div class="cqty"><button type="button" onclick="cartQty(\'' + it.id + '\',-1)">&#8722;</button><b>' + it.qty +
-      '</b><button type="button" onclick="cartQty(\'' + it.id + '\',1)">+</button></div>' +
-      '<button class="crm" type="button" aria-label="' + (uiState.lang === 'bn' ? 'সরান' : 'Remove') + '" title="' + (uiState.lang === 'bn' ? 'সরান' : 'Remove') + '" onclick="cartRemove(\'' + it.id + '\')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3"/></svg></button></div>';
+    return '<div class="cart-line"><img src="' + p.img + '" alt=""><div class="ci"><b>' + p.name + (it.variant?' ('+it.variant+')':'') +
+      '</b><span>' + fmt(it.price||p.price) + ' each</span></div>' +
+      '<div class="cqty"><button type="button" onclick="cartQtyIdx(' + idx + ',-1)">&#8722;</button><b>' + it.qty +
+      '</b><button type="button" onclick="cartQtyIdx(' + idx + ',1)">+</button></div>' +
+      '<button class="crm" type="button" aria-label="' + (uiState.lang === 'bn' ? 'সরান' : 'Remove') + '" title="' + (uiState.lang === 'bn' ? 'সরান' : 'Remove') + '" onclick="cartRemoveIdx(' + idx + ')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3"/></svg></button></div>';
   }).join('');
   const sub = cartTotal();
   document.getElementById('cartTotals').innerHTML =
@@ -2502,6 +2560,8 @@ function cartQty(id, d){
   syncCartBadge(); renderCart();
 }
 function cartRemove(id){ cart = cart.filter(x => x.id !== id); syncCartBadge(); renderCart(); }
+function cartQtyIdx(idx,d){ const line=cart[idx]; if(!line)return; line.qty+=d; if(line.qty<=0)cart.splice(idx,1); syncCartBadge(); renderCart(); }
+function cartRemoveIdx(idx){ cart.splice(idx,1); syncCartBadge(); renderCart(); }
 
 /* checkout: 1 Shipping -> 2 Payment -> 3 Done */
 /* ---------- mobile banking brands (original SVG marks) ---------- */
@@ -2764,7 +2824,7 @@ function placeOrder(){
     trxid: trx || '—',
     status: 0,
     date: new Date().toISOString(),
-    items: cart.map(it => { const p = products.find(x => x.id === it.id); return p ? it.qty + ' x ' + p.name : ''; }).join(', ')
+    items: cart.map(it => { const p = products.find(x => x.id === it.id); return p ? it.qty + ' x ' + p.name + (it.variant?' ('+it.variant+')':'') : ''; }).join(', ')
   };
   const ords = getOrders();
   ords.unshift(order);
@@ -3005,29 +3065,28 @@ function votePred(choice){
 }
 function admSwitch(id,on,label){return '<div class="arow"><div class="ai"><b>'+label+'</b></div><button type="button" class="switch-btn" role="switch" aria-checked="'+on+'" id="'+id+'"><span class="sw-track"><span class="sw-knob"></span></span><span>'+(on?'On':'Off')+'</span></button></div>';}
 function admGuide(t){return '<p class="adm-guide">Image: '+t+'</p>';}
-function admUrlField(id,label,val){return '<div class="adm-field adm-url-field"><label>'+label+'</label><input id="'+id+'" type="text" value="'+esc(val)+'"></div>';}
+function admUrlField(id,label,val){return '<input id="'+id+'" type="hidden" value="'+esc(val)+'">';}
+function admThumb(id,val){return val?'<img class="adm-thumb" id="'+id+'" src="'+esc(val)+'" alt="Uploaded photo preview">':'<img class="adm-thumb" id="'+id+'" alt="Uploaded photo preview" style="display:none">';}
+function admSetThumb(id,u){const t=document.getElementById(id);if(t){t.src=u;t.style.display=u?'block':'none';}}
 function admField(id,label,val){return '<div class="adm-field"><label>'+label+'</label><input id="'+id+'" type="text" value="'+esc(val)+'"></div>';}
 function admPassField(id,label,auto){return '<div class="adm-field"><label>'+label+'</label><input id="'+id+'" type="password" autocomplete="'+auto+'" value=""></div>';}
 function renderAdmSponsor(body){
   const slides=sponsorSlides(), mode=bannerMode();
   body.innerHTML='<div class="adm-sector"><h3>Sponsor / Winner banner frame</h3><p class="sub">One banner frame on the homepage. Choose what it shows — up to 3 posters slide side to side.</p>'+
-   '<div class="adm-field"><label>Banner mode</label><div class="adm-chips" id="bnMode" data-val="'+mode+'">'+
-   '<button type="button" class="'+(mode==='sponsor'?'on':'')+'" data-v="sponsor">Sponsor</button>'+
-   '<button type="button" class="'+(mode==='winner'?'on':'')+'" data-v="winner">Winner Poster</button>'+
-   '<button type="button" class="'+(mode==='off'?'on':'')+'" data-v="off">Off</button></div></div>'+
+   admPick('bnMode','Banner mode',[['sponsor','Sponsor'],['winner','Winner Poster'],['off','Off']],mode)+
    '<p class="sub">Winner posters are edited in Prediction &amp; Lottery. No winner photo = frame hidden in Winner mode.</p></div>'+
    slides.map((x,i)=>'<div class="adm-sector"><h3>Sponsor poster '+(i+1)+' of '+slides.length+'</h3>'+
     admSwitch('spOn'+i,x.active!==false,'Show this poster')+
     admField('spTitle'+i,'Event title',x.title)+admField('spSub'+i,'Subtitle',x.sub)+
-    admField('spDate'+i,'Date / season',x.date)+admField('spLink'+i,'CTA link',x.link)+
-    admUrlField('spImg'+i,'Image URL',x.img)+admGuide('PNG/JPG • 1200×600 px wide poster')+
+    admPick('spDate'+i,'Date / season',['Season 2025','Season 2026','Season 2027','Season 2028','Coming soon','All year'].map(v=>[v,v]),x.date)+admPick('spLink'+i,'Button opens',[['#','No link (message only)'],['https://www.facebook.com/','Facebook'],['https://www.youtube.com/','YouTube']],x.link)+
+    admUrlField('spImg'+i,'',x.img)+admThumb('spThumb'+i,x.img)+admGuide('PNG/JPG • 1200×600 px wide poster')+
     '<div class="adm-actions"><button class="mini-btn" type="button" data-sp-up="'+i+'">Upload image</button>'+
     (slides.length>1?'<button class="mini-btn danger adm-del-ic" type="button" data-sp-del="'+i+'"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16"/><path d="M9 7V5a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2"/><path d="M6 7l1 13a1 1 0 0 0 1 1h8a1 1 0 0 0 1-1l1-13"/></svg></button>':'')+'</div></div>').join('')+
    '<div class="adm-actions"><span class="adm-save-bottom" style="display:block"><button class="mini-btn" type="button" id="spSave">Save</button></span>'+
    (slides.length<3?'<button class="mini-btn" type="button" id="spAdd">Add poster (max 3)</button>':'')+'</div><div class="saved" id="admSaved">Saved.</div>';
   bindChips(body);
   const collect=()=>{ sponsor.mode=document.getElementById('bnMode').dataset.val; sponsor.enabled=sponsor.mode!=='off';
-    sponsor.slides=slides.map((x,i)=>({title:document.getElementById('spTitle'+i).value,sub:document.getElementById('spSub'+i).value,date:document.getElementById('spDate'+i).value,link:document.getElementById('spLink'+i).value,img:document.getElementById('spImg'+i).value,active:x.active!==false}));
+    sponsor.slides=slides.map((x,i)=>({title:document.getElementById('spTitle'+i).value,sub:document.getElementById('spSub'+i).value,date:document.getElementById('spDate'+i).dataset.val,link:document.getElementById('spLink'+i).dataset.val,img:document.getElementById('spImg'+i).value,active:x.active!==false}));
     const f=sponsor.slides[0]||{}; sponsor.title=f.title;sponsor.sub=f.sub;sponsor.date=f.date;sponsor.link=f.link;sponsor.img=f.img;
     save(LS_SPONSOR,sponsor); renderBannerFrame(); };
   slides.forEach((x,i)=>document.getElementById('spOn'+i).addEventListener('click',()=>{collect();sponsor.slides[i].active=sponsor.slides[i].active===false;save(LS_SPONSOR,sponsor);renderBannerFrame();renderAdmin();}));
@@ -3050,10 +3109,7 @@ function renderAdmPred(body){
    admField('prGift','Gift / prize for the winner',pred.gift||'')+
    '<div class="adm-field"><label>Start date &amp; time (LIVE from)</label><input id="prStart" type="datetime-local" value="'+esc(pred.startAt||'')+'"></div>'+
    '<div class="adm-field"><label>End date &amp; time (voting closes)</label><input id="prEnd" type="datetime-local" value="'+esc(pred.endAt||'')+'"></div>'+
-   '<div class="adm-field"><label>Correct answer (after the match)</label><div class="adm-chips" id="prCorrect" data-val="'+esc(pred.correct||'')+'">'+
-   '<button type="button" class="'+(!pred.correct?'on':'')+'" data-v="">Not decided</button>'+
-   '<button type="button" class="'+(pred.correct===pred.opt1?'on':'')+'" data-v="'+esc(pred.opt1)+'">'+esc(pred.opt1)+'</button>'+
-   '<button type="button" class="'+(pred.correct===pred.opt2?'on':'')+'" data-v="'+esc(pred.opt2)+'">'+esc(pred.opt2)+'</button></div></div>'+
+   admPick('prCorrect','Correct answer (after the match)',[['','Not decided'],[pred.opt1,pred.opt1],[pred.opt2,pred.opt2]],pred.correct||'')+
    '<div class="adm-actions"><button class="mini-btn" type="button" id="prSave">Save</button><button class="mini-btn" type="button" id="prExport">Export voters CSV</button></div>'+
    '<div class="saved" id="admSaved">Saved.</div></div>'+
    '<div class="adm-sector lottery-card"><h3>Gift lottery draw</h3><p class="sub">Close voting, set the correct answer, then draw one winner randomly from the correct voters.</p>'+
@@ -3061,13 +3117,13 @@ function renderAdmPred(body){
    '<div class="adm-stat"><small>Gift</small><b style="font-size:15px">'+esc(pred.gift||'Not set')+'</b><span>'+(state==='closed'?'Voting closed':'Voting still open')+'</span></div></div>'+
    (pred.winner?'<div class="pred-winner"><small>Congratulations • Winner</small><b>'+esc(pred.winner.name)+'</b><span>'+esc(pred.winner.phone)+(pred.winner.gift?' • '+esc(pred.winner.gift):'')+'<br>Drawn '+esc((pred.winner.drawnAt||'').slice(0,16).replace('T',' '))+'</span></div>':'<p class="sub">No winner drawn yet.</p>')+
    '<div class="adm-actions" style="justify-content:center"><button class="mini-btn" type="button" id="prDraw" '+(canDraw?'':'disabled style="opacity:.45"')+'>'+(pred.winner?'Draw again (lottery)':'Draw winner (lottery)')+'</button>'+
-   (pred.winner?'<button class="mini-btn danger" type="button" id="prClearWinner">Clear winner</button>':'')+'</div>'+
+   (pred.winner?'<button class="mini-btn danger adm-del-btn" type="button" id="prClearWinner">Clear winner</button>':'')+'</div>'+
    (canDraw?'':'<p class="sub" style="margin-top:8px">Draw unlocks when voting is closed, correct answer is set and at least one correct voter exists.</p>')+'</div>'+
    winnerPosters().map((po,i)=>'<div class="adm-sector"><h3>Winner poster '+(i+1)+' of '+winnerPosters().length+'</h3><p class="sub">Shows in the sponsor banner frame when Banner mode = Winner Poster. Up to 3 posters slide. No photo = not shown.</p>'+
    admSwitch('wpOn'+i,po.active!==false&&po.enabled!==false,'Show this winner poster')+
-   admField('wpTitle'+i,'Poster title',po.title||'Prediction Winner')+admField('wpName'+i,'Winner name',i===0?winnerPosterData().name:(po.name||''))+
+   admPick('wpTitle'+i,'Poster title',['Prediction Winner','Congratulations Winner','Gift Winner','Winner Announcement'].map(v=>[v,v]),po.title||'Prediction Winner')+admField('wpName'+i,'Winner name',i===0?winnerPosterData().name:(po.name||''))+
    admField('wpGift'+i,'Gift won',i===0?winnerPosterData().gift:(po.gift||''))+admField('wpMsg'+i,'Congratulations message',po.message||'')+
-   admUrlField('wpPhoto'+i,'Winner photo URL',po.photo||'')+admGuide('PNG/JPG • 1200×600 px wide poster, winner on right side')+
+   admUrlField('wpPhoto'+i,'',po.photo||'')+admGuide('PNG/JPG • 1200×600 px wide poster, winner on right side')+
    (po.photo?'<img class="adm-poster-prev" src="'+esc(po.photo)+'" alt="Winner photo preview">':'')+
    '<div class="adm-actions"><button class="mini-btn" type="button" data-wp-up="'+i+'">Upload winner photo</button>'+
    (i===0?'<button class="mini-btn" type="button" id="wpUseWinner" '+(pred.winner?'':'disabled style="opacity:.45"')+'>Use lottery winner</button>':'')+
@@ -3087,7 +3143,7 @@ function renderAdmPred(body){
     pred.correct=document.getElementById('prCorrect').dataset.val||'';
     save(LS_PRED,pred); renderPrediction(); renderAdmin(); showToast('Prediction saved');
   });
-  const wpCollect=()=>{ const old=winnerPosters(); pred.posters=old.map((po,i)=>({enabled:true,active:po.active!==false&&po.enabled!==false,title:document.getElementById('wpTitle'+i).value.trim()||'Prediction Winner',name:document.getElementById('wpName'+i).value.trim(),gift:document.getElementById('wpGift'+i).value.trim(),message:document.getElementById('wpMsg'+i).value.trim(),photo:document.getElementById('wpPhoto'+i).value.trim()})); pred.poster=pred.posters[0]; save(LS_PRED,pred); renderBannerFrame(); };
+  const wpCollect=()=>{ const old=winnerPosters(); pred.posters=old.map((po,i)=>({enabled:true,active:po.active!==false&&po.enabled!==false,title:document.getElementById('wpTitle'+i).dataset.val||'Prediction Winner',name:document.getElementById('wpName'+i).value.trim(),gift:document.getElementById('wpGift'+i).value.trim(),message:document.getElementById('wpMsg'+i).value.trim(),photo:document.getElementById('wpPhoto'+i).value.trim()})); pred.poster=pred.posters[0]; save(LS_PRED,pred); renderBannerFrame(); };
   winnerPosters().forEach((po,i)=>document.getElementById('wpOn'+i).addEventListener('click',()=>{wpCollect();pred.posters[i].active=pred.posters[i].active===false;pred.poster=pred.posters[0];save(LS_PRED,pred);renderBannerFrame();renderAdmin();}));
   document.getElementById('wpSave').addEventListener('click',()=>{wpCollect();renderAdmin();showToast('Winner posters saved');});
   const wpAdd=document.getElementById('wpAdd'); if(wpAdd)wpAdd.addEventListener('click',()=>{wpCollect();if(pred.posters.length<3)pred.posters.push({enabled:true,active:true,title:'Prediction Winner',name:'',gift:'',photo:'',message:'Thank you to everyone who joined the prediction.'});save(LS_PRED,pred);renderAdmin();});
@@ -3157,7 +3213,7 @@ document.addEventListener('submit',e=>{
 });
 function renderAdmReviews(body){
   const all=getReviews();
-  body.innerHTML=all.length?all.map(r=>'<div class="arow">'+(r.photo?'<img src="'+esc(r.photo)+'" alt="">':'')+'<div class="ai"><b>'+esc(r.name)+' • '+'★'.repeat(r.rating)+'</b><small>'+esc(r.text)+' • '+esc(r.pid)+'</small></div><button type="button" class="mini-btn" data-delrev="'+r.id+'">Delete</button></div>').join(''):'<p class="sub" style="padding:14px 0">No customer reviews yet.</p>';
+  body.innerHTML=all.length?all.map(r=>'<div class="arow">'+(r.photo?'<img src="'+esc(r.photo)+'" alt="">':'')+'<div class="ai"><b>'+esc(r.name)+' • '+'★'.repeat(r.rating)+'</b><small>'+esc(r.text)+' • '+esc(r.pid)+'</small></div><button type="button" class="mini-btn danger adm-del-btn" data-delrev="'+r.id+'">Delete</button></div>').join(''):'<p class="sub" style="padding:14px 0">No customer reviews yet.</p>';
   body.querySelectorAll('[data-delrev]').forEach(b=>b.addEventListener('click',()=>{
     save(LS_REVIEWS,getReviews().filter(r=>r.id!==b.dataset.delrev)); renderReviews(); renderAdmin();
   }));
@@ -3485,7 +3541,15 @@ function admUpload(cb){
 }
 function admSaved(body){ const s=body.querySelector('#admSaved'); if(s)s.classList.add('show'); }
 function admChips(id,opts,val){ return '<div class="adm-chips" id="'+id+'" data-val="'+esc(val)+'">'+opts.map(o=>'<button type="button" class="'+(o[0]===val?'on':'')+'" data-v="'+o[0]+'">'+o[1]+'</button>').join('')+'</div>'; }
-function bindChips(body){ body.querySelectorAll('.adm-chips').forEach(c=>c.querySelectorAll('button').forEach(b=>b.addEventListener('click',()=>{c.dataset.val=b.dataset.v;c.querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===b));}))); }
+function bindChips(body){ body.querySelectorAll('.adm-chips').forEach(c=>c.querySelectorAll('button').forEach(b=>b.addEventListener('click',()=>{c.dataset.val=b.dataset.v;c.querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===b));})));
+ body.querySelectorAll('.adm-pick').forEach(pk=>{ const btn=pk.querySelector('.adm-pick-btn'); btn.addEventListener('click',()=>{ const was=pk.classList.contains('open'); body.querySelectorAll('.adm-pick.open').forEach(x=>x.classList.remove('open')); if(!was)pk.classList.add('open'); });
+  pk.querySelectorAll('.adm-pick-opt').forEach(o=>o.addEventListener('click',()=>{ pk.dataset.val=o.dataset.v; pk.querySelector('.adm-pick-label').textContent=o.dataset.label; pk.querySelectorAll('.adm-pick-opt').forEach(x=>x.classList.toggle('on',x===o)); pk.classList.remove('open'); pk.dispatchEvent(new Event('change',{bubbles:true})); })); });
+ body.querySelectorAll('.adm-multi').forEach(m=>m.querySelectorAll('button').forEach(b=>b.addEventListener('click',()=>{ b.classList.toggle('on'); m.dataset.val=Array.from(m.querySelectorAll('button.on')).map(x=>x.dataset.v).join(','); m.dispatchEvent(new Event('change',{bubbles:true})); }))); }
+const ADM_BRANDS=[['samsung','Samsung'],['xiaomi','Xiaomi'],['realme','realme'],['tecno','TECNO'],['infinix','Infinix'],['itel','itel'],['vivo','vivo'],['oppo','OPPO'],['apple','Apple'],['other','Other brand']];
+function admPick(id,label,opts,val){ val=String(val==null?'':val); let all=opts.slice(); if(val&&!all.some(o=>String(o[0])===val))all.unshift([val,val]); const cur=all.find(o=>String(o[0])===val)||all[0]||['','Select'];
+ return '<div class="adm-field"><label>'+label+'</label><div class="adm-pick" id="'+id+'" data-val="'+esc(cur[0])+'"><button type="button" class="adm-pick-btn"><span class="adm-pick-label">'+esc(cur[1])+'</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></button><div class="adm-pick-menu">'+all.map(o=>'<button type="button" class="adm-pick-opt'+(String(o[0])===String(cur[0])?' on':'')+'" data-v="'+esc(o[0])+'" data-label="'+esc(o[1])+'"><span>'+esc(o[1])+'</span><span class="adm-pick-check">✓</span></button>').join('')+'</div></div></div>'; }
+function admMulti(id,label,opts,vals){ vals=(vals||[]).filter(Boolean); const all=opts.slice(); vals.forEach(v=>{if(!all.includes(v))all.push(v);});
+ return '<div class="adm-field"><label>'+label+' (tap to select)</label><div class="adm-multi" id="'+id+'" data-val="'+esc(vals.join(','))+'">'+all.map(v=>'<button type="button" class="'+(vals.includes(v)?'on':'')+'" data-v="'+esc(v)+'">'+esc(v)+'</button>').join('')+'</div></div>'; }
 function admArea(id,label,val){return '<div class="adm-field"><label>'+label+'</label><textarea id="'+id+'" rows="3">'+esc(val||'')+'</textarea></div>';}
 let admEditId=null;
 function admUploadVideo(cb){const inp=document.createElement('input');inp.type='file';inp.accept='video/mp4,video/*';
@@ -3495,21 +3559,39 @@ function admUploadVideo(cb){const inp=document.createElement('input');inp.type='
    if(j.secure_url){cb(j.secure_url);showToast('Video uploaded');return;}throw 0;}
   catch(e){showToast('Video upload failed — check internet');}});
  inp.click();}
+let admVarSeq=0;
+function admVarRow(v){
+  const n=++admVarSeq;
+  return '<div class="adm-var-row" data-var-row><div class="adm-var-head"><b>Variant</b><button class="mini-btn danger adm-del-ic" type="button" data-var-del aria-label="Delete variant"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16"/><path d="M9 7V5a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2"/><path d="M6 7l1 13a1 1 0 0 0 1 1h8a1 1 0 0 0 1-1l1-13"/></svg></button></div>'+
+   '<div class="adm-var-grid">'+admPick('apVarRam'+n,'RAM',['4GB','6GB','8GB','12GB','16GB'].map(x=>[x,x]),v.ram||'8GB')+
+   admPick('apVarStorage'+n,'Storage',['64GB','128GB','256GB','512GB','1TB'].map(x=>[x,x]),v.storage||'128GB')+'</div>'+
+   admField('apVarPrice'+n,'Variant price (৳)',v.price||'')+'</div>';
+}
 function renderAdmProducts(body){
   const p=products.find(x=>x.id===admEditId)||{name:'',brand:'samsung',brandName:'Samsung',price:'',old:'',cond:'new',stock:'In Stock',qty:'',img:'',gal:[],colors:[],variants:[],badges:[],spec:'',warranty:'1-year official warranty',rating:4.5,reviews:0,best:false};
+  const photos=[]; [p.img].concat(p.gal||[]).forEach(u=>{if(u&&!photos.includes(u))photos.push(u);}); while(photos.length<3)photos.push('');
+  const stockRaw=String(p.stock||'In Stock'); const battMatch=stockRaw.match(/Battery\s*([0-9]+%\+?|[0-9]+-[0-9]+%)/i);
+  const stockBase=stockRaw.replace(/\s*•\s*Battery.*$/i,'').trim()||'In Stock';
+  const brandKnown=ADM_BRANDS.some(b=>b[0]===p.brand&&b[0]!=='other');
   body.innerHTML='<div class="adm-card"><h3>'+(admEditId?'Edit product':'Add new product')+'</h3>'+
-   admField('apName','Product name',p.name)+admField('apBrandName','Brand name',p.brandName)+admField('apBrand','Brand key (samsung/xiaomi/realme/tecno/infinix/itel)',p.brand)+
+   admField('apName','Product name',p.name)+
+   admPick('apBrand','Brand',ADM_BRANDS,brandKnown?p.brand:'other')+
+   '<div id="apBrandOtherWrap" style="display:'+(brandKnown?'none':'block')+'">'+admField('apBrandOther','Other brand name',brandKnown?'':(p.brandName||''))+'</div>'+
    '<div class="adm-grid2">'+admField('apPrice','Price (৳)',p.price)+admField('apOld','Old price (৳)',p.old)+'</div>'+
-   '<div class="adm-field"><label>Type</label>'+admChips('apCond',[['new','New Phone'],['used','Used Phone'],['accessory','Accessory']],p.cond)+'</div>'+
-   '<div class="adm-grid2">'+admField('apStock','Stock / Grade',p.stock)+admField('apQty','Stock quantity',p.qty??'')+'</div>'+
-   admUrlField('apImg','Main photo URL',p.img)+admGuide('PNG/JPG • 800×800 px square')+'<button class="mini-btn" type="button" id="apUpload">Upload main photo</button>'+admGuide('Gallery photos: PNG/JPG • 800×800 px square each')+
-   admArea('apGal','Gallery photo URLs (one per line)',(p.gal||[]).join('\n'))+'<button class="mini-btn" type="button" id="apGalUpload">Upload gallery photo</button>'+
-   admField('apColors','Colours (comma separated)',(p.colors||[]).join(', '))+
-   admField('apVariants','RAM/Storage variants (comma separated)',(p.variants&&p.variants.length?p.variants:[ramOf(p)]).filter(Boolean).join(', '))+
-   admField('apBadges','Badges (comma separated)',(p.badges||[]).join(', '))+
+   admPick('apCond','Type / category',[['new','New Phone'],['used','Used Phone'],['accessory','Accessory']],p.cond)+
+   '<div class="adm-grid2">'+admPick('apStock','Stock / Grade',['In Stock','Low Stock','Out of Stock','Grade A','Grade B','Grade C','Like New','Good Condition'].map(v=>[v,v]),stockBase)+
+   admPick('apQty','Stock quantity',[['','Not set'],['0','0 — Out of stock'],['1','1'],['2','2'],['3','3'],['5','5'],['10','10'],['20','20'],['50','50'],['100','100']],p.qty==null?'':String(p.qty))+'</div>'+
+   admPick('apBattery','Battery health (used phone)',[['','No battery info'],['100%','100%'],['95%+','95%+'],['90%+','90%+'],['85%+','85%+'],['80%+','80%+'],['Below 80%','Below 80%']],battMatch?battMatch[1]:'')+
+   '<div class="adm-field"><label>Preview photos — 3 photos</label><p class="sub">Photo 1 is the main photo. PNG/JPG • 800×800 px square each.</p><div class="adm-photo-slots">'+
+   photos.slice(0,3).map((u,n)=>'<div class="adm-photo-slot"><b>Photo '+(n+1)+(n===0?'<span class="adm-photo-main">Main</span>':'')+'</b><input type="hidden" id="apPhoto'+n+'" value="'+esc(u)+'"><div class="adm-photo-thumb" id="apPhotoThumb'+n+'">'+(u?'<img src="'+esc(u)+'" alt="Photo '+(n+1)+' preview">':'No photo')+'</div><button class="mini-btn" type="button" data-ap-photo-up="'+n+'">'+(u?'Change photo':'Upload photo')+'</button>'+(u?'<button class="mini-btn adm-photo-remove" type="button" data-ap-photo-del="'+n+'">Remove</button>':'')+'</div>').join('')+
+   '</div></div>'+
+   admMulti('apColors','Colours',['Black','White','Blue','Green','Red','Gold','Silver','Purple','Grey','Orange','Pink'],p.colors||[])+
+   '<div class="adm-field"><label>RAM / Storage variants</label><div id="apVarRows">'+(normVariants(p).length?normVariants(p):[{ram:'8GB',storage:'128GB',price:p.price}]).map(v=>admVarRow(v)).join('')+'</div><button class="mini-btn" type="button" id="apVarAdd" style="margin-top:10px">+ Add Variant</button></div>'+
+   admMulti('apBadges','Badges',['New','Hot Deal','Offer','0% EMI','Exchange','Official','Checked','Limited Stock'],p.badges||[])+
    admArea('apSpec','Specs (Display • Memory • Battery • Camera)',p.spec)+
-   admField('apWarranty','Warranty',p.warranty)+
-   '<div class="adm-grid2">'+admField('apRating','Rating (0-5)',p.rating)+admField('apReviews','Review count',p.reviews)+'</div>'+
+   admPick('apWarranty','Warranty',['No warranty','7 days shop warranty','15 days shop warranty','1 month shop warranty','3 months warranty','6 months warranty','1-year official warranty','2-year official warranty','Lifetime service warranty'].map(v=>[v,v]),p.warranty)+
+   '<div class="adm-grid2">'+admPick('apRating','Rating',['3','3.5','4','4.5','5'].map(v=>[v,v+' ★']),String(p.rating))+
+   admPick('apReviews','Review count',[['0','0'],['5','5'],['10','10'],['25','25'],['50','50'],['100','100'],['250','250'],['500','500']],String(p.reviews||0))+'</div>'+
    admSwitch('apBest',!!p.best,'Best Seller')+
    '<button class="big-btn" type="button" id="apSave">'+(admEditId?'Save product':'Add product')+'</button>'+(admEditId?'<button class="ghost-btn" type="button" id="apCancel">Cancel edit</button>':'')+
    '<div class="saved" id="admSaved">Saved — storefront updated.</div></div>'+
@@ -3517,86 +3599,101 @@ function renderAdmProducts(body){
    products.map(x=>'<div class="arow"><img src="'+esc(x.img)+'" alt=""><div class="ai"><b>'+esc(x.name)+'</b><small>'+esc(x.brandName)+' • '+esc(x.cond)+' • '+fmt(x.price)+' • '+esc(x.stock)+'</small></div><button class="mini-btn" type="button" data-apedit="'+x.id+'">Edit</button><button class="mini-btn danger adm-del-ic" type="button" data-apdel="'+x.id+'"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16"/><path d="M9 7V5a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2"/><path d="M6 7l1 13a1 1 0 0 0 1 1h8a1 1 0 0 0 1-1l1-13"/></svg></button></div>').join('');
   bindChips(body);
   let best=!!p.best; const bs=document.getElementById('apBest'); bs.addEventListener('click',()=>{best=!best;bs.setAttribute('aria-checked',best);bs.querySelector('span:last-child').textContent=best?'On':'Off';});
-  document.getElementById('apUpload').addEventListener('click',()=>admUpload(u=>{document.getElementById('apImg').value=u;}));
-  document.getElementById('apGalUpload').addEventListener('click',()=>admUpload(u=>{const t=document.getElementById('apGal');t.value=(t.value.trim()?t.value.trim()+'\n':'')+u;}));
+  const bindVarDel=()=>body.querySelectorAll('[data-var-del]').forEach(b=>{if(b.dataset.bound)return;b.dataset.bound='1';b.addEventListener('click',()=>b.closest('[data-var-row]').remove());});
+  bindVarDel();
+  document.getElementById('apVarAdd').addEventListener('click',()=>{const wrap=document.getElementById('apVarRows');const tmp=document.createElement('div');tmp.innerHTML=admVarRow({ram:'8GB',storage:'128GB',price:document.getElementById('apPrice').value});const row=tmp.firstElementChild;wrap.appendChild(row);bindChips(row);bindVarDel();});
+  document.getElementById('apBrand').addEventListener('change',e=>{document.getElementById('apBrandOtherWrap').style.display=e.target.dataset.val==='other'?'block':'none';});
+  const setPhoto=(n,u)=>{document.getElementById('apPhoto'+n).value=u;const th=document.getElementById('apPhotoThumb'+n);th.innerHTML=u?'<img src="'+esc(u)+'" alt="Photo '+(n+1)+' preview">':'No photo';
+    const slot=th.closest('.adm-photo-slot');const up=slot.querySelector('[data-ap-photo-up]');up.textContent=u?'Change photo':'Upload photo';
+    let del=slot.querySelector('[data-ap-photo-del]'); if(u&&!del){del=document.createElement('button');del.type='button';del.className='mini-btn adm-photo-remove';del.textContent='Remove';del.dataset.apPhotoDel=n;del.addEventListener('click',()=>setPhoto(n,''));slot.appendChild(del);} if(!u&&del)del.remove();};
+  body.querySelectorAll('[data-ap-photo-up]').forEach(b=>b.addEventListener('click',()=>{const n=+b.dataset.apPhotoUp;admUpload(u=>setPhoto(n,u));}));
+  body.querySelectorAll('[data-ap-photo-del]').forEach(b=>b.addEventListener('click',()=>setPhoto(+b.dataset.apPhotoDel,'')));
   const cancel=document.getElementById('apCancel'); if(cancel)cancel.addEventListener('click',()=>{admEditId=null;renderAdmin();});
   body.querySelectorAll('[data-apedit]').forEach(b=>b.addEventListener('click',()=>{admEditId=b.dataset.apedit;renderAdmin();document.getElementById('adminPanel').querySelector('.sheet').scrollTop=0;}));
-  body.querySelectorAll('[data-apdel]').forEach(b=>b.addEventListener('click',()=>{ if(b.dataset.confirm){products=products.filter(x=>x.id!==b.dataset.apdel);save(LS_PRODUCTS,products);renderGrid();renderAdmin();}else{b.dataset.confirm='1';b.textContent='Sure?';} }));
+  body.querySelectorAll('[data-apdel]').forEach(b=>b.addEventListener('click',()=>{ if(b.dataset.confirm){products=products.filter(x=>x.id!==b.dataset.apdel);save(LS_PRODUCTS,products);renderGrid();renderAdmin();}else{b.dataset.confirm='1';b.classList.add('confirming');b.textContent='Sure?';} }));
   document.getElementById('apSave').addEventListener('click',()=>{
     const g=id=>document.getElementById(id).value.trim();
     const name=g('apName'),price=Math.max(0,parseInt(g('apPrice'),10)||0);
     if(!name||!price){showToast('Product name and price required');return;}
-    const gal=g('apGal').split('\n').map(s=>s.trim()).filter(Boolean);
-    const data={name,brand:g('apBrand').toLowerCase().replace(/[^a-z0-9-]/g,'')||'other',brandName:g('apBrandName')||'Habib Telecom',price,old:Math.max(price,parseInt(g('apOld'),10)||price),cond:document.getElementById('apCond').dataset.val,stock:g('apStock')||'In Stock',qty:g('apQty')===''?null:Math.max(0,parseInt(g('apQty'),10)||0),img:g('apImg')||gal[0]||'',gal:gal.length?gal:[g('apImg')],colors:g('apColors').split(',').map(s=>s.trim()).filter(Boolean),variants:g('apVariants').split(',').map(s=>s.trim()).filter(Boolean),badges:g('apBadges').split(',').map(s=>s.trim()).filter(Boolean),spec:g('apSpec'),warranty:g('apWarranty'),rating:Math.min(5,Math.max(0,parseFloat(g('apRating'))||0)),reviews:Math.max(0,parseInt(g('apReviews'),10)||0),best};
+    const gal=[0,1,2].map(n=>g('apPhoto'+n)).filter(Boolean);
+    const brandKey=document.getElementById('apBrand').dataset.val;
+    const brandName=brandKey==='other'?(g('apBrandOther')||'Other'):(ADM_BRANDS.find(b=>b[0]===brandKey)||[])[1]||brandKey;
+    const brand=brandKey==='other'?(brandName.toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'')||'other'):brandKey;
+    const batt=document.getElementById('apBattery').dataset.val;
+    const stock=document.getElementById('apStock').dataset.val+(batt?' • Battery '+batt:'');
+    const multi=id=>document.getElementById(id).dataset.val.split(',').map(x=>x.trim()).filter(Boolean);
+    const data={name,brand,brandName,price,old:Math.max(price,parseInt(g('apOld'),10)||price),cond:document.getElementById('apCond').dataset.val,stock,qty:document.getElementById('apQty').dataset.val===''?null:parseInt(document.getElementById('apQty').dataset.val,10),img:gal[0]||'',gal,colors:multi('apColors'),variants:Array.from(document.querySelectorAll('#apVarRows [data-var-row]')).map(row=>{const ram=row.querySelector('.adm-pick').dataset.val;const storage=row.querySelectorAll('.adm-pick')[1].dataset.val;const vp=Math.max(0,parseInt(row.querySelector('input').value,10)||0)||price;return {ram,storage,price:vp,label:ram+' / '+storage};}),badges:multi('apBadges'),spec:g('apSpec'),warranty:document.getElementById('apWarranty').dataset.val,rating:parseFloat(document.getElementById('apRating').dataset.val)||0,reviews:parseInt(document.getElementById('apReviews').dataset.val,10)||0,best};
+    if(data.variants.length){data.price=data.variants[0].price;data.old=Math.max(data.price,data.old);}
     if(data.qty===0)data.stock='Out of Stock';
     if(admEditId){Object.assign(products.find(x=>x.id===admEditId),data);}else{products.unshift(Object.assign({id:'p'+Date.now()},data));}
-    save(LS_PRODUCTS,products); admEditId=null; renderGrid(); renderAdmin();
+    save(LS_PRODUCTS,products); admEditId=null; renderGrid(); renderAdmin(); showToast('Product saved');
   });
 }
 function renderAdmCats(body){
   body.innerHTML='<p class="sub">Category name, photo and which products it opens. Design stays locked.</p>'+
    shopCats.map((c,i)=>'<div class="adm-card"><div class="arow"><img src="'+esc(c.img)+'" alt=""><div class="ai"><b>'+esc(c.name)+'</b><small>Opens: '+esc(c.filter)+'</small></div><button class="mini-btn" type="button" data-cat-tog="'+i+'">'+(c.active?'On':'Off')+'</button><button class="mini-btn danger adm-del-ic" type="button" data-cat-del="'+i+'"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16"/><path d="M9 7V5a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2"/><path d="M6 7l1 13a1 1 0 0 0 1 1h8a1 1 0 0 0 1-1l1-13"/></svg></button></div>'+
-   admField('catName'+i,'Category name',c.name)+admUrlField('catImg'+i,'Photo URL',c.img)+admGuide('PNG/JPG • 800×800 px square')+'<button class="mini-btn" type="button" data-cat-up="'+i+'">Upload photo</button>'+
-   '<div class="adm-field"><label>Opens</label>'+admChips('catFilter'+i,[['all','All'],['new','New'],['used','Used'],['accessory','Accessories']],c.filter)+'</div></div>').join('')+
+   admField('catName'+i,'Category name',c.name)+admUrlField('catImg'+i,'',c.img)+admThumb('catThumb'+i,c.img)+admGuide('PNG/JPG • 800×800 px square')+'<button class="mini-btn" type="button" data-cat-up="'+i+'">Upload photo</button>'+
+   admPick('catFilter'+i,'Opens category',[['all','All Phones'],['new','New Phones'],['used','Used Phones'],['accessory','Accessories']],c.filter)+'</div>').join('')+
    '<span class="adm-save-bottom" style="display:block"><button class="big-btn" type="button" id="catSave">Save</button></span><button class="ghost-btn" type="button" id="catAdd">Add category</button><div class="saved" id="admSaved">Saved.</div>';
   bindChips(body);
   body.querySelectorAll('[data-cat-tog]').forEach(b=>b.addEventListener('click',()=>{const c=shopCats[+b.dataset.catTog];c.active=!c.active;save(LS_CATS,shopCats);renderCats();renderAdmin();}));
   body.querySelectorAll('[data-cat-del]').forEach(b=>b.addEventListener('click',()=>{shopCats.splice(+b.dataset.catDel,1);save(LS_CATS,shopCats);renderCats();renderAdmin();}));
-  body.querySelectorAll('[data-cat-up]').forEach(b=>b.addEventListener('click',()=>admUpload(u=>{document.getElementById('catImg'+b.dataset.catUp).value=u;})));
+  body.querySelectorAll('[data-cat-up]').forEach(b=>b.addEventListener('click',()=>admUpload(u=>{document.getElementById('catImg'+b.dataset.catUp).value=u;admSetThumb('catThumb'+b.dataset.catUp,u);showToast('Photo uploaded — tap Save');})));
   document.getElementById('catAdd').addEventListener('click',()=>{shopCats.push({id:'c'+Date.now(),name:'New Category',img:'',filter:'all',active:true});save(LS_CATS,shopCats);renderAdmin();});
   document.getElementById('catSave').addEventListener('click',()=>{shopCats.forEach((c,i)=>{c.name=document.getElementById('catName'+i).value.trim()||c.name;c.img=document.getElementById('catImg'+i).value.trim();c.filter=document.getElementById('catFilter'+i).dataset.val;});save(LS_CATS,shopCats);renderCats();admSaved(body);});
 }
 function renderAdmBanners(body){
   body.innerHTML='<p class="sub">Top hero carousel posters (3 or more). Add, edit, on/off or delete slides. Photo + text only — layout locked.</p>'+
    shopBanners.map((b,i)=>'<div class="adm-card"><div class="arow"><img src="'+esc(b.img)+'" alt=""><div class="ai"><b>'+esc(b.title)+'</b></div><button class="mini-btn" type="button" data-bn-tog="'+i+'">'+(b.active?'On':'Off')+'</button><button class="mini-btn danger adm-del-ic" type="button" data-bn-del="'+i+'"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16"/><path d="M9 7V5a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2"/><path d="M6 7l1 13a1 1 0 0 0 1 1h8a1 1 0 0 0 1-1l1-13"/></svg></button></div>'+
-   admField('bnKick'+i,'Small top text',b.kick)+admField('bnTitle'+i,'Title',b.title)+admArea('bnSub'+i,'Subtitle',b.sub)+admField('bnCta'+i,'Button text',b.cta||'Shop Now')+admUrlField('bnImg'+i,'Photo URL',b.img)+admGuide('PNG/JPG • 1200×600 px wide poster')+'<button class="mini-btn" type="button" data-bn-up="'+i+'">Upload photo</button></div>').join('')+
+   admField('bnKick'+i,'Small top text',b.kick)+admField('bnTitle'+i,'Title',b.title)+admArea('bnSub'+i,'Subtitle',b.sub)+admPick('bnCta'+i,'Button text',['Shop Now','Order Now','Buy Now','See Offers','Learn More','Call Now'].map(v=>[v,v]),b.cta||'Shop Now')+admUrlField('bnImg'+i,'',b.img)+admThumb('bnThumb'+i,b.img)+admGuide('PNG/JPG • 1200×600 px wide poster')+'<button class="mini-btn" type="button" data-bn-up="'+i+'">Upload photo</button></div>').join('')+
    '<span class="adm-save-bottom" style="display:block"><button class="big-btn" type="button" id="bnSave">Save</button></span><button class="ghost-btn" type="button" id="bnAdd">Add banner</button><div class="saved" id="admSaved">Saved.</div>';
+  bindChips(body);
   body.querySelectorAll('[data-bn-tog]').forEach(b=>b.addEventListener('click',()=>{const x=shopBanners[+b.dataset.bnTog];x.active=!x.active;save(LS_BANNERS,shopBanners);renderCarousel();renderAdmin();}));
   body.querySelectorAll('[data-bn-del]').forEach(b=>b.addEventListener('click',()=>{shopBanners.splice(+b.dataset.bnDel,1);save(LS_BANNERS,shopBanners);renderCarousel();renderAdmin();}));
-  body.querySelectorAll('[data-bn-up]').forEach(b=>b.addEventListener('click',()=>admUpload(u=>{document.getElementById('bnImg'+b.dataset.bnUp).value=u;})));
+  body.querySelectorAll('[data-bn-up]').forEach(b=>b.addEventListener('click',()=>admUpload(u=>{document.getElementById('bnImg'+b.dataset.bnUp).value=u;admSetThumb('bnThumb'+b.dataset.bnUp,u);showToast('Photo uploaded — tap Save');})));
   document.getElementById('bnAdd').addEventListener('click',()=>{shopBanners.push({id:'b'+Date.now(),kick:'NEW OFFER',title:'New Offer',sub:'',cta:'Shop Now',img:'',active:true});save(LS_BANNERS,shopBanners);renderAdmin();});
-  document.getElementById('bnSave').addEventListener('click',()=>{shopBanners.forEach((b,i)=>{b.kick=document.getElementById('bnKick'+i).value;b.title=document.getElementById('bnTitle'+i).value;b.sub=document.getElementById('bnSub'+i).value;b.cta=document.getElementById('bnCta'+i).value;b.img=document.getElementById('bnImg'+i).value;});save(LS_BANNERS,shopBanners);renderCarousel();admSaved(body);});
+  document.getElementById('bnSave').addEventListener('click',()=>{shopBanners.forEach((b,i)=>{b.kick=document.getElementById('bnKick'+i).value;b.title=document.getElementById('bnTitle'+i).value;b.sub=document.getElementById('bnSub'+i).value;b.cta=document.getElementById('bnCta'+i).dataset.val;b.img=document.getElementById('bnImg'+i).value;});save(LS_BANNERS,shopBanners);renderCarousel();admSaved(body);});
 }
 function renderAdmOffers(body){
   body.innerHTML=tiles.map((o,i)=>'<div class="adm-card"><div class="arow"><div class="ai"><b>'+esc(o.title)+'</b><small>'+esc(o.tag)+'</small></div><button class="mini-btn" type="button" data-of-tog="'+i+'">'+(o.active?'On':'Off')+'</button><button class="mini-btn danger adm-del-ic" type="button" data-of-del="'+i+'"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16"/><path d="M9 7V5a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2"/><path d="M6 7l1 13a1 1 0 0 0 1 1h8a1 1 0 0 0 1-1l1-13"/></svg></button></div>'+
-   admField('ofTag'+i,'Tag (e.g. -20%)',o.tag)+admField('ofTitle'+i,'Title',o.title)+admField('ofSub'+i,'Subtitle',o.sub)+
-   admField('ofBrand'+i,'Opens brand key (blank = none)',o.filter&&o.filter.brand||'')+
-   '<div class="adm-field"><label>Opens type</label>'+admChips('ofCond'+i,[['all','All'],['new','New'],['used','Used'],['accessory','Accessories']],o.filter&&o.filter.cond||'all')+'</div></div>').join('')+
+   admPick('ofTag'+i,'Offer tag',['-5%','-10%','-15%','-20%','-25%','-30%','-40%','-50%','NEW','HOT DEAL','0% EMI','EXCHANGE','FREE DELIVERY'].map(v=>[v,v]),o.tag)+admField('ofTitle'+i,'Title',o.title)+admField('ofSub'+i,'Subtitle',o.sub)+
+   admPick('ofBrand'+i,'Opens brand',[['','All brands']].concat(ADM_BRANDS.filter(b=>b[0]!=='other')),o.filter&&o.filter.brand||'')+
+   admPick('ofCond'+i,'Opens type',[['all','All'],['new','New Phones'],['used','Used Phones'],['accessory','Accessories']],o.filter&&o.filter.cond||'all')+'</div>').join('')+
    '<span class="adm-save-bottom" style="display:block"><button class="big-btn" type="button" id="ofSave">Save</button></span><button class="ghost-btn" type="button" id="ofAdd">Add offer</button><div class="saved" id="admSaved">Saved.</div>';
   bindChips(body);
   body.querySelectorAll('[data-of-tog]').forEach(b=>b.addEventListener('click',()=>{const o=tiles[+b.dataset.ofTog];o.active=!o.active;save(LS_OFFERS,tiles);renderTiles();renderAdmin();}));
   body.querySelectorAll('[data-of-del]').forEach(b=>b.addEventListener('click',()=>{tiles.splice(+b.dataset.ofDel,1);save(LS_OFFERS,tiles);renderTiles();renderAdmin();}));
   document.getElementById('ofAdd').addEventListener('click',()=>{tiles.push({id:'t'+Date.now(),tag:'NEW',title:'New Offer',sub:'',active:true,filter:null});save(LS_OFFERS,tiles);renderAdmin();});
-  document.getElementById('ofSave').addEventListener('click',()=>{tiles.forEach((o,i)=>{o.tag=document.getElementById('ofTag'+i).value;o.title=document.getElementById('ofTitle'+i).value;o.sub=document.getElementById('ofSub'+i).value;const br=document.getElementById('ofBrand'+i).value.trim().toLowerCase(),cd=document.getElementById('ofCond'+i).dataset.val;o.filter=(br||cd!=='all')?{brand:br||undefined,cond:cd==='all'?undefined:cd}:null;});save(LS_OFFERS,tiles);renderTiles();admSaved(body);});
+  document.getElementById('ofSave').addEventListener('click',()=>{tiles.forEach((o,i)=>{o.tag=document.getElementById('ofTag'+i).dataset.val;o.title=document.getElementById('ofTitle'+i).value;o.sub=document.getElementById('ofSub'+i).value;const br=document.getElementById('ofBrand'+i).dataset.val,cd=document.getElementById('ofCond'+i).dataset.val;o.filter=(br||cd!=='all')?{brand:br||undefined,cond:cd==='all'?undefined:cd}:null;});save(LS_OFFERS,tiles);renderTiles();admSaved(body);});
 }
 function renderAdmServices(body){
   body.innerHTML='<p class="sub">Service title, text and photo. Card design locked.</p>'+
    shopServices.map((s,i)=>'<div class="adm-card"><div class="arow"><img src="'+esc(s.img)+'" alt=""><div class="ai"><b>'+esc(s.title)+'</b></div><button class="mini-btn" type="button" data-sv-tog="'+i+'">'+(s.active?'On':'Off')+'</button></div>'+
-   admField('svTitle'+i,'Title',s.title)+admField('svSub'+i,'Text',s.sub)+admUrlField('svImg'+i,'Photo URL',s.img)+admGuide('PNG/JPG • 800×600 px')+'<button class="mini-btn" type="button" data-sv-up="'+i+'">Upload photo</button></div>').join('')+
+   admField('svTitle'+i,'Title',s.title)+admField('svSub'+i,'Text',s.sub)+admUrlField('svImg'+i,'',s.img)+admThumb('svThumb'+i,s.img)+admGuide('PNG/JPG • 800×600 px')+'<button class="mini-btn" type="button" data-sv-up="'+i+'">Upload photo</button></div>').join('')+
    '<span class="adm-save-bottom" style="display:block"><button class="big-btn" type="button" id="svSave">Save</button></span><div class="saved" id="admSaved">Saved.</div>';
   body.querySelectorAll('[data-sv-tog]').forEach(b=>b.addEventListener('click',()=>{const s=shopServices[+b.dataset.svTog];s.active=!s.active;save(LS_SERVICES,shopServices);renderServices();renderAdmin();}));
-  body.querySelectorAll('[data-sv-up]').forEach(b=>b.addEventListener('click',()=>admUpload(u=>{document.getElementById('svImg'+b.dataset.svUp).value=u;})));
+  body.querySelectorAll('[data-sv-up]').forEach(b=>b.addEventListener('click',()=>admUpload(u=>{document.getElementById('svImg'+b.dataset.svUp).value=u;admSetThumb('svThumb'+b.dataset.svUp,u);showToast('Photo uploaded — tap Save');})));
   document.getElementById('svSave').addEventListener('click',()=>{shopServices.forEach((s,i)=>{s.title=document.getElementById('svTitle'+i).value;s.sub=document.getElementById('svSub'+i).value;s.img=document.getElementById('svImg'+i).value;});save(LS_SERVICES,shopServices);renderServices();admSaved(body);});
 }
 function renderAdmShop(body){
   const s=shopSettings;
   body.innerHTML='<div class="adm-card"><h3>Shop contact</h3>'+
-   admField('stHotline','Hotline / phone',s.hotline)+admField('stEmail','Email',s.email)+admField('stAddress','Shop address',s.address)+admField('stHours','Opening hours',s.hours)+
-   admField('stWhatsapp','WhatsApp number (8801...)',s.whatsapp)+admField('stFacebook','Facebook page link',s.facebook)+'</div>'+
+   admField('stHotline','Hotline / phone',s.hotline)+admField('stEmail','Email',s.email)+admField('stAddress','Shop address',s.address)+admPick('stHours','Opening hours',['Open 9 AM – 10 PM','Open 10 AM – 10 PM','Open 10 AM – 11 PM','Open 9 AM – 11 PM','Open 24 hours','Every day 10 AM – 10 PM'].map(v=>[v,v]),s.hours)+
+   admField('stWhatsapp','WhatsApp number (8801...)',s.whatsapp)+'<input id="stFacebook" type="hidden" value="'+esc(s.facebook)+'">'+'</div>'+
    '<div class="adm-card"><h3>Payment numbers (Send Money)</h3>'+admField('stBkash','bKash number',s.bkash)+admField('stNagad','Nagad number',s.nagad)+admField('stRocket','Rocket number',s.rocket)+'</div>'+
    '<div class="adm-card"><h3>Delivery charges</h3><div class="adm-grid2">'+admField('stDelDhaka','Inside Dhaka (৳)',s.delDhaka)+admField('stDelOutside','Outside Dhaka (৳)',s.delOutside)+'</div>'+admField('stFreeOver','FREE delivery over (৳)',s.freeOver)+'</div>'+
    '<span class="adm-save-bottom" style="display:block"><button class="big-btn" type="button" id="stSave">Save</button></span><div class="saved" id="admSaved">Saved — shop updated everywhere.</div>'+
    '<div class="adm-card"><h3>Admin login emails</h3><p class="sub">Only these emails can open admin. Admin accounts are created only in Firebase Console Authentication by the owner — never on this website. Handover: add the client email here, create that user in Firebase Console, then remove the old email. The last admin email cannot be removed.</p>'+
-   getAdminEmails().map(e=>'<div class="arow"><div class="ai"><b>'+esc(e)+'</b></div><button class="mini-btn danger" type="button" data-adm-email-del="'+esc(e)+'">Remove</button></div>').join('')+
+   getAdminEmails().map(e=>'<div class="arow"><div class="ai"><b>'+esc(e)+'</b></div><button class="mini-btn danger adm-del-btn" type="button" data-adm-email-del="'+esc(e)+'">Remove</button></div>').join('')+
    admField('stNewAdminEmail','New admin email (Gmail)','')+'<button class="mini-btn" type="button" id="stAddAdminEmail">Add admin email</button><div class="saved" id="admEmailSaved">Saved — admin emails updated.</div></div>'+
    '<div class="adm-card"><h3>Change admin password</h3><p class="sub">Change the password of the admin account you are logged in with. Enter your current password first, then your new password twice. After handover, the client logs in and changes it here to their own password.</p>'+
    admPassField('stCurPass','Current password','current-password')+admPassField('stNewPass','New password (at least 6 characters)','new-password')+admPassField('stNewPass2','Type new password again','new-password')+
    '<button class="big-btn" type="button" id="stChangePass">Change password</button><div class="saved" id="admPassSaved">Password changed — use the new password next login.</div></div>'+
-   '<div class="adm-card"><h3>Firebase connected</h3><p class="sub">Project habib-telecom-b704c is built into the site. Admin login: Firebase Auth, only the Admin login emails above. Optional override config for this browser only:</p>'+admArea('stFbConfig','Firebase config JSON',localStorage.getItem(LS_FB_CONFIG)||'')+'<button class="mini-btn" type="button" id="stFbSave">Save Firebase config</button></div>'+
    '<p class="sub adm-lock">Locked for safety: design, layout, colours, animations, header and bottom bar cannot be changed from admin, so the site cannot break.</p>';
+  bindChips(body);
   document.getElementById('stSave').addEventListener('click',()=>{
     const g=id=>document.getElementById(id).value.trim();
-    shopSettings=Object.assign({},shopSettings,{adminEmails:getAdminEmails(),hotline:g('stHotline'),email:g('stEmail'),address:g('stAddress'),hours:g('stHours'),whatsapp:g('stWhatsapp'),facebook:g('stFacebook'),bkash:g('stBkash'),nagad:g('stNagad'),rocket:g('stRocket'),delDhaka:Math.max(0,parseInt(g('stDelDhaka'),10)||0),delOutside:Math.max(0,parseInt(g('stDelOutside'),10)||0),freeOver:Math.max(0,parseInt(g('stFreeOver'),10)||0)});
+    shopSettings=Object.assign({},shopSettings,{adminEmails:getAdminEmails(),hotline:g('stHotline'),email:g('stEmail'),address:g('stAddress'),hours:document.getElementById('stHours').dataset.val,whatsapp:g('stWhatsapp'),facebook:g('stFacebook'),bkash:g('stBkash'),nagad:g('stNagad'),rocket:g('stRocket'),delDhaka:Math.max(0,parseInt(g('stDelDhaka'),10)||0),delOutside:Math.max(0,parseInt(g('stDelOutside'),10)||0),freeOver:Math.max(0,parseInt(g('stFreeOver'),10)||0)});
     save(LS_SETTINGS,shopSettings); applyShop(); admSaved(body);
   });
   document.getElementById('stAddAdminEmail').addEventListener('click',()=>{
@@ -3618,7 +3715,7 @@ function renderAdmShop(body){
     btn.disabled=false; btn.textContent='Change password';
     if(ok){['stCurPass','stNewPass','stNewPass2'].forEach(id=>document.getElementById(id).value='');const sv=document.getElementById('admPassSaved');if(sv)sv.classList.add('show');}
   });
-  document.getElementById('stFbSave').addEventListener('click',()=>{
+  const _fbSave=document.getElementById('stFbSave'); if(_fbSave)_fbSave.addEventListener('click',()=>{
     const raw=document.getElementById('stFbConfig').value.trim();
     if(!raw){localStorage.removeItem(LS_FB_CONFIG);showToast('Firebase config cleared');return;}
     try{const cfg=JSON.parse(raw); if(!fbValid(cfg)){showToast('Config needs apiKey, authDomain, databaseURL, projectId');return;}
@@ -3634,7 +3731,7 @@ function renderAdmOrders(body){
   const shown=ords.map((o,i)=>({o,i})).filter(x=>keep(x.o));
   body.innerHTML=chips+(shown.length?shown.map(({o,i})=>{const steps=o.delivery==='Pickup from Shop'?TRACK_STEPS_PICKUP:TRACK_STEPS;
    return '<div class="adm-card"><div class="ai"><b>'+esc(o.id)+' • '+esc(o.total||'')+'</b><small>'+esc(o.name||'')+' • '+esc(o.phone||'')+'<br>'+esc(o.items||'')+'<br>'+esc(displayPaymentMethod(o))+' • '+esc(o.delivery||'')+'<br>'+esc(o.address||'')+'</small></div>'+
-   '<div class="adm-field"><label>Status</label>'+admChips('ordStatus'+i,steps.map((st,j)=>[String(j),st]),String(o.status||0))+'</div>'+
+   admPick('ordStatus'+i,'Order status',steps.map((st,j)=>[String(j),st]),String(o.status||0))+
    admField('ordTrx'+i,'TrxID',o.trxid||'')+'<button class="mini-btn" type="button" data-ord-save="'+i+'">Save order</button></div>';}).join('')
    :'<p class="sub" style="padding:14px 0">No orders in this list.</p>');
   bindChips(body);
@@ -3646,24 +3743,25 @@ function renderAdmCustomers(body){
   Object.values(accs).forEach(a=>byPhone[a.phone]={name:a.name,phone:a.phone,account:true,orders:0,total:0});
   ords.forEach(o=>{if(!byPhone[o.phone])byPhone[o.phone]={name:o.name,phone:o.phone,account:false,orders:0,total:0};byPhone[o.phone].orders++;byPhone[o.phone].total+=parseInt(String(o.total||'').replace(/[^0-9]/g,''),10)||0;});
   const list=Object.values(byPhone);
-  body.innerHTML=list.length?list.map(c=>'<div class="arow"><div class="ai"><b>'+esc(c.name||'Customer')+'</b><small>'+esc(c.phone)+' • '+(c.account?'Account':'Guest')+' • '+c.orders+' orders • '+fmt(c.total)+'</small></div>'+(c.account?'<button class="mini-btn danger" type="button" data-cust-del="'+esc(c.phone)+'">Delete account</button>':'')+'</div>').join(''):'<p class="sub" style="padding:14px 0">No customers yet.</p>';
+  body.innerHTML=list.length?list.map(c=>'<div class="arow"><div class="ai"><b>'+esc(c.name||'Customer')+'</b><small>'+esc(c.phone)+' • '+(c.account?'Account':'Guest')+' • '+c.orders+' orders • '+fmt(c.total)+'</small></div>'+(c.account?'<button class="mini-btn danger adm-del-btn" type="button" data-cust-del="'+esc(c.phone)+'">Delete account</button>':'')+'</div>').join(''):'<p class="sub" style="padding:14px 0">No customers yet.</p>';
   body.querySelectorAll('[data-cust-del]').forEach(b=>b.addEventListener('click',()=>{const a=getAccounts();delete a[b.dataset.custDel];saveAccounts(a);renderAdmin();}));
 }
 function renderAdmComplaints(body){
   const list=load(LS_COMPLAINTS,[]);
   body.innerHTML=list.length?list.map((c,i)=>'<div class="adm-card"><div class="ai"><b>'+esc(c.name)+' • '+esc(c.status)+'</b><small>'+esc(c.phone)+' • '+esc(c.date)+'<br>'+esc(c.msg)+'</small></div>'+
-   '<button class="mini-btn" type="button" data-cp-status="'+i+'">'+(c.status==='New'?'Mark Solved':'Mark New')+'</button> <button class="mini-btn danger" type="button" data-cp-del="'+i+'">Delete</button></div>').join('')
+   admPick('cpStatus'+i,'Complaint status',[['New','New'],['In Progress','In Progress'],['Solved','Solved']],c.status||'New')+'<button class="mini-btn danger adm-del-btn" type="button" data-cp-del="'+i+'">Delete</button></div>').join('')
    :'<p class="sub" style="padding:14px 0">No complaints yet. Customers can send from Complain Box.</p>';
-  body.querySelectorAll('[data-cp-status]').forEach(b=>b.addEventListener('click',()=>{const c=list[+b.dataset.cpStatus];c.status=c.status==='New'?'Solved':'New';save(LS_COMPLAINTS,list);renderAdmin();}));
+  bindChips(body);
+  list.forEach((c,i)=>{const el=document.getElementById('cpStatus'+i);if(el)el.addEventListener('change',()=>{c.status=el.dataset.val;save(LS_COMPLAINTS,list);showToast('Complaint status saved');renderAdmin();});});
   body.querySelectorAll('[data-cp-del]').forEach(b=>b.addEventListener('click',()=>{list.splice(+b.dataset.cpDel,1);save(LS_COMPLAINTS,list);renderAdmin();}));
 }
 function renderAdmExchange(body){
   const list=load(LS_EXCH,[]);
   body.innerHTML=list.length?list.map((e,i)=>'<div class="adm-card"><div class="ai"><b>'+esc(e.model)+' • '+esc(e.status||'New')+'</b><small>'+esc(e.cond||'')+'<br>'+esc(e.name)+' • '+esc(e.phone)+' • wants: '+esc(e.want||'')+' • '+esc(e.date||'')+'</small></div>'+
-   '<button class="mini-btn" type="button" data-ex-status="'+i+'">Next status</button> <button class="mini-btn danger" type="button" data-ex-del="'+i+'">Delete</button></div>').join('')
+   admPick('exStatus'+i,'Exchange status',[['New','New'],['Quoted','Quoted'],['Done','Done'],['Cancelled','Cancelled']],e.status||'New')+'<button class="mini-btn danger adm-del-btn" type="button" data-ex-del="'+i+'">Delete</button></div>').join('')
    :'<p class="sub" style="padding:14px 0">No exchange enquiries yet.</p>';
-  const flow=['New','Quoted','Done'];
-  body.querySelectorAll('[data-ex-status]').forEach(b=>b.addEventListener('click',()=>{const e=list[+b.dataset.exStatus];e.status=flow[(flow.indexOf(e.status||'New')+1)%3];save(LS_EXCH,list);renderAdmin();}));
+  bindChips(body);
+  list.forEach((e,i)=>{const el=document.getElementById('exStatus'+i);if(el)el.addEventListener('change',()=>{e.status=el.dataset.val;save(LS_EXCH,list);showToast('Exchange status saved');renderAdmin();});});
   body.querySelectorAll('[data-ex-del]').forEach(b=>b.addEventListener('click',()=>{list.splice(+b.dataset.exDel,1);save(LS_EXCH,list);renderAdmin();}));
 }
 
@@ -3937,7 +4035,7 @@ initReveal();
     renderCart(); showView('cart', null, false);
   } else if (st.view === 'detail' && st.param && products.find(x => x.id === st.param)) {
     const pp = products.find(x => x.id === st.param);
-    dId = st.param; dIdx = 0; dQty = 1; dColor = (pp.colors && pp.colors.length) ? pp.colors[0] : null; dRam = ramOf(pp);
+    dId = st.param; dIdx = 0; dQty = 1; dColor = (pp.colors && pp.colors.length) ? pp.colors[0] : null; dRam = (normVariants(pp)[0]||{}).label || ramOf(pp);
     document.getElementById('dPageTitle').textContent = pp.name;
     viewStack = [{view: 'detail', param: st.param}];
     renderDetail(); showView('detail', st.param, false);
