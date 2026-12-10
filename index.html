@@ -1181,6 +1181,9 @@ html.dark .adm-drawer .adm-drawer-view{background:linear-gradient(145deg,rgba(30
 .adm-view-ic{width:34px;height:34px;flex:0 0 34px;border-radius:50%;display:grid;place-items:center;background:#fff;color:#1e88e5;box-shadow:0 5px 12px rgba(21,101,192,.16)}
 .adm-view-ic svg{width:18px;height:18px}
 body.adm-open .wa-bubble{display:none!important}
+.adm-return-btn{position:fixed;left:14px;bottom:96px;z-index:65;display:none;align-items:center;gap:8px;border:1px solid rgba(255,255,255,.65);background:linear-gradient(135deg,#1565c0,#1e88e5 58%,#42a5f5);color:#fff;font-weight:900;font-size:14px;padding:11px 18px 11px 13px;border-radius:999px;box-shadow:0 14px 30px rgba(21,101,192,.38),inset 0 1px 0 rgba(255,255,255,.55);cursor:pointer}
+.adm-return-btn svg{width:19px;height:19px}
+body.adm-logged-in:not(.adm-open) .adm-return-btn{display:flex}
 .adm-drawer .adm-drawer-logout{display:flex;align-items:center;gap:11px;width:100%;text-align:left;border:1px solid rgba(239,68,68,.28);background:linear-gradient(145deg,rgba(254,242,242,.96),rgba(254,226,226,.72));color:#b91c1c;font-weight:900;font-size:14px;padding:11px 14px;border-radius:999px;box-shadow:inset 0 1px 0 #fff,0 8px 18px rgba(185,28,28,.10)}
 html.dark .adm-drawer .adm-drawer-logout{background:linear-gradient(145deg,rgba(127,29,29,.42),rgba(69,10,10,.35));color:#fecaca}
 .adm-logout-ic{width:34px;height:34px;flex:0 0 34px;border-radius:50%;display:grid;place-items:center;background:#fff;color:#dc2626;box-shadow:0 5px 12px rgba(185,28,28,.16)}
@@ -1258,7 +1261,19 @@ html.dark #adminPanel .adm-del-ic,html.dark #adminPanel .adm-del-btn,html.dark #
 .adm-view-ic,.adm-logout-ic{width:28px;height:28px;flex:0 0 28px}
 .adm-view-ic svg,.adm-logout-ic svg{width:15px;height:15px}
 @media(max-width:430px){.adm-photo-slots{gap:7px}.adm-photo-slot{padding:8px 6px}.adm-photo-thumb{height:76px}}
-@media print{body>*{display:none!important}#adminPanel{display:block!important;position:static!important}#adminPanel .sheet{height:auto;max-height:none;overflow:visible;max-width:none}.adm-top,.adm-tabs,.adm-actions,#adminPanel .ghost-btn{display:none!important}}
+.rp-period{display:flex;gap:7px;margin:10px 0}.rp-period button{flex:1;border:1px solid var(--border);background:var(--card);color:var(--text);font-weight:800;font-size:13px;padding:10px 6px;border-radius:999px;cursor:pointer}.rp-period button.on{background:linear-gradient(135deg,#42a5f5,#1565c0);color:#fff;border-color:transparent}
+.rp-date{width:100%;border:1px solid var(--border);border-radius:999px;padding:11px 16px;background:var(--input-bg,#fff);color:var(--text);font:inherit;font-weight:700}
+.rp-row{display:flex;justify-content:space-between;gap:10px;padding:9px 2px;border-bottom:1px solid var(--border);font-size:13px}.rp-row b{white-space:nowrap}.rp-row small{color:var(--muted);display:block}
+.rp-actions{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px}.rp-actions .mini-btn{min-height:48px;font-size:14px}
+@media (min-width:900px){
+ #adminPanel .sheet{max-width:1120px;padding:26px 34px 60px}
+ #adminPanel .adm-drawer{width:300px}
+ .adm-stats{grid-template-columns:repeat(4,1fr)}
+ .adm-order-cards{grid-template-columns:repeat(3,1fr)}
+ #admBody .adm-grid2{grid-template-columns:1fr 1fr}
+ .rp-actions{max-width:520px}
+}
+@media print{body.print-sales [data-rep]:not([data-rep="sales"]),body.print-stock [data-rep]:not([data-rep="stock"]){display:none!important}body>*{display:none!important}#adminPanel{display:block!important;position:static!important}#adminPanel .sheet{height:auto;max-height:none;overflow:visible;max-width:none}.adm-top,.adm-tabs,.adm-actions,#adminPanel .ghost-btn{display:none!important}}
 
 
 :root{--bg:#faf8f3;--text:#20263a;--muted:#7a8199;--border:#e9e2d3;--card:rgba(255,255,255,.78);--accent:#1E88E5;--accent2:#1565C0;--accent-text:#ffffff;--ring:rgba(30,136,229,.18);--header-bg:rgba(250,248,243,.85);--shadow:0 8px 24px rgba(32,38,58,.08);--slide-bg:linear-gradient(120deg,#EAF7FE,#D6F0FD 60%,#EAF7FE);--slide-muted:#6b7280;--dot:rgba(32,38,58,.25);--dot-on:#1E88E5;--arrow-bg:rgba(255,255,255,.85);--arrow-bd:#e9e2d3;--arrow-tx:#20263a;--hero-bg:radial-gradient(120% 170% at 50% 0%,#E8F6FE 0%,#faf8f3 60%);--btn-bg:linear-gradient(135deg,#42A5F5,#1E88E5 45%,#1565C0);--btn-text:#fff;--btn-shadow:0 8px 20px rgba(30,136,229,.35);--sheet-bg:#ffffff;--input-bg:#faf8f3;--strip-bg:#E3F4FD;--strip-tx:#0B5EA6;--head-font:system-ui,-apple-system,'Segoe UI',Roboto,Arial,sans-serif;--pill-bg:linear-gradient(135deg,rgba(255,255,255,.62),rgba(255,255,255,.30)),rgba(232,246,254,.55);--pill-border:rgba(30,136,229,.45);--pill-shadow:0 14px 30px rgba(32,38,58,.18),inset 0 1px 0 rgba(255,255,255,.9);--pill-ind:rgba(30,136,229,.18);--pill-ring:#1E88E5;--banner-bg:linear-gradient(120deg,#dbeafe,#eff6ff);--banner-tx:#1e3a5f;--sheen:linear-gradient(115deg,rgba(255,255,255,.6),rgba(255,255,255,.14) 30%,rgba(255,255,255,0) 55%);--sheen-soft:linear-gradient(115deg,rgba(255,255,255,.4),rgba(255,255,255,.08) 30%,rgba(255,255,255,0) 50%);--gloss-line:inset 0 1px 0 rgba(255,255,255,.85)}
@@ -1596,6 +1611,8 @@ html.dark .slide-txt p{color:#b8c7db}
 </a>
 
 
+<button type="button" class="adm-return-btn" id="admReturnBtn" onclick="admReturn()" aria-label="Back to Admin"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l7 3v5c0 4.6-3 8.4-7 10-4-1.6-7-5.4-7-10V6z"/><path d="M9.5 12l2 2 3.5-4"/></svg>Admin</button>
+
 <div class="overlay" id="adminPanel" role="dialog" aria-label="Admin panel">
   <div class="adm-scrim" onclick="closeAdmMenu()"></div>
   <aside class="adm-drawer" id="admDrawer" aria-label="Admin menu">
@@ -1779,6 +1796,7 @@ let cart = [];
 let currentView = 'home';
 let viewStack = [];
 let backPending = false;
+let exitGuardAt = 0;
 const LS_CART = 'habib_' + SAMPLE_ID + '_cart_v1';
 function saveCart(){ try { localStorage.setItem(LS_CART, JSON.stringify(cart)); } catch(e){} }
 function loadCart(){ try { const c = JSON.parse(localStorage.getItem(LS_CART) || '[]'); if (Array.isArray(c)) cart = c.filter(x => x && x.id); } catch(e){ cart = []; } }
@@ -1828,6 +1846,7 @@ function showView(view, param, push){
   if (viewEl){ const el = document.getElementById(viewEl); el.classList.remove('page-in'); void el.offsetWidth; el.classList.add('page-in'); }
   window.scrollTo(0, 0);
   saveViewState(0);
+  if (typeof admSyncReturnBtn === 'function') admSyncReturnBtn();
 }
 function goBack(){
   if (backPending) return;
@@ -1842,6 +1861,13 @@ window.addEventListener('popstate', e => {
   backPending = false;
   if (document.getElementById('adminPanel').classList.contains('open')){ admBack(); return; }
   const st = (e.state && e.state.view) ? e.state : {view: 'home'};
+  if (st.view === 'home' && currentView === 'home' && !st.guard && !viewStack.length){
+    if (Date.now() - exitGuardAt < 2500){ exitGuardAt = 0; try { history.back(); } catch(e){} return; }
+    exitGuardAt = Date.now(); showToast('Press back again to exit');
+    try { history.pushState({view:'home', guard:1}, ''); } catch(e){}
+    return;
+  }
+  if (st.view === 'admin'){ if (typeof admSessionEmail === 'function' && admSessionEmail()){ admWebsiteReturn = false; openPanel(true); } else showView('home', null, false); return; }
   if (st.view === 'home') viewStack = [];
   else if (viewStack.length && viewStack[viewStack.length - 1].view === st.view) { /* already synced */ }
   else if (viewStack.length > 1 && viewStack[viewStack.length - 2].view === st.view) viewStack.pop();
@@ -2877,16 +2903,21 @@ function bnavGo(i, target){
 window.__bnav = { go: bnavGo };
 
 /* ---------- admin: login modal + panel stub ---------- */
-function admSessionEmail(){ try{ const em=sessionStorage.getItem('habib_admin_email')||localStorage.getItem('habib_admin_email')||''; if(em && typeof isAdminEmail==='function' && isAdminEmail(em)) return em; }catch(e){} if(typeof fbAuth!=='undefined' && fbAuth && fbAuth.currentUser && typeof isAdminEmail==='function' && isAdminEmail(fbAuth.currentUser.email)) return fbAuth.currentUser.email; return ''; }
-function openLogin(){ if (admSessionEmail()){ openPanel(); return; } if (currentView === 'adminlogin') return; showView('adminlogin', null, true); }
+let admForceLoggedOut=false;
+function admSessionEmail(){ if(admForceLoggedOut) return ''; try{ const em=sessionStorage.getItem('habib_admin_email')||localStorage.getItem('habib_admin_email')||''; if(em && typeof isAdminEmail==='function' && isAdminEmail(em)) return em; }catch(e){} if(typeof fbAuth!=='undefined' && fbAuth && fbAuth.currentUser && typeof isAdminEmail==='function' && isAdminEmail(fbAuth.currentUser.email)) return fbAuth.currentUser.email; return ''; }
+let admWebsiteReturn=false;
+function admSyncReturnBtn(){ try{ document.body.classList.toggle('adm-logged-in', !!admSessionEmail()); }catch(e){} }
+function admRestorePlace(){ let st=null; try{ st=JSON.parse(sessionStorage.getItem('habib_adm_state')||localStorage.getItem('habib_adm_state')||'null'); }catch(e){} if(st){ admTab=st.tab||admTab; admStack=Array.isArray(st.stack)?st.stack:admStack; if(typeof admOrderFilter!=='undefined') admOrderFilter=st.filter||admOrderFilter; return st.scroll||0; } return 0; }
+function admReturn(){ if(!admSessionEmail()){ openLogin(); return; } if(admWebsiteReturn && history.state && history.state.view==='home'){ try{ history.back(); return; }catch(e){} } admWebsiteReturn=false; openPanel(true); }
+function openLogin(){ if (admSessionEmail()){ admReturn(); return; } if (currentView === 'adminlogin') return; showView('adminlogin', null, true); }
 function closeLogin(){ goBack(); }
-function admPersist(){ const sh=document.querySelector('#adminPanel .sheet'); const st=JSON.stringify({open:true,tab:admTab,filter:(typeof admOrderFilter!=='undefined'?admOrderFilter:'all'),stack:admStack,scroll:sh?sh.scrollTop:0}); try{sessionStorage.setItem('habib_adm_state',st);}catch(e){} try{localStorage.setItem('habib_adm_state',st);}catch(e){} }
+function admPersist(open){ const sh=document.querySelector('#adminPanel .sheet'); const st=JSON.stringify({open:open!==false,tab:admTab,filter:(typeof admOrderFilter!=='undefined'?admOrderFilter:'all'),stack:admStack,scroll:sh?sh.scrollTop:0}); try{sessionStorage.setItem('habib_adm_state',st);}catch(e){} try{localStorage.setItem('habib_adm_state',st);}catch(e){} }
 function admClearState(){ try{sessionStorage.removeItem('habib_adm_state');}catch(e){} try{localStorage.removeItem('habib_adm_state');}catch(e){} }
-function openPanel(){ renderAdmin(); document.body.classList.add('adm-open'); document.getElementById('adminPanel').classList.add('open'); const sh=document.querySelector('#adminPanel .sheet'); if(sh&&!sh.dataset.admScroll){ sh.dataset.admScroll='1'; let tick=false; sh.addEventListener('scroll',()=>{ if(tick||!document.getElementById('adminPanel').classList.contains('open'))return; tick=true; requestAnimationFrame(()=>{tick=false; admPersist();}); },{passive:true}); } admPersist(); if(!history.state||history.state.view!=='admin'){ try{history.pushState({view:'admin'},'');}catch(e){} } }
-function closePanel(){ document.body.classList.remove('adm-menu-open','adm-open'); const h=document.getElementById('admHamb'); if(h)h.setAttribute('aria-expanded','false'); document.getElementById('adminPanel').classList.remove('open'); admClearState(); admStack=[]; viewStack=[]; showView('home',null,false); }
-function admExitWebsite(){ closePanel(); }
-function admBack(){ try{history.pushState({view:'admin'},'');}catch(e){} if(document.body.classList.contains('adm-menu-open')){ closeAdmMenu(); return; } try{ if(typeof admEditId!=='undefined'&&admEditId){ admEditId=null; renderAdmin(); admPersist(); return; } }catch(e){} if(admStack.length){ const prev=admStack.pop(); admTab=prev.tab||'home'; admOrderFilter=prev.filter||'all'; renderAdmin(); const sh=document.querySelector('#adminPanel .sheet'); if(sh)sh.scrollTop=0; admPersist(); return; } if(admTab!=='home'){ admTab='home'; renderAdmin(); const sh=document.querySelector('#adminPanel .sheet'); if(sh)sh.scrollTop=0; admPersist(); } }
-async function admLogout(){ try{sessionStorage.removeItem('habib_admin_email');localStorage.removeItem('habib_admin_email');}catch(e){} try{ if(typeof fbAuth!=='undefined' && fbAuth && fbAuth.currentUser && isAdminEmail(fbAuth.currentUser.email)) await fbAuth.signOut(); }catch(e){} admTab='home'; closePanel(); showToast('Logged out'); }
+function openPanel(restore){ const savedScroll=restore?admRestorePlace():0; renderAdmin(); document.body.classList.add('adm-open'); document.getElementById('adminPanel').classList.add('open'); const sh=document.querySelector('#adminPanel .sheet'); if(sh&&!sh.dataset.admScroll){ sh.dataset.admScroll='1'; let tick=false; sh.addEventListener('scroll',()=>{ if(tick||!document.getElementById('adminPanel').classList.contains('open'))return; tick=true; requestAnimationFrame(()=>{tick=false; admPersist();}); },{passive:true}); } if(sh&&savedScroll) sh.scrollTop=savedScroll; admPersist(); admSyncReturnBtn(); if(!history.state||history.state.view!=='admin'){ try{history.pushState({view:'admin'},'');}catch(e){} } }
+function closePanel(){ document.body.classList.remove('adm-menu-open','adm-open'); const h=document.getElementById('admHamb'); if(h)h.setAttribute('aria-expanded','false'); document.getElementById('adminPanel').classList.remove('open'); admClearState(); admWebsiteReturn=false; admStack=[]; viewStack=[]; showView('home',null,false); admSyncReturnBtn(); }
+function admExitWebsite(){ admPersist(false); document.body.classList.remove('adm-menu-open','adm-open'); const h=document.getElementById('admHamb'); if(h)h.setAttribute('aria-expanded','false'); document.getElementById('adminPanel').classList.remove('open'); admWebsiteReturn=true; showView('home',null,true); admSyncReturnBtn(); }
+function admBack(){ try{history.pushState({view:'admin'},'');}catch(e){} if(document.body.classList.contains('adm-menu-open')){ closeAdmMenu(); return; } try{ if(typeof admEditId!=='undefined'&&admEditId){ admEditId=null; renderAdmin(); admPersist(); return; } }catch(e){} if(admStack.length){ const prev=admStack.pop(); admTab=prev.tab||'home'; admOrderFilter=prev.filter||'all'; renderAdmin(); const sh=document.querySelector('#adminPanel .sheet'); if(sh)sh.scrollTop=0; admPersist(); return; } if(admTab!=='home'){ admTab='home'; renderAdmin(); const sh=document.querySelector('#adminPanel .sheet'); if(sh)sh.scrollTop=0; admPersist(); return; } if(Date.now()-exitGuardAt<2500){ exitGuardAt=0; admExitWebsite(); return; } exitGuardAt=Date.now(); showToast('Press back again to exit Admin'); }
+async function admLogout(){ admForceLoggedOut=true; try{sessionStorage.removeItem('habib_admin_email');localStorage.removeItem('habib_admin_email');}catch(e){} try{ if(typeof fbAuth!=='undefined' && fbAuth && fbAuth.currentUser && isAdminEmail(fbAuth.currentUser.email)) await fbAuth.signOut(); }catch(e){} try{sessionStorage.removeItem('habib_admin_email');localStorage.removeItem('habib_admin_email');}catch(e){} admTab='home'; closePanel(); showToast('Logged out'); }
 function toggleAdmMenu(){ document.body.classList.toggle('adm-menu-open'); const b=document.getElementById('admHamb'); if(b)b.setAttribute('aria-expanded',document.body.classList.contains('adm-menu-open')); }
 function closeAdmMenu(){ document.body.classList.remove('adm-menu-open'); }
 function admGo(tab,opts){ opts=opts||{}; if(tab==='videoad')admVaDraft=null; if(!opts.noStack&&(tab!==admTab||(opts.prevFilter!==undefined&&opts.prevFilter!==admOrderFilter))) admStack.push({tab:admTab,filter:opts.prevFilter!==undefined?opts.prevFilter:admOrderFilter}); admTab=tab; closeAdmMenu(); renderAdmin(); const sh=document.querySelector('#adminPanel .sheet'); if(sh)sh.scrollTop=0; admPersist(); }
@@ -2897,7 +2928,7 @@ document.getElementById('loginForm').addEventListener('submit', async e => {
   let _ok=false; try{ _ok = await admLoginAttempt(em,pw); }catch(err){ _ok=false; }
   if (_ok){
     document.getElementById('loginErr').classList.remove('show');
-    admTab='home'; admStack=[]; openPanel();
+    admForceLoggedOut=false; admTab='home'; admStack=[]; admClearState(); openPanel();
   } else {
     document.getElementById('loginErr').classList.add('show');
   }
@@ -3782,30 +3813,65 @@ function reportData(){
   return {ords,votes,complaints,exch,reviews,sales,todayOrds,todaySales:todayOrds.reduce((t,o)=>t+moneyNum(o.total),0),customers:Object.keys(custPhones).length};
 }
 function admStat(label,val,sub){return '<div class="adm-stat"><small>'+label+'</small><b>'+val+'</b><span>'+sub+'</span></div>';}
+let admRepPeriod='daily';
+function repLocalDate(d){ return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0'); }
+let admRepDate=repLocalDate(new Date());
+let admRepMonth=admRepDate.slice(0,7);
+let admRepYear=admRepDate.slice(0,4);
+function repPrint(scope){ document.body.classList.add('print-'+scope); const done=()=>{document.body.classList.remove('print-'+scope);window.removeEventListener('afterprint',done);}; window.addEventListener('afterprint',done); window.print(); setTimeout(done,800); }
 function renderAdmReports(body){
   const d=reportData();
-  const byStatus=TRACK_STEPS.map((st,i)=>d.ords.filter(o=>(o.status||0)===i).length);
-  const mb=d.ords.filter(o=>/Prepayment/.test(o.method||'')).length, cod=d.ords.length-mb;
+  const inPeriod=o=>{ const dt=(o.date||'').slice(0,10); if(admRepPeriod==='daily')return dt===admRepDate; if(admRepPeriod==='monthly')return dt.slice(0,7)===admRepMonth; return dt.slice(0,4)===admRepYear; };
+  const ords=d.ords.filter(inPeriod);
+  const sales=ords.reduce((t,o)=>t+moneyNum(o.total),0);
+  const mbOrds=ords.filter(o=>/Prepayment/.test(o.method||'')), codOrds=ords.filter(o=>!/Prepayment/.test(o.method||''));
+  const mbAmt=mbOrds.reduce((t,o)=>t+moneyNum(o.total),0), codAmt=codOrds.reduce((t,o)=>t+moneyNum(o.total),0);
+  const byStatus=TRACK_STEPS.map((st,i)=>ords.filter(o=>(o.status||0)===i).length);
+  const periodLabel=admRepPeriod==='daily'?admRepDate:(admRepPeriod==='monthly'?admRepMonth:admRepYear);
+  const today=repLocalDate(new Date()), yest=repLocalDate(new Date(Date.now()-864e5));
+  const years=[]; for(let y=+today.slice(0,4)+1;y>=+today.slice(0,4)-4;y--)years.push([String(y),String(y)]);
+  const controls=admRepPeriod==='daily'
+    ? '<div class="adm-chips" style="margin:8px 0"><button type="button" data-rp-day="'+today+'" class="'+(admRepDate===today?'on':'')+'">Today</button><button type="button" data-rp-day="'+yest+'" class="'+(admRepDate===yest?'on':'')+'">Yesterday</button></div><input class="rp-date" type="date" id="rpDate" value="'+admRepDate+'" aria-label="Select day">'
+    : admRepPeriod==='monthly'
+    ? '<input class="rp-date" type="month" id="rpMonth" value="'+admRepMonth+'" aria-label="Select month">'
+    : admPick('rpYear','Select year',years,admRepYear);
+  const stockRows=[]; products.forEach(pr=>{ const vars=normVariants(pr); const list=vars.length?vars:[{label:'—',price:pr.price}]; list.forEach(v=>stockRows.push({name:pr.name,brand:pr.brandName||'',variant:v.label||'—',qty:(pr.qty==null?'':pr.qty),stock:pr.stock||'',price:v.price||pr.price})); });
+  const outCount=products.filter(pr=>/out/i.test(pr.stock||'')||pr.qty===0).length;
+  const totalQty=products.reduce((t,pr)=>t+(+pr.qty||0),0);
   const avg=d.reviews.length?(d.reviews.reduce((t,r)=>t+(+r.rating||0),0)/d.reviews.length).toFixed(1):'—';
   body.innerHTML=
-   '<div class="adm-sector"><h3>Sales report</h3><p class="sub">All shop reports live inside Admin. Download or print anytime.</p><div class="adm-stats">'+
-   admStat('Total sales',fmt(d.sales),d.ords.length+' orders')+admStat('Today',fmt(d.todaySales),d.todayOrds.length+' orders today')+
-   admStat('Mobile banking',mb,'prepaid orders')+admStat('Cash on Delivery',cod,'COD orders')+'</div>'+
+   '<div class="adm-sector" data-rep="sales"><h3>Sales Report</h3><p class="sub">Daily / Monthly / Yearly — select, then Download or Print.</p>'+
+   '<div class="rp-period">'+['daily','monthly','yearly'].map(x=>'<button type="button" data-rp-period="'+x+'" class="'+(admRepPeriod===x?'on':'')+'">'+x[0].toUpperCase()+x.slice(1)+'</button>').join('')+'</div>'+controls+
+   '<div class="adm-stats">'+admStat('Sales • '+periodLabel,fmt(sales),ords.length+' orders')+admStat('Orders',ords.length,'in selected period')+
+   admStat('Mobile banking',fmt(mbAmt),mbOrds.length+' prepaid orders')+admStat('Cash on Delivery',fmt(codAmt),codOrds.length+' COD orders')+'</div>'+
    '<p class="sub">'+TRACK_STEPS.map((st,i)=>st+': <b>'+byStatus[i]+'</b>').join(' • ')+'</p>'+
-   '<div class="adm-actions"><button class="mini-btn" type="button" id="rpOrdersCsv">Orders CSV</button><button class="mini-btn" type="button" id="rpPrint">Print report</button></div></div>'+
-   '<div class="adm-sector"><h3>Prediction &amp; gift lottery</h3><div class="adm-stats">'+
+   (ords.length?ords.map(o=>'<div class="rp-row"><span><b>'+esc(o.id)+'</b><small>'+esc((o.date||'').slice(0,10))+' • '+esc(o.name||'')+' • '+esc(o.method||'')+'</small></span><b>'+esc(o.total||'')+'</b></div>').join(''):'<p class="sub">No orders in this period.</p>')+
+   '<div class="rp-actions"><button class="mini-btn" type="button" id="rpOrdersCsv">Download</button><button class="mini-btn" type="button" id="rpPrint">Print</button></div></div>'+
+   '<div class="adm-sector" data-rep="stock"><h3>Stock Report</h3><p class="sub">Product, variant, stock quantity, in/out.</p><div class="adm-stats">'+
+   admStat('Products',products.length,'total items')+admStat('In stock',products.length-outCount,'available')+admStat('Out of stock',outCount,'not available')+admStat('Total quantity',totalQty,'pieces in stock')+'</div>'+
+   stockRows.map(r=>'<div class="rp-row"><span><b>'+esc(r.name)+'</b><small>'+esc(r.brand)+' • '+esc(r.variant)+' • '+esc(r.stock)+'</small></span><b>'+(r.qty===''?'—':r.qty)+' pcs</b></div>').join('')+
+   '<div class="rp-actions"><button class="mini-btn" type="button" id="rpStockCsv">Download</button><button class="mini-btn" type="button" id="rpStockPrint">Print</button></div></div>'+
+   '<div class="adm-sector" data-rep="other"><h3>Prediction &amp; gift lottery</h3><div class="adm-stats">'+
    admStat('Total votes',d.votes.length,esc(pred.opt1)+' vs '+esc(pred.opt2))+
    admStat('Correct voters',predEligible().length,pred.correct?'voted '+esc(pred.correct):'correct answer not set')+'</div>'+
    (pred.winner?'<div class="pred-winner"><small>Winner • '+esc(pred.winner.gift||'Gift')+'</small><b>'+esc(pred.winner.name)+'</b><span>'+esc(pred.winner.phone)+'</span></div>':'<p class="sub">No winner drawn yet — open Prediction to draw.</p>')+
-   '<div class="adm-actions"><button class="mini-btn" type="button" id="rpVotesCsv">Voters CSV</button><button class="mini-btn" type="button" id="rpGoPred">Open Prediction</button></div></div>'+
-   '<div class="adm-sector"><h3>Customers, complaints, exchange, reviews</h3><div class="adm-stats">'+
-   admStat('Customers',d.customers,'accounts + guests')+admStat('Complaints',d.complaints.length,d.complaints.filter(c=>c.status==='New').length+' new')+
+   '<div class="rp-actions"><button class="mini-btn" type="button" id="rpVotesCsv">Download</button><button class="mini-btn" type="button" id="rpGoPred">Open Prediction</button></div></div>'+
+   '<div class="adm-sector" data-rep="other"><h3>Orders, Customers, Complaints, Exchange, Reviews</h3><div class="adm-stats">'+
+   admStat('All orders',d.ords.length,fmt(d.sales)+' total sales')+admStat('Customers',d.customers,'accounts + guests')+admStat('Complaints',d.complaints.length,d.complaints.filter(c=>c.status==='New').length+' new')+
    admStat('Exchange',d.exch.length,d.exch.filter(e=>(e.status||'New')==='New').length+' new')+admStat('Reviews',d.reviews.length,'average '+avg+' stars')+'</div>'+
-   '<div class="adm-actions"><button class="mini-btn" type="button" id="rpCustCsv">Customers CSV</button><button class="mini-btn" type="button" id="rpCompCsv">Complaints CSV</button><button class="mini-btn" type="button" id="rpExCsv">Exchange CSV</button><button class="mini-btn" type="button" id="rpRevCsv">Reviews CSV</button></div></div>';
+   '<div class="rp-actions"><button class="mini-btn" type="button" id="rpCustCsv">Customers Download</button><button class="mini-btn" type="button" id="rpCompCsv">Complaints Download</button><button class="mini-btn" type="button" id="rpExCsv">Exchange Download</button><button class="mini-btn" type="button" id="rpRevCsv">Reviews Download</button></div></div>';
+  bindChips(body);
+  body.querySelectorAll('[data-rp-period]').forEach(b=>b.addEventListener('click',()=>{admRepPeriod=b.dataset.rpPeriod;renderAdmin();}));
+  body.querySelectorAll('[data-rp-day]').forEach(b=>b.addEventListener('click',()=>{admRepDate=b.dataset.rpDay;renderAdmin();}));
   const on=(id,fn)=>{const e=document.getElementById(id);if(e)e.addEventListener('click',fn);};
-  on('rpPrint',()=>window.print());
+  on('rpDate',()=>{}); const rd=document.getElementById('rpDate'); if(rd)rd.addEventListener('change',()=>{if(rd.value){admRepDate=rd.value;renderAdmin();}});
+  const rm=document.getElementById('rpMonth'); if(rm)rm.addEventListener('change',()=>{if(rm.value){admRepMonth=rm.value;renderAdmin();}});
+  const ry=document.getElementById('rpYear'); if(ry)ry.addEventListener('change',()=>{admRepYear=ry.dataset.val;renderAdmin();});
+  on('rpPrint',()=>repPrint('sales'));
+  on('rpStockPrint',()=>repPrint('stock'));
   on('rpGoPred',()=>admGo('prediction'));
-  on('rpOrdersCsv',()=>downloadCSV('habib-orders-report.csv',[['order','date','name','phone','items','total','payment','delivery','address','trxid','status']].concat(d.ords.map(o=>[o.id,o.date||'',o.name,o.phone,o.items,o.total,o.method,o.delivery,o.address,o.trxid,(o.delivery==='Pickup from Shop'?TRACK_STEPS_PICKUP:TRACK_STEPS)[o.status||0]]))));
+  on('rpOrdersCsv',()=>downloadCSV('habib-sales-'+admRepPeriod+'-'+periodLabel+'.csv',[['Sales Report',admRepPeriod,periodLabel],['Total sales',sales],['Orders',ords.length],['Mobile banking amount',mbAmt,'orders',mbOrds.length],['Cash on Delivery amount',codAmt,'orders',codOrds.length],[],['order','date','name','phone','items','total','payment','delivery','address','trxid','status']].concat(ords.map(o=>[o.id,o.date||'',o.name,o.phone,o.items,o.total,o.method,o.delivery,o.address,o.trxid,(o.delivery==='Pickup from Shop'?TRACK_STEPS_PICKUP:TRACK_STEPS)[o.status||0]]))));
+  on('rpStockCsv',()=>downloadCSV('habib-stock-report.csv',[['product','brand','variant','stock quantity','stock status','price']].concat(stockRows.map(r=>[r.name,r.brand,r.variant,r.qty,r.stock,r.price]))));
   on('rpVotesCsv',()=>downloadCSV('prediction-voters.csv',[['name','phone','choice','time']].concat(d.votes.map(v=>[v.name,v.phone,v.choice,v.time]))));
   on('rpCustCsv',()=>{const accs=getAccounts();downloadCSV('habib-customers.csv',[['name','phone','type']].concat(Object.values(accs).map(a=>[a.name,a.phone,'Account'])));});
   on('rpCompCsv',()=>downloadCSV('habib-complaints.csv',[['name','phone','complaint','status','date']].concat(d.complaints.map(c=>[c.name,c.phone,c.msg,c.status,c.date]))));
@@ -3914,7 +3980,7 @@ async function fbInit(){
     return true;
   }catch(e){ fbReady=false; return false; }
 }
-function fbOnAuth(user){if(!user)return;const em=String(user.email||'').toLowerCase();
+function fbOnAuth(user){if(!user||admForceLoggedOut)return;const em=String(user.email||'').toLowerCase();
  if(isAdminEmail(em)){try{sessionStorage.setItem('habib_admin_email',em);localStorage.setItem('habib_admin_email',em);}catch(e){}return;}
  if(em.endsWith('@customers.habibtelecom.app')){const phone=em.split('@')[0];const known=getAccounts()[phone]||getCust()||{};
   const prof={name:known.name||'Customer',phone:known.phone||phone,uid:user.uid,email:em};
@@ -4019,7 +4085,7 @@ initReveal();
   try { saved = JSON.parse(sessionStorage.getItem(SS_VIEW) || 'null'); } catch(e){}
   const st = (history.state && history.state.view) ? history.state : (saved && saved.view ? saved : {view: 'home'});
   let admState=null; try{admState=JSON.parse(sessionStorage.getItem('habib_adm_state')||localStorage.getItem('habib_adm_state')||'null');}catch(e){}
-  if(admState && admState.open && admSessionEmail()){ admTab=admState.tab||'home'; admStack=Array.isArray(admState.stack)?admState.stack:[]; admOrderFilter=admState.filter||'all'; viewStack=[]; showView('home',null,false); openPanel(); const sh=document.querySelector('#adminPanel .sheet'); if(sh&&admState.scroll) requestAnimationFrame(()=>{ sh.scrollTop=admState.scroll; admPersist(); }); return; }
+  if(admState && admState.open && admSessionEmail()){ admTab=admState.tab||'home'; admStack=Array.isArray(admState.stack)?admState.stack:[]; admOrderFilter=admState.filter||'all'; viewStack=[]; showView('home',null,false); openPanel(true); const sh=document.querySelector('#adminPanel .sheet'); if(sh&&admState.scroll) requestAnimationFrame(()=>{ sh.scrollTop=admState.scroll; admPersist(); }); return; }
   if (st.view === 'checkout' && cart.length) {
     loadCheckoutDraft();
     viewStack = [{view: 'cart', param: null}, {view: 'checkout', param: null}];
@@ -4040,7 +4106,7 @@ initReveal();
     viewStack = [{view: 'detail', param: st.param}];
     renderDetail(); showView('detail', st.param, false);
   } else {
-    try { history.replaceState({view: 'home'}, ''); } catch(e){}
+    try { history.replaceState({view: 'home'}, ''); history.pushState({view:'home', guard:1}, ''); } catch(e){}
     viewStack = [];
     showView('home', null, false);
   }
