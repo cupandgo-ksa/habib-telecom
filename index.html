@@ -2076,7 +2076,7 @@ let uiState = {lang:'en', theme:'light'};const BN = {
 'Create Account':'অ্যাকাউন্ট তৈরি করুন','Your Name':'আপনার নাম','Save My Details':'আমার তথ্য সংরক্ষণ করুন',
 'Saved on this phone for faster checkout & order tracking.':'দ্রুত চেকআউট ও অর্ডার দেখার জন্য এই ফোনে সংরক্ষিত।',
 'Log In with your account':'আপনার অ্যাকাউন্টে লগ ইন করুন','Already have an account? Log In':'অ্যাকাউন্ট আছে? লগ ইন করুন','Save my details without an account':'অ্যাকাউন্ট ছাড়াই আমার তথ্য সংরক্ষণ করুন','Shop Owner':'দোকানের মালিক',
-'Forgot Password?':'পাসওয়ার্ড ভুলে গেছেন?','Forgot your password?':'পাসওয়ার্ড ভুলে গেছেন?','Contact the shop on WhatsApp — the shop will give you a one-time reset code. Enter it below with a new password; your old account and orders stay the same.':'দোকানে WhatsApp-এ যোগাযোগ করুন — দোকান থেকে একবার ব্যবহারের রিসেট কোড দেওয়া হবে। কোড পেলে নিচে বসিয়ে নতুন পাসওয়ার্ড দিন, পুরোনো অ্যাকাউন্ট আর অর্ডারই থাকবে।','Contact on WhatsApp':'WhatsApp-এ যোগাযোগ করুন','Reset Code':'রিসেট কোড','Code from the shop':'দোকান থেকে পাওয়া কোড','Send reset code request':'রিসেট কোডের অনুরোধ পাঠান','Enter your phone number, the reset code from the shop and a new password.':'ফোন নম্বর, দোকান থেকে পাওয়া রিসেট কোড আর নতুন পাসওয়ার্ড দিন।','Reset your password — enter the phone number of your account and a new password.':'পাসওয়ার্ড রিসেট করুন — আপনার অ্যাকাউন্টের ফোন নম্বর ও নতুন পাসওয়ার্ড দিন।',
+'Forgot Password?':'পাসওয়ার্ড ভুলে গেছেন?','Forgot your password?':'পাসওয়ার্ড ভুলে গেছেন?','Contact the shop on WhatsApp — the shop will give you a one-time reset code. Enter it below with a new password; your old account and orders stay the same.':'দোকানে WhatsApp-এ যোগাযোগ করুন — দোকান থেকে একবার ব্যবহারের রিসেট কোড দেওয়া হবে। কোড পেলে নিচে বসিয়ে নতুন পাসওয়ার্ড দিন, পুরোনো অ্যাকাউন্ট আর অর্ডারই থাকবে।','Get a one-time reset code from the shop on WhatsApp, then enter it below. Your old account stays.':'WhatsApp-এ দোকান থেকে একবারের রিসেট কোড নিন, তারপর নিচে বসান। পুরোনো অ্যাকাউন্টই থাকবে।','Contact on WhatsApp':'WhatsApp-এ যোগাযোগ করুন','Reset Code':'রিসেট কোড','Code from the shop':'দোকান থেকে পাওয়া কোড','Send reset code request':'রিসেট কোডের অনুরোধ পাঠান','Enter your phone number, the reset code from the shop and a new password.':'ফোন নম্বর, দোকান থেকে পাওয়া রিসেট কোড আর নতুন পাসওয়ার্ড দিন।','Reset your password — enter the phone number of your account and a new password.':'পাসওয়ার্ড রিসেট করুন — আপনার অ্যাকাউন্টের ফোন নম্বর ও নতুন পাসওয়ার্ড দিন।',
 'New Password':'নতুন পাসওয়ার্ড','Reset Password':'পাসওয়ার্ড রিসেট করুন','Back to Log In':'লগ ইনে ফিরুন',
 'Your orders':'আপনার অর্ডার','No orders yet on this account.':'এই অ্যাকাউন্টে এখনো কোনো অর্ডার নেই।','Save Profile':'প্রোফাইল সংরক্ষণ করুন','Edit':'এডিট','Close':'বন্ধ করুন',
 'Wrong phone or password. Try again, or create an account.':'ভুল ফোন বা পাসওয়ার্ড। আবার চেষ্টা করুন, অথবা অ্যাকাউন্ট তৈরি করুন।',
@@ -3571,20 +3571,26 @@ function renderCust(){
   if (custMode === 'forgot'){
     const waD=/^8801[3-9]\d{8}$/.test(waNum())?waNum():''; const waDisp=waD.startsWith('880')?'0'+waD.slice(3):waD;
     body.innerHTML =
-      '<div style="background:linear-gradient(160deg,#ffffff,#e8f3fe);border:1px solid rgba(30,136,229,.45);border-radius:20px;padding:18px 16px;box-shadow:0 12px 30px rgba(21,101,192,.16),inset 0 1px 0 #fff;margin-bottom:14px;text-align:center">' +
-      '<div style="width:54px;height:54px;margin:0 auto 10px;border-radius:50%;background:linear-gradient(145deg,#2ee06f,#128c4b);display:flex;align-items:center;justify-content:center;box-shadow:0 8px 18px rgba(18,140,75,.38)">'+WA_SVG_H+'</div>' +
-      '<div style="font-weight:900;font-size:16.5px;color:#1565c0">Forgot your password?</div>' +
-      '<p style="margin:8px 0 13px;font-size:13.5px;line-height:1.55;color:#33506e">Contact the shop on WhatsApp — the shop will give you a one-time reset code. Enter it below with a new password; your old account and orders stay the same.</p>' +
-      (waD?'<a href="https://wa.me/'+waD+'?text='+encodeURIComponent('Assalamu alaikum, I forgot my account password. I need a reset code.')+'" target="_blank" rel="noopener" style="display:flex;align-items:center;justify-content:center;gap:9px;background:linear-gradient(135deg,#25d366,#128c4b);color:#fff;font-weight:800;text-decoration:none;padding:13px 16px;border-radius:999px;box-shadow:0 8px 20px rgba(18,140,75,.35)">'+WA_SVG_H+'<span>Contact on WhatsApp'+(waDisp?' \u00b7 '+waDisp:'')+'</span></a>':'') +
-      '</div>' +
-      '<p class="sub">Enter your phone number, the reset code from the shop and a new password.</p>' +
       '<div class="field"><label>Phone Number</label><input id="cuPhone" type="tel" placeholder="01XXXXXXXXX"></div>' +
-      '<div class="field"><label>Reset Code</label><input id="cuCode" type="text" placeholder="Code from the shop" autocomplete="one-time-code" style="text-transform:uppercase;letter-spacing:2px;font-weight:700"></div>' +
-      '<div class="field"><label>New Password</label><input id="cuPass" type="password" placeholder="Choose a new password"></div>' +
+      '<div class="field"><label>Password</label><input id="cuPass" type="password" placeholder="Your password"></div>' +
       '<div class="err" id="custErr"></div>' +
+      '<button class="big-btn" type="button" onclick="custSubmit()">Log In</button>' + foot +
+      '<style>@keyframes fgPopH{from{opacity:0;transform:translateY(14px) scale(.96)}to{opacity:1;transform:none}}#fgPop .field{margin:0 0 8px}#fgPop .field label{font-size:12px;margin-bottom:4px}#fgPop .field input{padding:10px 12px;font-size:14px;border-radius:12px}#fgPop .big-btn{padding:11px;font-size:14px;border-radius:12px}#fgPop .linklike{border:0;background:none;color:#1565c0;font-weight:700;padding:2px;cursor:pointer}</style>' +
+      '<div id="fgPop" role="dialog" aria-modal="true" onclick="if(event.target===this)custTab(\'login\')" style="position:fixed;inset:0;z-index:9999;background:rgba(10,35,66,.5);backdrop-filter:blur(3px);-webkit-backdrop-filter:blur(3px);display:flex;align-items:center;justify-content:center;padding:18px">' +
+      '<div style="width:min(340px,100%);max-height:88dvh;overflow:auto;background:linear-gradient(165deg,#ffffff,#eaf4fe);border:1px solid rgba(30,136,229,.5);border-radius:20px;padding:16px;box-shadow:0 22px 50px rgba(21,101,192,.3),inset 0 1px 0 #fff;animation:fgPopH .28s cubic-bezier(.22,1,.36,1) both">' +
+      '<div style="display:flex;align-items:center;gap:10px;margin-bottom:8px"><span style="flex:none;width:38px;height:38px;border-radius:50%;background:linear-gradient(145deg,#2ee06f,#128c4b);display:flex;align-items:center;justify-content:center;box-shadow:0 5px 13px rgba(18,140,75,.4)">'+WA_SVG_H+'</span>' +
+      '<b style="flex:1;font-size:15px;color:#1565c0">Forgot your password?</b>' +
+      '<button type="button" aria-label="Close" onclick="custTab(\'login\')" style="flex:none;width:30px;height:30px;border-radius:50%;border:1px solid rgba(30,136,229,.45);background:#fff;color:#1565c0;font-size:15px;line-height:1;cursor:pointer">\u2715</button></div>' +
+      '<p style="margin:0 0 11px;font-size:12.5px;line-height:1.5;color:#33506e">Get a one-time reset code from the shop on WhatsApp, then enter it below. Your old account stays.</p>' +
+      (waD?'<a href="https://wa.me/'+waD+'?text='+encodeURIComponent('Assalamu alaikum, I forgot my account password. I need a reset code.')+'" target="_blank" rel="noopener" style="display:flex;align-items:center;justify-content:center;gap:8px;background:linear-gradient(135deg,#25d366,#128c4b);color:#fff;font-size:13.5px;font-weight:800;text-decoration:none;padding:10px 12px;border-radius:999px;box-shadow:0 7px 16px rgba(18,140,75,.35);margin-bottom:12px">'+WA_SVG_H+'<span>Contact on WhatsApp'+(waDisp?' \u00b7 '+waDisp:'')+'</span></a>':'') +
+      '<div class="field"><label>Phone Number</label><input id="fgPhone" type="tel" placeholder="01XXXXXXXXX"></div>' +
+      '<div class="field"><label>Reset Code</label><input id="fgCode" type="text" placeholder="Code from the shop" autocomplete="one-time-code" style="text-transform:uppercase;letter-spacing:2px;font-weight:700"></div>' +
+      '<div class="field"><label>New Password</label><input id="fgPass" type="password" placeholder="Choose a new password"></div>' +
+      '<div class="err" id="fgErr"></div>' +
       '<button class="big-btn" type="button" onclick="custReset()">Reset Password</button>' +
-      '<button class="ghost-btn" type="button" onclick="custRequestReset()">Send reset code request</button>' +
-      '<button class="ghost-btn" type="button" onclick="custTab(\'login\')">Back to Log In</button>' + foot;
+      '<div style="display:flex;justify-content:space-between;gap:10px;margin-top:10px"><button type="button" class="linklike" style="font-size:12.5px" onclick="custRequestReset()">Send reset code request</button>' +
+      '<button type="button" class="linklike" style="font-size:12.5px" onclick="custTab(\'login\')">Back to Log In</button></div>' +
+      '</div></div>';
     return;
   }
   if (custMode === 'signup'){
@@ -4377,16 +4383,16 @@ async function tryCredentialLoginH(phone,pass){
  }catch(e){return false;}
 }
 async function custRequestReset(){
- const phone=document.getElementById('cuPhone').value.trim().replace(/[\s-]/g,''),err=document.getElementById('custErr');
+ const phone=(document.getElementById('fgPhone')||document.getElementById('cuPhone')).value.trim().replace(/[\s-]/g,''),err=document.getElementById('fgErr')||document.getElementById('custErr');
  if(!/^01[3-9]\d{8}$/.test(phone)){err.textContent='Please enter a valid phone number.';err.classList.add('show');return;}
  try{if(!fbReady)await fbInit();await fbDb.ref('habib/passwordResetRequests/'+phone).set({phone:phone,name:(getCust()&&getCust().name)||'',at:Date.now(),status:'pending'});
   err.textContent='';err.classList.remove('show');showToast('Request sent — please get the code from the shop.');
  }catch(e){err.textContent='Could not send — contact the shop on WhatsApp.';err.classList.add('show');}
 }
 custReset=async function(){
- const phone=document.getElementById('cuPhone').value.trim().replace(/[\s-]/g,'');
- const code=(document.getElementById('cuCode').value||'').trim().toUpperCase().replace(/[\s-]/g,'');
- const pass=document.getElementById('cuPass').value,err=document.getElementById('custErr');
+ const phone=(document.getElementById('fgPhone')||document.getElementById('cuPhone')).value.trim().replace(/[\s-]/g,'');
+ const code=((document.getElementById('fgCode')||document.getElementById('cuCode')).value||'').trim().toUpperCase().replace(/[\s-]/g,'');
+ const pass=(document.getElementById('fgPass')||document.getElementById('cuPass')).value,err=document.getElementById('fgErr')||document.getElementById('custErr');
  if(!phone||!code||!pass){err.textContent='Please enter phone, reset code and a new password.';err.classList.add('show');return;}
  if(pass.length<6){err.textContent='Password must be at least 6 characters.';err.classList.add('show');return;}
  try{
