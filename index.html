@@ -1227,6 +1227,24 @@ html.dark .adm-login-lang{background:linear-gradient(145deg,#1e293b,#1e3a5f);col
 #adminLoginPage .big-btn.is-loading::before{content:"";width:19px;height:19px;flex:0 0 19px;border-radius:50%;border:3px solid rgba(255,255,255,.38);border-top-color:#fff;animation:ckSpin .7s linear infinite}
 #adminLoginPage .login-note{margin-top:14px;text-align:center;font-size:11.5px;line-height:1.55;color:var(--muted);font-weight:700}
 @media (prefers-reduced-motion:reduce){#adminLoginPage .auth-panel,#adminLoginPage .big-btn{transition:none}#adminLoginPage.page-in .auth-panel{animation:none}#adminLoginPage .big-btn.is-loading::before{animation-duration:1.4s}}
+/* Saved-login entry loading: three dots, Loading / লোড হচ্ছে (not an intro) */
+.adm-entry-loading{position:fixed;inset:0;z-index:120;display:none;align-items:center;justify-content:center;padding:24px;background:radial-gradient(560px 340px at 92% -60px,rgba(66,165,245,.34),transparent 62%),radial-gradient(500px 360px at -90px 42%,rgba(30,136,229,.20),transparent 60%),linear-gradient(165deg,#eaf4ff,#f8fcff 48%,#e2efff);opacity:0;transition:opacity .35s cubic-bezier(.22,1,.36,1)}
+html.dark .adm-entry-loading{background:radial-gradient(560px 340px at 92% -60px,rgba(66,165,245,.26),transparent 62%),linear-gradient(165deg,#0f172a,#16263f)}
+.adm-entry-loading.on{display:flex;opacity:1}
+.adm-entry-loading.leaving{opacity:0;pointer-events:none}
+.adm-entry-card{display:flex;flex-direction:column;align-items:center;gap:6px;padding:26px 34px 22px;border-radius:28px;border:1px solid rgba(147,197,253,.55);background:linear-gradient(165deg,rgba(255,255,255,.88),rgba(219,234,254,.55));box-shadow:0 18px 44px rgba(21,101,192,.18),inset 0 1px 0 rgba(255,255,255,.9);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);animation:admEntryIn .38s cubic-bezier(.22,1,.36,1) both}
+html.dark .adm-entry-card{background:linear-gradient(165deg,rgba(30,41,59,.92),rgba(30,64,175,.35))}
+@keyframes admEntryIn{from{opacity:0;transform:translateY(16px) scale(.97)}to{opacity:1;transform:none}}
+.adm-entry-txt{font-size:17px;font-weight:900;color:#0b3c6c;letter-spacing:.01em}
+html.dark .adm-entry-txt{color:#dbeafe}
+.adm-entry-txt2{font-size:13.5px;font-weight:800;color:#1565c0}
+html.dark .adm-entry-txt2{color:#93c5fd}
+.adm-entry-dots{display:flex;gap:8px;margin-top:10px}
+.adm-entry-dots span{width:11px;height:11px;border-radius:50%;background:linear-gradient(145deg,#42a5f5,#1565c0);box-shadow:0 5px 12px rgba(21,101,192,.35);animation:admDotBounce 1.05s cubic-bezier(.22,1,.36,1) infinite}
+.adm-entry-dots span:nth-child(2){animation-delay:.16s}
+.adm-entry-dots span:nth-child(3){animation-delay:.32s}
+@keyframes admDotBounce{0%,100%{transform:translateY(0) scale(.82);opacity:.55}40%{transform:translateY(-9px) scale(1.12);opacity:1}}
+@media (prefers-reduced-motion:reduce){.adm-entry-loading{transition:opacity .15s ease}.adm-entry-card{animation:none}.adm-entry-dots span{animation-duration:1.8s}}
 /* Admin clean pattern: one Save at very bottom, side toggles, small trash delete */
 .adm-save-bottom{position:sticky;bottom:10px;z-index:8;margin-top:16px}
 .adm-save-bottom .big-btn{width:100%;min-height:54px;border-radius:999px;box-shadow:0 14px 28px rgba(21,101,192,.30)}
@@ -1725,6 +1743,7 @@ html.dark .slide-txt p{color:#b8c7db}
 
 
 
+<div class="adm-entry-loading" id="admEntryLoading" role="status" aria-live="polite" aria-hidden="true"><div class="adm-entry-card"><span class="adm-entry-txt" id="admEntryTxt">Loading</span><span class="adm-entry-txt2" id="admEntryTxt2">লোড হচ্ছে</span><span class="adm-entry-dots" aria-hidden="true"><span></span><span></span><span></span></span></div></div>
 <div class="overlay" id="adminPanel" role="dialog" aria-label="Admin panel">
   <div class="adm-scrim" onclick="closeAdmMenu()"></div>
   <aside class="adm-drawer" id="admDrawer" aria-label="Admin menu">
@@ -3023,7 +3042,23 @@ let admWebsiteReturn=false;
 function admIsApk(){ try{ return !!window.HabibApp; }catch(e){ return false; } }
 function admSyncReturnBtn(){ try{ document.body.classList.toggle('adm-logged-in', !!admSessionEmail()); document.body.classList.toggle('apk-admin', admIsApk()); }catch(e){} }
 function admRestorePlace(){ let st=null; try{ st=JSON.parse(sessionStorage.getItem('habib_adm_state')||localStorage.getItem('habib_adm_state')||'null'); }catch(e){} if(st){ admTab=st.tab||admTab; admStack=Array.isArray(st.stack)?st.stack:admStack; if(typeof admOrderFilter!=='undefined') admOrderFilter=st.filter||admOrderFilter; return st.scroll||0; } return 0; }
-function admReturn(){ if(!admSessionEmail()){ openLogin(); return; } if(admWebsiteReturn && history.state && history.state.view==='home'){ try{ history.back(); return; }catch(e){} } admWebsiteReturn=false; openPanel(true); }
+let admEntryShown=false,admEntryBusy=false;
+function admSavedEntry(restore){
+  if(admEntryShown||admEntryBusy){ openPanel(restore); return; }
+  const el=document.getElementById('admEntryLoading');
+  if(!el){ openPanel(restore); return; }
+  admEntryShown=true; admEntryBusy=true;
+  const bn=(typeof admLang!=='undefined'&&admLang==='bn');
+  const t1=document.getElementById('admEntryTxt'),t2=document.getElementById('admEntryTxt2');
+  if(t1)t1.textContent=bn?'লোড হচ্ছে':'Loading';
+  if(t2)t2.textContent=bn?'Loading':'লোড হচ্ছে';
+  el.classList.remove('leaving'); el.classList.add('on'); el.setAttribute('aria-hidden','false');
+  const reduced=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  setTimeout(()=>{ openPanel(restore); }, reduced?60:280);
+  setTimeout(()=>{ el.classList.add('leaving'); }, reduced?650:1650);
+  setTimeout(()=>{ el.classList.remove('on','leaving'); el.setAttribute('aria-hidden','true'); admEntryBusy=false; }, reduced?850:2050);
+}
+function admReturn(){ if(!admSessionEmail()){ openLogin(); return; } if(admWebsiteReturn && history.state && history.state.view==='home'){ try{ history.back(); return; }catch(e){} } admWebsiteReturn=false; admSavedEntry(true); }
 function openLogin(){ if(/[?&]preview=1/.test(location.search)) return; if (admSessionEmail()){ admReturn(); return; } if (currentView === 'adminlogin') return; showView('adminlogin', null, true); }
 function closeLogin(){ goBack(); }
 function admPersist(open){ const sh=document.querySelector('#adminPanel .sheet'); const st=JSON.stringify({open:open!==false,tab:admTab,filter:(typeof admOrderFilter!=='undefined'?admOrderFilter:'all'),stack:admStack,scroll:sh?sh.scrollTop:0}); try{sessionStorage.setItem('habib_adm_state',st);}catch(e){} try{localStorage.setItem('habib_adm_state',st);}catch(e){} }
@@ -3053,7 +3088,7 @@ document.getElementById('loginForm').addEventListener('submit', async e => {
     if (btn){ btn.classList.remove('is-loading'); btn.textContent = bn ? 'সফল হয়েছে' : 'Success'; }
     if (card) card.classList.add('login-leaving');
     await new Promise(r => setTimeout(r, 300));
-    admForceLoggedOut=false; admTab='home'; admStack=[]; admClearState(); openPanel();
+    admForceLoggedOut=false; admEntryShown=true; admTab='home'; admStack=[]; admClearState(); openPanel();
     if (card) card.classList.remove('login-leaving');
     if (btn){ btn.disabled = false; btn.textContent = bn ? 'লগ ইন' : 'Log In'; }
   } else {
@@ -4224,7 +4259,7 @@ function fbAttachNotif(){
  paths.forEach(pair=>{ try{ fbDb.ref(pair[1]).on('value',snap=>{ const v=snap.val(); if(v!==null&&v!==undefined)_saveLocal(pair[0],v); try{admNotifSync();}catch(e){} const panel=document.getElementById('adminPanel'); if(panel&&panel.classList.contains('open')&&['home','orders','reviews','complaints','exchange','prediction','reports'].indexOf(admTab)>=0){ const sh=document.querySelector('#adminPanel .sheet'); const top=sh?sh.scrollTop:0; renderAdmin(); if(sh)sh.scrollTop=top; } },()=>{}); }catch(e){} });
 }
 function fbOnAuth(user){if(!user||admForceLoggedOut)return;const em=String(user.email||'').toLowerCase();
- if(isAdminEmail(em)){try{sessionStorage.setItem('habib_admin_email',em);localStorage.setItem('habib_admin_email',em);}catch(e){}fbAttachNotif();return;}
+ if(isAdminEmail(em)){try{sessionStorage.setItem('habib_admin_email',em);localStorage.setItem('habib_admin_email',em);}catch(e){}fbAttachNotif();try{const _p=document.getElementById('adminPanel');if(admIsApk()&&currentView==='adminlogin'&&_p&&!_p.classList.contains('open'))admSavedEntry(true);}catch(e){}return;}
  if(em.endsWith('@customers.habibtelecom.app')){const phone=em.split('@')[0];const known=getAccounts()[phone]||getCust()||{};
   const prof={name:known.name||'Customer',phone:known.phone||phone,uid:user.uid,email:em};
   localStorage.setItem(LS_CUST,JSON.stringify(prof));
@@ -4331,7 +4366,8 @@ initReveal();
   if(/[?&]preview=1/.test(location.search)){ document.body.classList.remove('apk-admin','adm-open','adm-menu-open'); viewStack=[]; showView('home',null,false); return; }
   admSyncReturnBtn();
   if(admIsApk() && !admSessionEmail()){ viewStack=[{view:'adminlogin',param:null}]; showView('adminlogin',null,false); return; }
-  if(admState && admState.open && admSessionEmail()){ admTab=admState.tab||'home'; admStack=Array.isArray(admState.stack)?admState.stack:[]; admOrderFilter=admState.filter||'all'; viewStack=[]; showView('home',null,false); openPanel(true); const sh=document.querySelector('#adminPanel .sheet'); if(sh&&admState.scroll) requestAnimationFrame(()=>{ sh.scrollTop=admState.scroll; admPersist(); }); return; }
+  if(admIsApk() && admSessionEmail()){ if(admState){ admTab=admState.tab||'home'; admStack=Array.isArray(admState.stack)?admState.stack:[]; admOrderFilter=admState.filter||'all'; } viewStack=[]; showView('home',null,false); admSavedEntry(true); const sh=document.querySelector('#adminPanel .sheet'); if(sh&&admState&&admState.scroll) setTimeout(()=>{ sh.scrollTop=admState.scroll; admPersist(); },420); return; }
+  if(admState && admState.open && admSessionEmail()){ admTab=admState.tab||'home'; admStack=Array.isArray(admState.stack)?admState.stack:[]; admOrderFilter=admState.filter||'all'; viewStack=[]; showView('home',null,false); admSavedEntry(true); const sh=document.querySelector('#adminPanel .sheet'); if(sh&&admState.scroll) setTimeout(()=>{ sh.scrollTop=admState.scroll; admPersist(); },420); return; }
   if (st.view === 'checkout' && cart.length) {
     loadCheckoutDraft();
     viewStack = [{view: 'cart', param: null}, {view: 'checkout', param: null}];
