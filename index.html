@@ -4567,5 +4567,19 @@ setInterval(tickFlash, 1000); tickFlash();
   try{new MutationObserver(scan).observe(document.body,{childList:true,subtree:true});}catch(e){}
 })();
 </script>
+<style id="adm-fixed-header">
+/* Admin header always fixed at top — never moves on scroll */
+.adm-top{position:fixed!important;top:0;left:50%;transform:translateX(-50%);width:min(560px,100vw);margin:0!important;z-index:60;box-sizing:border-box}
+@media(min-width:900px){.adm-top{width:min(1120px,100vw)}}
+body.adm-open #adminPanel .sheet{transform:none!important;animation:none!important}
+#adminPanel .sheet{padding-top:calc(var(--adm-head-h,72px) + 12px)!important}
+@media print{.adm-top{position:static!important;transform:none;width:auto}#adminPanel .sheet{padding-top:0!important}}
+</style>
+<script id="adm-fixed-header-js">
+(function(){function fit(){var h=document.querySelector('.adm-top');if(!h)return;var v=h.offsetHeight;if(v>0)document.documentElement.style.setProperty('--adm-head-h',v+'px');}
+fit();window.addEventListener('resize',fit);window.addEventListener('load',fit);
+if(window.ResizeObserver){var h=document.querySelector('.adm-top');if(h)new ResizeObserver(fit).observe(h);}
+setInterval(fit,1500);})();
+</script>
 </body>
 </html>
