@@ -684,9 +684,9 @@ html[lang="bn"] .slide-txt .kick{font-family:'Baloo Da 2','Noto Serif Bengali','
 .gloss-reveal::before,.hero::before,.offer-tile::before,.wide-banner::before{content:none!important;display:none!important;animation:none!important}
 @media (prefers-reduced-motion:reduce){.text-reveal .rise-line,.text-reveal.rise-line{opacity:1;transform:none;transition:none}}
 /* ===== No native/default-looking controls anywhere ===== */
-html{scrollbar-width:thin;scrollbar-color:var(--accent) transparent}
-::-webkit-scrollbar{width:5px;height:5px}
-::-webkit-scrollbar-thumb{background:linear-gradient(180deg,#42A5F5,#1565C0);border-radius:999px}
+html{scrollbar-width:none}
+::-webkit-scrollbar{width:0;height:0;display:none}
+::-webkit-scrollbar-thumb{background:transparent}
 ::-webkit-scrollbar-track{background:transparent}
 input[type=number]::-webkit-outer-spin-button,input[type=number]::-webkit-inner-spin-button{-webkit-appearance:none;margin:0}
 input[type=number]{-moz-appearance:textfield;appearance:textfield}
@@ -1152,8 +1152,8 @@ html.dark .pred-gift{background:linear-gradient(135deg,rgba(154,52,18,.4),rgba(1
 .adm-order-card b{font-size:17px}
 .adm-order-card .adm-oc-n{margin-left:auto;font-size:30px;font-weight:900}
 .adm-order-card span{font-size:12px;color:#dbeafe}
-#accountPage.page-in .auth-panel,#adminLoginPage.page-in .auth-panel{animation:pageIn .45s cubic-bezier(.22,1,.36,1) both}
-#adminPanel.open .sheet{animation:admIn .42s cubic-bezier(.22,1,.36,1) both}
+#accountPage.page-in .auth-panel,#adminLoginPage.page-in .auth-panel{animation:pageIn .38s cubic-bezier(.22,1,.36,1) both}
+#adminPanel.open .sheet{animation:admIn .38s cubic-bezier(.22,1,.36,1) both}
 @keyframes admIn{from{opacity:0;transform:translateY(22px)}to{opacity:1;transform:none}}
 #adminPanel .mini-btn{min-height:44px;padding:10px 16px;display:inline-flex;align-items:center;justify-content:center;text-align:center}
 #adminPanel .adm-actions{display:grid;grid-template-columns:1fr 1fr;gap:10px}
@@ -1197,6 +1197,35 @@ html.dark .adm-drawer .adm-drawer-logout{background:linear-gradient(145deg,rgba(
 /* Bottom pill only on home: never steals taps from full-page/Admin buttons */
 body.view-cart .bnav,body.view-detail .bnav,body.view-checkout .bnav,body.view-account .bnav,body.view-adminlogin .bnav,body.adm-open .bnav{display:none!important}
 #homeView footer{margin-bottom:104px}
+/* Standalone Admin Login: no website chrome, only the premium Bengali login card.
+   No intro/splash — just a smooth press/loading transition on the login button. */
+body.view-adminlogin{background:radial-gradient(560px 340px at 92% -60px,rgba(66,165,245,.34),transparent 62%),radial-gradient(500px 360px at -90px 42%,rgba(30,136,229,.20),transparent 60%),linear-gradient(165deg,#eaf4ff,#f8fcff 48%,#e2efff)}
+html.dark body.view-adminlogin{background:radial-gradient(560px 340px at 92% -60px,rgba(66,165,245,.26),transparent 62%),linear-gradient(165deg,#0f172a,#16263f)}
+body.view-adminlogin .topstrip,body.view-adminlogin header.top,body.view-adminlogin .menu-scrim,body.view-adminlogin .menu-panel,body.view-adminlogin #footerWrap,body.view-adminlogin .bnav,body.view-adminlogin .wa-bubble,body.view-adminlogin .adm-return-btn{display:none!important}
+body.adm-open .topstrip,body.adm-open header.top,body.adm-open .menu-scrim,body.adm-open .menu-panel,body.adm-open #footerWrap,body.adm-open .bnav,body.adm-open .wa-bubble,body.adm-open .adm-return-btn{display:none!important}
+body.apk-admin .topstrip,body.apk-admin header.top,body.apk-admin .menu-scrim,body.apk-admin .menu-panel,body.apk-admin #footerWrap,body.apk-admin .bnav,body.apk-admin .wa-bubble,body.apk-admin .adm-return-btn,body.apk-admin #admViewBtn{display:none!important}
+.adm-drawer .adm-drawer-desktop{display:flex;align-items:center;gap:11px;width:100%;box-sizing:border-box;text-decoration:none;text-align:left;border:1px solid rgba(30,136,229,.32);background:linear-gradient(145deg,rgba(239,246,255,.96),rgba(219,234,254,.75));color:#1565c0;font-weight:900;font-size:13px;height:42px;min-height:42px;padding:6px 12px 6px 6px;border-radius:999px;box-shadow:inset 0 1px 0 #fff,0 8px 18px rgba(21,101,192,.10)}
+*{scrollbar-width:none}
+.adm-login-lang{position:absolute;top:14px;right:14px;z-index:3;min-width:58px;min-height:36px;padding:7px 13px;border-radius:999px;border:1px solid rgba(30,136,229,.28);background:linear-gradient(145deg,#fff,#dbeafe);color:#1565c0;font:inherit;font-size:13px;font-weight:900;box-shadow:0 8px 18px rgba(21,101,192,.14),inset 0 1px 0 #fff;cursor:pointer}
+html.dark .adm-login-lang{background:linear-gradient(145deg,#1e293b,#1e3a5f);color:#93c5fd}
+#adminLoginPage{max-width:none;min-height:100dvh;display:flex;align-items:center;justify-content:center;padding:24px 16px calc(24px + env(safe-area-inset-bottom))}
+#adminLoginPage .auth-panel{width:min(430px,100%);margin:0;padding:28px 22px 24px;border-radius:32px;transition:opacity .38s cubic-bezier(.22,1,.36,1),transform .38s cubic-bezier(.22,1,.36,1)}
+#adminLoginPage .auth-panel.login-leaving{opacity:0;transform:translateY(-14px) scale(.985);pointer-events:none}
+#adminLoginPage .login-head{gap:7px;margin-bottom:2px}
+#adminLoginPage .login-head .home-logo{width:78px;height:78px;flex-basis:78px;border:3px solid rgba(255,255,255,.9);box-shadow:0 14px 30px rgba(21,101,192,.30),0 0 0 1px rgba(66,165,245,.45),inset 0 1px 0 #fff}
+#adminLoginPage .login-head b{font-size:21px;line-height:1.25}
+#adminLoginPage .login-head small{padding:4px 11px;border-radius:999px;background:rgba(30,136,229,.10);border:1px solid rgba(30,136,229,.18);color:var(--accent2);font-size:11px;letter-spacing:.02em;text-transform:none}
+#adminLoginPage .auth-panel h2{margin-top:12px;font-size:24px}
+#adminLoginPage .auth-panel .sub{max-width:340px;margin:7px auto 4px;font-size:13.5px}
+#adminLoginPage .field{margin-top:14px;text-align:left}
+#adminLoginPage .field label{display:block;margin:0 4px 7px;font-size:13px;font-weight:800;color:var(--text)}
+#adminLoginPage .field input{width:100%;min-height:54px;padding:14px 18px;font-size:15px}
+#adminLoginPage .err{border-radius:16px;text-align:center}
+#adminLoginPage .big-btn{display:flex;align-items:center;justify-content:center;gap:10px;min-height:54px;margin-top:18px;font-size:16px;transition:transform .18s ease,opacity .25s ease,filter .25s ease,box-shadow .25s ease}
+#adminLoginPage .big-btn:disabled{cursor:wait;opacity:.88;filter:saturate(.92)}
+#adminLoginPage .big-btn.is-loading::before{content:"";width:19px;height:19px;flex:0 0 19px;border-radius:50%;border:3px solid rgba(255,255,255,.38);border-top-color:#fff;animation:ckSpin .7s linear infinite}
+#adminLoginPage .login-note{margin-top:14px;text-align:center;font-size:11.5px;line-height:1.55;color:var(--muted);font-weight:700}
+@media (prefers-reduced-motion:reduce){#adminLoginPage .auth-panel,#adminLoginPage .big-btn{transition:none}#adminLoginPage.page-in .auth-panel{animation:none}#adminLoginPage .big-btn.is-loading::before{animation-duration:1.4s}}
 /* Admin clean pattern: one Save at very bottom, side toggles, small trash delete */
 .adm-save-bottom{position:sticky;bottom:10px;z-index:8;margin-top:16px}
 .adm-save-bottom .big-btn{width:100%;min-height:54px;border-radius:999px;box-shadow:0 14px 28px rgba(21,101,192,.30)}
@@ -1639,24 +1668,21 @@ html.dark .slide-txt p{color:#b8c7db}
     <div id="custBody"></div>
   </section>
 </main>
-<main class="wrap page-view" id="adminLoginPage" style="display:none">
-  <div class="page-top">
-    <button class="page-back" type="button" onclick="goBack()" aria-label="Back"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M15 5l-7 7 7 7"/></svg></button>
-    <h2 class="page-title">Admin Login</h2>
-  </div>
-  <section class="auth-panel" aria-label="Admin login">
-    <div class="login-head"><span class="home-logo"><img src="https://res.cloudinary.com/ddeyhpd2/image/upload/v1796855631/habib-telecom/logo.jpg" alt="Habib Telecom"></span><b class="shop-name" data-shop-name><span class="sn-a">HABIB</span> <span class="sn-b">TELECOM</span></b><small>Shop Owner</small></div>
-    <h2>Admin Login</h2>
-    <p class="sub">Shop owner only. Sign in with the admin email and password created in Firebase Console to manage products, offers and orders. Admin accounts cannot be created on this website. Customers, please use My Account to log in.</p>
+<main class="wrap page-view" id="adminLoginPage" style="display:none" lang="en" data-no-i18n>
+  <section class="auth-panel" aria-label="Admin Login">
+    <button class="adm-login-lang" id="admLoginLangBtn" type="button" onclick="admToggleLang()" aria-label="Admin language">বাংলা</button>
+    <div class="login-head"><span class="home-logo"><img src="https://res.cloudinary.com/ddeyhpd2/image/upload/v1796855631/habib-telecom/logo.jpg" alt="Habib Telecom"></span><b class="shop-name" id="admLoginShop"><span class="sn-a">HABIB</span> <span class="sn-b">TELECOM</span></b><small id="admLoginOwner">Shop Owner</small></div>
+    <h2 id="admLoginTitle">Admin Login</h2>
+    <p class="sub" id="admLoginSub">Sign in with the admin email and password to manage products, offers and orders.</p>
     <form id="loginForm">
-      <div class="field"><label for="admEmail">Email (Gmail)</label>
-        <input id="admEmail" type="email" placeholder="admin@habibtelecom.com" autocomplete="username" required></div>
-      <div class="field"><label for="admPass">Password</label>
-        <input id="admPass" type="password" placeholder="Password" autocomplete="current-password" required></div>
-      <div class="err" id="loginErr">Wrong email or password. Try again.</div>
-      <button class="big-btn" type="submit">Log In</button>
+      <div class="field"><label for="admEmail" id="admLoginEmailLabel">Email (Gmail)</label>
+        <input id="admEmail" type="email" placeholder="Your admin email" autocomplete="username" required></div>
+      <div class="field"><label for="admPass" id="admLoginPassLabel">Password</label>
+        <input id="admPass" type="password" placeholder="Your password" autocomplete="current-password" required></div>
+      <div class="err" id="loginErr" role="alert">Wrong email or password. Try again.</div>
+      <button class="big-btn" id="admLoginBtn" type="submit">Log In</button>
     </form>
-    <button class="ghost-btn" type="button" onclick="closeLogin()">Cancel</button>
+    <p class="login-note" id="admLoginNote">Shop owner only. Admin accounts cannot be created here.</p>
   </section>
 </main>
 <div class="wrap" id="footerWrap">
@@ -1721,13 +1747,13 @@ html.dark .slide-txt p{color:#b8c7db}
     <button type="button" data-admtab="complaints" onclick="admGo('complaints')"><span class="menu-ic"><img src="https://res.cloudinary.com/ddeyhpd2/image/upload/v1796862847/habib-telecom/svc-replace.jpg" alt=""></span><span class="menu-lb">Complaints</span></button>
     <button type="button" data-admtab="exchange" onclick="admGo('exchange')"><span class="menu-ic"><img src="https://res.cloudinary.com/ddeyhpd2/image/upload/v1796855622/habib-telecom/s21.webp" alt=""></span><span class="menu-lb">Exchange</span></button>
     <button type="button" data-admtab="reviews" onclick="admGo('reviews')"><span class="menu-ic"><img src="https://res.cloudinary.com/ddeyhpd2/image/upload/v1796855592/habib-telecom/c55.webp" alt=""></span><span class="menu-lb">Reviews</span></button>
-    <div class="adm-drawer-foot"><button type="button" class="adm-drawer-update" id="admUpdateBtn" onclick="admAppUpdate()"><span class="adm-update-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 1 1-2.6-6.4"/><path d="M21 3v6h-6"/></svg></span><span class="menu-lb">Update</span></button><button type="button" class="adm-drawer-view" id="admViewBtn" onclick="admExitWebsite()"><span class="adm-view-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.6 3.8 5.7 3.8 9S14.5 18.4 12 21c-2.5-2.6-3.8-5.7-3.8-9S9.5 5.6 12 3z"/></svg></span><span class="menu-lb">View Website</span></button><button type="button" class="adm-drawer-logout" id="admLogoutBtn" onclick="admLogout()"><span class="adm-logout-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 21H6a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h3"/><path d="M16 17l5-5-5-5"/><path d="M21 12H9"/></svg></span><span class="menu-lb">Log Out</span></button></div>
+    <div class="adm-drawer-foot"><button type="button" class="adm-drawer-update" id="admUpdateBtn" onclick="admAppUpdate()"><span class="adm-update-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 1 1-2.6-6.4"/><path d="M21 3v6h-6"/></svg></span><span class="menu-lb">Update</span></button><a class="adm-drawer-desktop" id="admDesktopBtn" href="https://drive.google.com/uc?id=1-RGv4dtCmSGlyb_uRn_qdKmXDbMXviGx&amp;export=download" download="Habib-Telecom-Admin-Desktop-1.0.0.exe" target="_blank" rel="noopener"><span class="adm-update-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M12 12v5M8.5 20.5h7M12 17v3.5"/></svg></span><span class="menu-lb">Desktop App</span></a><button type="button" class="adm-drawer-view" id="admViewBtn" onclick="admExitWebsite()"><span class="adm-view-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.6 3.8 5.7 3.8 9S14.5 18.4 12 21c-2.5-2.6-3.8-5.7-3.8-9S9.5 5.6 12 3z"/></svg></span><span class="menu-lb">View Website</span></button><button type="button" class="adm-drawer-logout" id="admLogoutBtn" onclick="admLogout()"><span class="adm-logout-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 21H6a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h3"/><path d="M16 17l5-5-5-5"/><path d="M21 12H9"/></svg></span><span class="menu-lb">Log Out</span></button></div>
   </aside>
   <div class="sheet">
     <div class="adm-top">
       <button class="adm-hamb" id="admHamb" type="button" onclick="toggleAdmMenu()" aria-label="Admin menu" aria-expanded="false"><span class="hb-line"></span><span class="hb-line"></span><span class="hb-line"></span></button>
       <span class="logo-ring"><img src="https://res.cloudinary.com/ddeyhpd2/image/upload/v1796855631/habib-telecom/logo.jpg" alt="Habib Telecom logo"></span>
-      <div><small>Habib Telecom</small><h2>Admin Panel</h2></div><button type="button" class="adm-lang-btn" id="admLangBtn" onclick="admToggleLang()" aria-label="Admin language">EN</button><button type="button" class="adm-bell" id="admBellBtn" onclick="admNotifToggle()" aria-label="Notifications"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 8-3 8h18s-3-1-3-8"/><path d="M10.3 21a2 2 0 0 0 3.4 0"/></svg><span class="adm-bell-badge" id="admBellBadge">0</span></button>
+      <div><small>Habib Telecom</small><h2>Admin Panel</h2></div><button type="button" class="adm-lang-btn" id="admLangBtn" onclick="admToggleLang()" aria-label="Admin language">বাংলা</button><button type="button" class="adm-bell" id="admBellBtn" onclick="admNotifToggle()" aria-label="Notifications"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 8-3 8h18s-3-1-3-8"/><path d="M10.3 21a2 2 0 0 0 3.4 0"/></svg><span class="adm-bell-badge" id="admBellBadge">0</span></button>
     </div>
     <div class="adm-notif-panel" id="admNotifPanel" aria-label="Notifications"></div>
     <div class="adm-tabs">
@@ -1750,7 +1776,7 @@ html.dark .slide-txt p{color:#b8c7db}
     <h3 class="adm-sector-title" id="admSectorTitle">Admin Home</h3><p class="adm-sector-desc" id="admSectorDesc"></p>
     <div id="admBody"></div>
   </div>
-  <nav class="adm-bnav" id="admBnav" aria-label="Admin quick navigation"><span class="adm-bnav-ind" id="admBnavInd"></span><button type="button" data-admbnav="orders" onclick="admGo('orders')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M6 7h15l-1.5 9h-12z"/><path d="M6 7L5 3H2"/><circle cx="9" cy="20" r="1.6"/><circle cx="18" cy="20" r="1.6"/></svg>Orders<span class="adm-bnav-badge" id="admBnavBadge">0</span></button><button type="button" data-admbnav="home" onclick="admGo('home')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M4 11l8-7 8 7"/><path d="M6 9.5V20h12V9.5"/><path d="M10 20v-5h4v5"/></svg>Home</button><button type="button" data-admbnav="shop" onclick="admGo('shop')" title="Account settings and logout in menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 5-5.5 8-5.5s6.5 1.5 8 5.5"/></svg>Account</button></nav>
+  <nav class="adm-bnav" id="admBnav" aria-label="Admin quick navigation"><span class="adm-bnav-ind" id="admBnavInd"></span><button type="button" data-admbnav="orders" onclick="admOrdersGo('all')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M6 7h15l-1.5 9h-12z"/><path d="M6 7L5 3H2"/><circle cx="9" cy="20" r="1.6"/><circle cx="18" cy="20" r="1.6"/></svg>Orders<span class="adm-bnav-badge" id="admBnavBadge">0</span></button><button type="button" data-admbnav="home" onclick="admGo('home')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M4 11l8-7 8 7"/><path d="M6 9.5V20h12V9.5"/><path d="M10 20v-5h4v5"/></svg>Home</button><button type="button" data-admbnav="shop" onclick="admGo('shop')" title="Account settings and logout in menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 5-5.5 8-5.5s6.5 1.5 8 5.5"/></svg>Account</button></nav>
 </div>
 
 
@@ -2119,7 +2145,7 @@ function applyI18n(){
       const key = node.nodeValue.trim();
       if(key && D[key] !== undefined && !/^\d+$/.test(key)) node.nodeValue = node.nodeValue.replace(key, D[key]);
     } else if(node.nodeType === 1){
-      if(node.tagName === 'SCRIPT' || node.tagName === 'STYLE' || node.closest('[data-i18n]') || node.tagName === 'INPUT' || node.tagName === 'TEXTAREA' || node.tagName === 'SELECT' || node.tagName === 'OPTION') return;
+      if(node.tagName === 'SCRIPT' || node.tagName === 'STYLE' || node.closest('[data-i18n],[data-no-i18n]') || node.tagName === 'INPUT' || node.tagName === 'TEXTAREA' || node.tagName === 'SELECT' || node.tagName === 'OPTION') return;
       node.childNodes.forEach(walk);
     }
   };
@@ -2994,7 +3020,8 @@ window.__bnav = { go: bnavGo };
 let admForceLoggedOut=false;
 function admSessionEmail(){ if(admForceLoggedOut) return ''; try{ const em=sessionStorage.getItem('habib_admin_email')||localStorage.getItem('habib_admin_email')||''; if(em && typeof isAdminEmail==='function' && isAdminEmail(em)) return em; }catch(e){} if(typeof fbAuth!=='undefined' && fbAuth && fbAuth.currentUser && typeof isAdminEmail==='function' && isAdminEmail(fbAuth.currentUser.email)) return fbAuth.currentUser.email; return ''; }
 let admWebsiteReturn=false;
-function admSyncReturnBtn(){ try{ document.body.classList.toggle('adm-logged-in', !!admSessionEmail()); }catch(e){} }
+function admIsApk(){ try{ return !!window.HabibApp; }catch(e){ return false; } }
+function admSyncReturnBtn(){ try{ document.body.classList.toggle('adm-logged-in', !!admSessionEmail()); document.body.classList.toggle('apk-admin', admIsApk()); }catch(e){} }
 function admRestorePlace(){ let st=null; try{ st=JSON.parse(sessionStorage.getItem('habib_adm_state')||localStorage.getItem('habib_adm_state')||'null'); }catch(e){} if(st){ admTab=st.tab||admTab; admStack=Array.isArray(st.stack)?st.stack:admStack; if(typeof admOrderFilter!=='undefined') admOrderFilter=st.filter||admOrderFilter; return st.scroll||0; } return 0; }
 function admReturn(){ if(!admSessionEmail()){ openLogin(); return; } if(admWebsiteReturn && history.state && history.state.view==='home'){ try{ history.back(); return; }catch(e){} } admWebsiteReturn=false; openPanel(true); }
 function openLogin(){ if (admSessionEmail()){ admReturn(); return; } if (currentView === 'adminlogin') return; showView('adminlogin', null, true); }
@@ -3002,9 +3029,9 @@ function closeLogin(){ goBack(); }
 function admPersist(open){ const sh=document.querySelector('#adminPanel .sheet'); const st=JSON.stringify({open:open!==false,tab:admTab,filter:(typeof admOrderFilter!=='undefined'?admOrderFilter:'all'),stack:admStack,scroll:sh?sh.scrollTop:0}); try{sessionStorage.setItem('habib_adm_state',st);}catch(e){} try{localStorage.setItem('habib_adm_state',st);}catch(e){} }
 function admClearState(){ try{sessionStorage.removeItem('habib_adm_state');}catch(e){} try{localStorage.removeItem('habib_adm_state');}catch(e){} }
 function openPanel(restore){ const savedScroll=restore?admRestorePlace():0; renderAdmin(); document.body.classList.add('adm-open'); document.getElementById('adminPanel').classList.add('open'); const sh=document.querySelector('#adminPanel .sheet'); if(sh&&!sh.dataset.admScroll){ sh.dataset.admScroll='1'; let tick=false; sh.addEventListener('scroll',()=>{ if(tick||!document.getElementById('adminPanel').classList.contains('open'))return; tick=true; requestAnimationFrame(()=>{tick=false; admPersist();}); },{passive:true}); } if(sh&&savedScroll) sh.scrollTop=savedScroll; admPersist(); admSyncReturnBtn(); if(!history.state||history.state.view!=='admin'){ try{history.pushState({view:'admin'},'');}catch(e){} } }
-function closePanel(){ document.body.classList.remove('adm-menu-open','adm-open'); const h=document.getElementById('admHamb'); if(h)h.setAttribute('aria-expanded','false'); document.getElementById('adminPanel').classList.remove('open'); admClearState(); admWebsiteReturn=false; admStack=[]; viewStack=[]; showView('home',null,false); admSyncReturnBtn(); }
+function closePanel(){ document.body.classList.remove('adm-menu-open','adm-open'); const h=document.getElementById('admHamb'); if(h)h.setAttribute('aria-expanded','false'); document.getElementById('adminPanel').classList.remove('open'); admClearState(); admWebsiteReturn=false; admStack=[]; viewStack=[]; showView(admIsApk()?'adminlogin':'home',null,false); admSyncReturnBtn(); }
 function admAppUpdate(){ try{ if(window.HabibApp&&typeof HabibApp.updateApp==='function'){ HabibApp.updateApp(); return; } }catch(e){} try{ showToast('Updating…'); }catch(e){} setTimeout(function(){ location.href=location.pathname+'?v='+Date.now(); },350); }
-function admExitWebsite(){ admPersist(false); document.body.classList.remove('adm-menu-open','adm-open'); const h=document.getElementById('admHamb'); if(h)h.setAttribute('aria-expanded','false'); document.getElementById('adminPanel').classList.remove('open'); admWebsiteReturn=true; showView('home',null,true); admSyncReturnBtn(); }
+function admExitWebsite(){ if(admIsApk()){ closePanel(); return; } admPersist(false); document.body.classList.remove('adm-menu-open','adm-open'); const h=document.getElementById('admHamb'); if(h)h.setAttribute('aria-expanded','false'); document.getElementById('adminPanel').classList.remove('open'); admWebsiteReturn=true; showView('home',null,true); admSyncReturnBtn(); }
 function admBack(){ try{history.pushState({view:'admin'},'');}catch(e){} if(document.body.classList.contains('adm-menu-open')){ closeAdmMenu(); return; } try{ if(typeof admEditId!=='undefined'&&admEditId){ admEditId=null; renderAdmin(); admPersist(); return; } }catch(e){} if(admStack.length){ const prev=admStack.pop(); admTab=prev.tab||'home'; admOrderFilter=prev.filter||'all'; renderAdmin(); const sh=document.querySelector('#adminPanel .sheet'); if(sh)sh.scrollTop=0; admPersist(); return; } if(admTab!=='home'){ admTab='home'; renderAdmin(); const sh=document.querySelector('#adminPanel .sheet'); if(sh)sh.scrollTop=0; admPersist(); return; } if(Date.now()-exitGuardAt<2500){ exitGuardAt=0; admExitWebsite(); return; } exitGuardAt=Date.now(); showToast('Press back again to exit Admin'); }
 async function admLogout(){ admForceLoggedOut=true; try{sessionStorage.removeItem('habib_admin_email');localStorage.removeItem('habib_admin_email');}catch(e){} try{ if(typeof fbAuth!=='undefined' && fbAuth && fbAuth.currentUser && isAdminEmail(fbAuth.currentUser.email)) await fbAuth.signOut(); }catch(e){} try{sessionStorage.removeItem('habib_admin_email');localStorage.removeItem('habib_admin_email');}catch(e){} admTab='home'; closePanel(); showToast('Logged out'); }
 function toggleAdmMenu(){ document.body.classList.toggle('adm-menu-open'); const b=document.getElementById('admHamb'); if(b)b.setAttribute('aria-expanded',document.body.classList.contains('adm-menu-open')); }
@@ -3012,13 +3039,24 @@ function closeAdmMenu(){ document.body.classList.remove('adm-menu-open'); }
 function admGo(tab,opts){ opts=opts||{}; if(tab==='videoad')admVaDraft=null; if(!opts.noStack&&(tab!==admTab||(opts.prevFilter!==undefined&&opts.prevFilter!==admOrderFilter))) admStack.push({tab:admTab,filter:opts.prevFilter!==undefined?opts.prevFilter:admOrderFilter}); admTab=tab; closeAdmMenu(); renderAdmin(); const sh=document.querySelector('#adminPanel .sheet'); if(sh)sh.scrollTop=0; admPersist(); }
 document.getElementById('loginForm').addEventListener('submit', async e => {
   e.preventDefault();
+  const btn = document.getElementById('admLoginBtn');
+  const card = document.querySelector('#adminLoginPage .auth-panel');
+  if (btn && btn.disabled) return;
   const em = document.getElementById('admEmail').value.trim();
   const pw = document.getElementById('admPass').value;
+  document.getElementById('loginErr').classList.remove('show');
+  const bn = (typeof admLang !== 'undefined' && admLang === 'bn');
+  if (btn){ btn.disabled = true; btn.classList.add('is-loading'); btn.textContent = bn ? 'লগ ইন হচ্ছে…' : 'Logging in…'; }
   let _ok=false; try{ _ok = await admLoginAttempt(em,pw); }catch(err){ _ok=false; }
   if (_ok){
-    document.getElementById('loginErr').classList.remove('show');
+    if (btn){ btn.classList.remove('is-loading'); btn.textContent = bn ? 'সফল হয়েছে' : 'Success'; }
+    if (card) card.classList.add('login-leaving');
+    await new Promise(r => setTimeout(r, 300));
     admForceLoggedOut=false; admTab='home'; admStack=[]; admClearState(); openPanel();
+    if (card) card.classList.remove('login-leaving');
+    if (btn){ btn.disabled = false; btn.textContent = bn ? 'লগ ইন' : 'Log In'; }
   } else {
+    if (btn){ btn.disabled = false; btn.classList.remove('is-loading'); btn.textContent = bn ? 'লগ ইন' : 'Log In'; }
     document.getElementById('loginErr').classList.add('show');
   }
 });
@@ -4053,12 +4091,32 @@ function admNotifOpen(key,tab){ const seen=admSeenSet(); seen.add(key); admSaveS
 setInterval(()=>{ try{admNotifSync();}catch(e){} },8000);
 window.addEventListener('storage',()=>{ try{admNotifSync();}catch(e){} });
 
-/* Admin language: Bengali default, English toggle */
-let admLang='bn'; try{admLang=localStorage.getItem('habib_adm_lang')||'bn';}catch(e){}
-const ADM_BN={'Admin Panel':'অ্যাডমিন প্যানেল','Admin Home':'অ্যাডমিন হোম','Manage shop':'দোকান পরিচালনা','Reports':'রিপোর্ট','Products':'পণ্য','Categories':'ক্যাটাগরি','Banners':'ব্যানার','Offers':'অফার','Sponsor':'স্পন্সর','Sponsor / Winner Poster':'স্পন্সর / বিজয়ী পোস্টার','Prediction & Lottery':'প্রেডিকশন ও লটারি','Video Ad':'ভিডিও বিজ্ঞাপন','Services':'সেবা','Shop Settings':'দোকানের সেটিংস','All Reports':'সব রিপোর্ট','Orders':'অর্ডার','Customers':'গ্রাহক','Complaints':'অভিযোগ','Exchange':'এক্সচেঞ্জ','Reviews':'রিভিউ','Update':'আপডেট','View Website':'ওয়েবসাইট দেখুন','Log Out':'লগ আউট','Notifications':'নোটিফিকেশন','Mark all seen':'সব দেখা হয়েছে','No notifications yet.':'এখনো কোনো নোটিফিকেশন নেই।','Home':'হোম','Account':'অ্যাকাউন্ট','Save':'সেভ করুন','Delete':'মুছুন','Remove':'সরান','On':'চালু','Off':'বন্ধ','Add':'যোগ করুন','Cancel':'বাতিল','Edit':'সম্পাদনা','Upload photo':'ছবি আপলোড করুন','Change photo':'ছবি বদলান','Upload video from gallery':'গ্যালারি থেকে ভিডিও আপলোড করুন','New Orders':'নতুন অর্ডার','Active Orders':'চলতি অর্ডার','Delivery Orders':'ডেলিভারি অর্ডার','Just placed — check first':'মাত্র এসেছে — আগে দেখুন','Not delivered yet':'এখনো ডেলিভারি হয়নি','Home delivery running':'হোম ডেলিভারি চলছে','Total products':'মোট পণ্য','Total customers':'মোট গ্রাহক','Total votes':'মোট ভোট','Product name':'পণ্যের নাম','Brand':'ব্র্যান্ড','Price (৳)':'দাম (৳)','Old price (৳)':'আগের দাম (৳)','Type':'ধরন','New Phone':'নতুন ফোন','Used Phone':'ব্যবহৃত ফোন','Accessory':'অ্যাকসেসরিজ','Stock / Grade':'স্টক / গ্রেড','Stock quantity':'স্টকের পরিমাণ','In Stock':'স্টকে আছে','Out of Stock':'স্টক শেষ','Low Stock':'স্টক কম','Add new product':'নতুন পণ্য যোগ করুন','Add category':'ক্যাটাগরি যোগ করুন','Category name':'ক্যাটাগরির নাম','Opens':'খুলবে','All':'সব','New':'নতুন','Used':'ব্যবহৃত','Accessories':'অ্যাকসেসরিজ','Sales Report':'বিক্রির রিপোর্ট','Stock Report':'স্টক রিপোর্ট','Daily':'দৈনিক','Monthly':'মাসিক','Yearly':'বাৎসরিক','Today':'আজ','Yesterday':'গতকাল','Download':'ডাউনলোড','Print':'প্রিন্ট','No orders yet.':'এখনো কোনো অর্ডার নেই।','No customer reviews yet.':'এখনো কোনো গ্রাহক রিভিউ নেই।','No exchange enquiries yet.':'এখনো কোনো এক্সচেঞ্জ অনুরোধ নেই।','Change admin password':'অ্যাডমিন পাসওয়ার্ড বদলান','Admin login emails':'অ্যাডমিন লগইন ইমেইল','Hotline':'হটলাইন','Email':'ইমেইল','Address':'ঠিকানা','Opening hours':'খোলার সময়','WhatsApp number':'হোয়াটসঅ্যাপ নম্বর'};
+/* Admin language: English first (original), Bengali switch option.
+   v2 key so the old Bengali-first default does not stick on existing phones. */
+let admLang='en'; try{const _al=localStorage.getItem('habib_adm_lang_v2'); admLang=(_al==='bn'||_al==='en')?_al:'en';}catch(e){}
+const ADM_BN={'Admin Panel':'অ্যাডমিন প্যানেল','Admin Home':'অ্যাডমিন হোম','Manage shop':'দোকান পরিচালনা','Reports':'রিপোর্ট','Products':'পণ্য','Categories':'ক্যাটাগরি','Banners':'ব্যানার','Offers':'অফার','Sponsor':'স্পন্সর','Sponsor / Winner Poster':'স্পন্সর / বিজয়ী পোস্টার','Prediction & Lottery':'প্রেডিকশন ও লটারি','Video Ad':'ভিডিও বিজ্ঞাপন','Services':'সেবা','Shop Settings':'দোকানের সেটিংস','All Reports':'সব রিপোর্ট','Orders':'অর্ডার','Customers':'গ্রাহক','Complaints':'অভিযোগ','Exchange':'এক্সচেঞ্জ','Reviews':'রিভিউ','Update':'আপডেট','Desktop App':'ডেস্কটপ অ্যাপ','View Website':'ওয়েবসাইট দেখুন','Log Out':'লগ আউট','Notifications':'নোটিফিকেশন','Mark all seen':'সব দেখা হয়েছে','No notifications yet.':'এখনো কোনো নোটিফিকেশন নেই।','Home':'হোম','Account':'অ্যাকাউন্ট','Save':'সেভ করুন','Delete':'মুছুন','Remove':'সরান','On':'চালু','Off':'বন্ধ','Add':'যোগ করুন','Cancel':'বাতিল','Edit':'সম্পাদনা','Upload photo':'ছবি আপলোড করুন','Change photo':'ছবি বদলান','Upload video from gallery':'গ্যালারি থেকে ভিডিও আপলোড করুন','New Orders':'নতুন অর্ডার','Active Orders':'চলতি অর্ডার','Delivery Orders':'ডেলিভারি অর্ডার','Just placed — check first':'মাত্র এসেছে — আগে দেখুন','Not delivered yet':'এখনো ডেলিভারি হয়নি','Home delivery running':'হোম ডেলিভারি চলছে','Total products':'মোট পণ্য','Total customers':'মোট গ্রাহক','Total votes':'মোট ভোট','Product name':'পণ্যের নাম','Brand':'ব্র্যান্ড','Price (৳)':'দাম (৳)','Old price (৳)':'আগের দাম (৳)','Type':'ধরন','New Phone':'নতুন ফোন','Used Phone':'ব্যবহৃত ফোন','Accessory':'অ্যাকসেসরিজ','Stock / Grade':'স্টক / গ্রেড','Stock quantity':'স্টকের পরিমাণ','In Stock':'স্টকে আছে','Out of Stock':'স্টক শেষ','Low Stock':'স্টক কম','Add new product':'নতুন পণ্য যোগ করুন','Add category':'ক্যাটাগরি যোগ করুন','Category name':'ক্যাটাগরির নাম','Opens':'খুলবে','All':'সব','New':'নতুন','Used':'ব্যবহৃত','Accessories':'অ্যাকসেসরিজ','Sales Report':'বিক্রির রিপোর্ট','Stock Report':'স্টক রিপোর্ট','Daily':'দৈনিক','Monthly':'মাসিক','Yearly':'বাৎসরিক','Today':'আজ','Yesterday':'গতকাল','Download':'ডাউনলোড','Print':'প্রিন্ট','No orders yet.':'এখনো কোনো অর্ডার নেই।','No customer reviews yet.':'এখনো কোনো গ্রাহক রিভিউ নেই।','No exchange enquiries yet.':'এখনো কোনো এক্সচেঞ্জ অনুরোধ নেই।','Change admin password':'অ্যাডমিন পাসওয়ার্ড বদলান','Admin login emails':'অ্যাডমিন লগইন ইমেইল','Hotline':'হটলাইন','Email':'ইমেইল','Address':'ঠিকানা','Opening hours':'খোলার সময়','WhatsApp number':'হোয়াটসঅ্যাপ নম্বর'};
 const ADM_EN={}; Object.keys(ADM_BN).forEach(k=>{ADM_EN[ADM_BN[k]]=k;});
 function admTr(x){ return admLang==='bn'?(ADM_BN[x]||x):x; }
+function admApplyLoginLang(){
+ const bn=admLang==='bn';
+ const page=document.getElementById('adminLoginPage'); if(page)page.lang=bn?'bn':'en';
+ const set=(id,txt)=>{const el=document.getElementById(id); if(el)el.textContent=txt;};
+ const shop=document.getElementById('admLoginShop');
+ if(shop){ shop.classList.toggle('bn-shop-name',bn); shop.innerHTML=bn?'<span class="sn-a">হাবিব</span> <span class="sn-b">টেলিকম</span>':'<span class="sn-a">HABIB</span> <span class="sn-b">TELECOM</span>'; }
+ set('admLoginLangBtn',bn?'EN':'বাংলা');
+ set('admLoginOwner',bn?'দোকানের মালিক':'Shop Owner');
+ set('admLoginTitle',bn?'অ্যাডমিন লগইন':'Admin Login');
+ set('admLoginSub',bn?'পণ্য, অফার ও অর্ডার পরিচালনা করতে অ্যাডমিন ইমেইল ও পাসওয়ার্ড দিয়ে লগ ইন করুন।':'Sign in with the admin email and password to manage products, offers and orders.');
+ set('admLoginEmailLabel',bn?'ইমেইল (Gmail)':'Email (Gmail)');
+ set('admLoginPassLabel',bn?'পাসওয়ার্ড':'Password');
+ set('loginErr',bn?'ভুল ইমেইল বা পাসওয়ার্ড। আবার চেষ্টা করুন।':'Wrong email or password. Try again.');
+ const lb=document.getElementById('admLoginBtn'); if(lb&&!lb.disabled)lb.textContent=bn?'লগ ইন':'Log In';
+ set('admLoginNote',bn?'শুধু দোকানের মালিকের জন্য। এখানে নতুন অ্যাডমিন অ্যাকাউন্ট তৈরি করা যায় না।':'Shop owner only. Admin accounts cannot be created here.');
+ const em=document.getElementById('admEmail'); if(em)em.placeholder=bn?'আপনার অ্যাডমিন ইমেইল':'Your admin email';
+ const pw=document.getElementById('admPass'); if(pw)pw.placeholder=bn?'আপনার পাসওয়ার্ড':'Your password';
+}
 function admApplyLang(){
+ admApplyLoginLang();
  const btn=document.getElementById('admLangBtn'); if(btn)btn.textContent=admLang==='bn'?'EN':'বাংলা';
  const panel=document.getElementById('adminPanel'); if(!panel)return;
  const D=admLang==='bn'?ADM_BN:ADM_EN;
@@ -4066,7 +4124,8 @@ function admApplyLang(){
   else if(node.nodeType===1){ if(['SCRIPT','STYLE','INPUT','TEXTAREA','SELECT'].indexOf(node.tagName)>=0)return; node.childNodes.forEach(walk); } };
  walk(panel);
 }
-function admToggleLang(){ admLang=admLang==='bn'?'en':'bn'; try{localStorage.setItem('habib_adm_lang',admLang);}catch(e){} renderAdmin(); }
+function admToggleLang(){ admLang=admLang==='bn'?'en':'bn'; try{localStorage.setItem('habib_adm_lang_v2',admLang);}catch(e){} admApplyLoginLang(); renderAdmin(); }
+admApplyLoginLang();
 const ADM_SECTORS={
  home:{en:['Admin Control Centre','New orders, running orders and delivery — everything important at a glance.'],bn:['অ্যাডমিন কন্ট্রোল সেন্টার','নতুন অর্ডার, চলতি অর্ডার আর ডেলিভারি — দরকারি সবকিছু এক নজরে।']},
  products:{en:['Products','Add and edit phones and accessories — photo, price, stock and variants.'],bn:['পণ্য','ফোন ও অ্যাকসেসরিজ যোগ ও সম্পাদনা করুন — ছবি, দাম, স্টক আর ভ্যারিয়েন্ট।']},
@@ -4268,6 +4327,8 @@ initReveal();
   try { saved = JSON.parse(sessionStorage.getItem(SS_VIEW) || 'null'); } catch(e){}
   const st = (history.state && history.state.view) ? history.state : (saved && saved.view ? saved : {view: 'home'});
   let admState=null; try{admState=JSON.parse(sessionStorage.getItem('habib_adm_state')||localStorage.getItem('habib_adm_state')||'null');}catch(e){}
+  admSyncReturnBtn();
+  if(admIsApk() && !admSessionEmail()){ viewStack=[{view:'adminlogin',param:null}]; showView('adminlogin',null,false); return; }
   if(admState && admState.open && admSessionEmail()){ admTab=admState.tab||'home'; admStack=Array.isArray(admState.stack)?admState.stack:[]; admOrderFilter=admState.filter||'all'; viewStack=[]; showView('home',null,false); openPanel(true); const sh=document.querySelector('#adminPanel .sheet'); if(sh&&admState.scroll) requestAnimationFrame(()=>{ sh.scrollTop=admState.scroll; admPersist(); }); return; }
   if (st.view === 'checkout' && cart.length) {
     loadCheckoutDraft();
