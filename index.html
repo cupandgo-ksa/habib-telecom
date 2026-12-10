@@ -1237,8 +1237,6 @@ html.dark .adm-entry-card{background:transparent}
 @keyframes admEntryIn{from{opacity:0;transform:translateY(16px) scale(.97)}to{opacity:1;transform:none}}
 .adm-entry-txt{font-size:17px;font-weight:900;color:#0b3c6c;letter-spacing:.01em}
 html.dark .adm-entry-txt{color:#dbeafe}
-.adm-entry-txt2{font-size:13.5px;font-weight:800;color:#1565c0}
-html.dark .adm-entry-txt2{color:#93c5fd}
 .adm-entry-dots{display:flex;gap:8px;margin-top:10px}
 .adm-entry-dots span{width:11px;height:11px;border-radius:50%;background:linear-gradient(145deg,#42a5f5,#1565c0);box-shadow:0 5px 12px rgba(21,101,192,.35);animation:admDotBounce 1.05s cubic-bezier(.22,1,.36,1) infinite}
 .adm-entry-dots span:nth-child(2){animation-delay:.16s}
@@ -1754,7 +1752,7 @@ html.dark .slide-txt p{color:#b8c7db}
 
 
 
-<div class="adm-entry-loading" id="admEntryLoading" role="status" aria-live="polite" aria-hidden="true"><div class="adm-entry-card"><span class="adm-entry-txt" id="admEntryTxt">Loading</span><span class="adm-entry-txt2" id="admEntryTxt2">লোড হচ্ছে</span><span class="adm-entry-dots" aria-hidden="true"><span></span><span></span><span></span></span></div></div>
+<div class="adm-entry-loading" id="admEntryLoading" role="status" aria-live="polite" aria-hidden="true"><div class="adm-entry-card"><span class="adm-entry-txt" id="admEntryTxt">Loading</span><span class="adm-entry-dots" aria-hidden="true"><span></span><span></span><span></span></span></div></div>
 <div class="overlay" id="adminPanel" role="dialog" aria-label="Admin panel">
   <div class="adm-scrim" onclick="closeAdmMenu()"></div>
   <aside class="adm-drawer" id="admDrawer" aria-label="Admin menu">
@@ -3060,9 +3058,8 @@ function admSavedEntry(restore){
   if(!el){ openPanel(restore); return; }
   admEntryShown=true; admEntryBusy=true;
   const bn=(typeof admLang!=='undefined'&&admLang==='bn');
-  const t1=document.getElementById('admEntryTxt'),t2=document.getElementById('admEntryTxt2');
+  const t1=document.getElementById('admEntryTxt');
   if(t1)t1.textContent=bn?'লোড হচ্ছে':'Loading';
-  if(t2)t2.textContent=bn?'Loading':'লোড হচ্ছে';
   el.classList.remove('leaving'); el.classList.add('on'); el.setAttribute('aria-hidden','false');
   const reduced=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   setTimeout(()=>{ openPanel(restore); }, reduced?60:280);
