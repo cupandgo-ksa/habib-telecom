@@ -2908,6 +2908,7 @@ function votePred(choice){
 }
 function admSwitch(id,on,label){return '<div class="arow"><div class="ai"><b>'+label+'</b></div><button type="button" class="switch-btn" role="switch" aria-checked="'+on+'" id="'+id+'"><span class="sw-track"><span class="sw-knob"></span></span><span>'+(on?'On':'Off')+'</span></button></div>';}
 function admField(id,label,val){return '<div class="adm-field"><label>'+label+'</label><input id="'+id+'" type="text" value="'+esc(val)+'"></div>';}
+function admPassField(id,label,auto){return '<div class="adm-field"><label>'+label+'</label><input id="'+id+'" type="password" autocomplete="'+auto+'" value=""></div>';}
 function renderAdmSponsor(body){
   const slides=sponsorSlides(), mode=bannerMode();
   body.innerHTML='<div class="adm-sector"><h3>Sponsor / Winner banner frame</h3><p class="sub">One banner frame on the homepage. Choose what it shows — up to 3 posters slide side to side.</p>'+
@@ -3482,6 +3483,9 @@ function renderAdmShop(body){
    '<div class="adm-card"><h3>Admin login emails</h3><p class="sub">Only these emails can open admin. Admin accounts are created only in Firebase Console Authentication by the owner — never on this website. Handover: add the client email here, create that user in Firebase Console, then remove the old email. The last admin email cannot be removed.</p>'+
    getAdminEmails().map(e=>'<div class="arow"><div class="ai"><b>'+esc(e)+'</b></div><button class="mini-btn danger" type="button" data-adm-email-del="'+esc(e)+'">Remove</button></div>').join('')+
    admField('stNewAdminEmail','New admin email (Gmail)','')+'<button class="mini-btn" type="button" id="stAddAdminEmail">Add admin email</button><div class="saved" id="admEmailSaved">Saved — admin emails updated.</div></div>'+
+   '<div class="adm-card"><h3>Change admin password</h3><p class="sub">Change the password of the admin account you are logged in with. Enter your current password first, then your new password twice. After handover, the client logs in and changes it here to their own password.</p>'+
+   admPassField('stCurPass','Current password','current-password')+admPassField('stNewPass','New password (at least 6 characters)','new-password')+admPassField('stNewPass2','Type new password again','new-password')+
+   '<button class="big-btn" type="button" id="stChangePass">Change password</button><div class="saved" id="admPassSaved">Password changed — use the new password next login.</div></div>'+
    '<div class="adm-card"><h3>Firebase connected</h3><p class="sub">Project habib-telecom-b704c is built into the site. Admin login: Firebase Auth, only the Admin login emails above. Optional override config for this browser only:</p>'+admArea('stFbConfig','Firebase config JSON',localStorage.getItem(LS_FB_CONFIG)||'')+'<button class="mini-btn" type="button" id="stFbSave">Save Firebase config</button></div>'+
    '<p class="sub adm-lock">Locked for safety: design, layout, colours, animations, header and bottom bar cannot be changed from admin, so the site cannot break.</p>';
   document.getElementById('stSave').addEventListener('click',()=>{
@@ -3502,6 +3506,12 @@ function renderAdmShop(body){
     if(!b.dataset.confirm){b.dataset.confirm='1';b.textContent='Sure?';return;}
     setAdminEmails(list.filter(e=>e!==b.dataset.admEmailDel)); renderAdmin(); showToast('Admin email removed');
   }));
+  document.getElementById('stChangePass').addEventListener('click',async()=>{
+    const btn=document.getElementById('stChangePass'); btn.disabled=true; btn.textContent='Changing...';
+    const ok=await admChangePassword(document.getElementById('stCurPass').value,document.getElementById('stNewPass').value,document.getElementById('stNewPass2').value);
+    btn.disabled=false; btn.textContent='Change password';
+    if(ok){['stCurPass','stNewPass','stNewPass2'].forEach(id=>document.getElementById(id).value='');const sv=document.getElementById('admPassSaved');if(sv)sv.classList.add('show');}
+  });
   document.getElementById('stFbSave').addEventListener('click',()=>{
     const raw=document.getElementById('stFbConfig').value.trim();
     if(!raw){localStorage.removeItem(LS_FB_CONFIG);showToast('Firebase config cleared');return;}
@@ -3711,6 +3721,29 @@ async function admLoginAttempt(em,pw){em=String(em||'').trim().toLowerCase();
   try{sessionStorage.setItem('habib_admin_email',signed);}catch(e){}
   try{await fbPull();}catch(e){}return true;}
  return em===ADMIN.email&&pw===ADMIN.password;}
+/* Change admin password: reauthenticate with current password, then updatePassword.
+   Only the signed-in allowlisted admin can change their own password. */
+async function admChangePassword(curPw,newPw,newPw2){
+ if(!curPw||!newPw||!newPw2){showToast('Enter current password and new password twice');return false;}
+ if(newPw.length<6){showToast('New password must be at least 6 characters');return false;}
+ if(newPw!==newPw2){showToast('New passwords do not match');return false;}
+ if(newPw===curPw){showToast('New password must be different from current password');return false;}
+ if(!fbValid(fbConfig())){showToast('Firebase is not connected');return false;}
+ try{
+  if(!fbReady)await fbInit();
+  const user=fbAuth&&fbAuth.currentUser;
+  if(!user||!isAdminEmail(user.email)){showToast('Log in as admin first, then change password');return false;}
+  const cred=firebase.auth.EmailAuthProvider.credential(user.email,curPw);
+  await user.reauthenticateWithCredential(cred);
+  await user.updatePassword(newPw);
+  showToast('Admin password changed');
+  return true;
+ }catch(e){
+  const code=e&&e.code||'';
+  showToast(code==='auth/wrong-password'||code==='auth/invalid-credential'?'Current password is wrong':code==='auth/weak-password'?'New password is too weak — use at least 6 characters':code==='auth/requires-recent-login'?'Please log in again, then change password':code==='auth/network-request-failed'?'No internet — password not changed':'Password change failed — try again');
+  return false;
+ }
+}
 /* Customer login: Firebase Auth (phone mapped to an internal email) when configured */
 function custEmail(phone){ return String(phone).replace(/[^0-9]/g,'')+'@customers.habibtelecom.app'; }
 const _custSubmitLocal=custSubmit;
@@ -3740,7 +3773,7 @@ custSubmit=async function(){
 };
 const _custLogoutLocal=custLogout;
 custLogout=function(){if(fbAuth&&fbAuth.currentUser&&!isAdminEmail(fbAuth.currentUser.email))fbAuth.signOut().catch(()=>{});_custLogoutLocal();};
-window.__fb={init:fbInit,pull:fbPull,config:fbConfig,valid:fbValid,isAdminEmail,get adminEmails(){return getAdminEmails();},refreshAdminEmails:fbRefreshAdminEmails,get ready(){return fbReady;},map:FB_MAP};
+window.__fb={init:fbInit,pull:fbPull,config:fbConfig,valid:fbValid,isAdminEmail,changeAdminPassword:admChangePassword,get adminEmails(){return getAdminEmails();},refreshAdminEmails:fbRefreshAdminEmails,get ready(){return fbReady;},map:FB_MAP};
 
 loadCart();
 syncCartBadge();
