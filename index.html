@@ -1057,6 +1057,56 @@ html.dark .quick-save{background:linear-gradient(160deg,rgba(30,64,175,.35),rgba
 .mb-brand{border-radius:8px;background:#fff;border:1px solid #dbe4f0;box-shadow:0 2px 8px rgba(15,40,80,.10),inset 0 1px 0 #fff}
 .mb-brand.on{border-color:var(--accent);box-shadow:0 4px 14px rgba(30,136,229,.22),0 0 0 1px var(--accent)}
 
+/* ===== Admin premium (same style as customer) + reports + lottery ===== */
+#adminPanel{background:linear-gradient(165deg,#eaf4ff,#f7fbff 45%,#e3f0ff)}
+html.dark #adminPanel{background:linear-gradient(165deg,#0f172a,#1e293b)}
+#adminPanel .sheet{background:transparent;border:0}
+.adm-top{position:sticky;top:-18px;z-index:20;display:flex;align-items:center;gap:10px;margin:-18px -16px 12px;padding:14px 16px 12px;background:linear-gradient(160deg,rgba(255,255,255,.96),rgba(219,234,254,.92));backdrop-filter:blur(8px) saturate(1.25);-webkit-backdrop-filter:blur(8px) saturate(1.25);border-bottom:1px solid var(--border);box-shadow:0 10px 24px rgba(21,101,192,.14)}
+html.dark .adm-top{background:linear-gradient(160deg,rgba(30,41,59,.96),rgba(30,64,175,.55))}
+.adm-top .logo-ring{width:42px;height:42px;flex-basis:42px}
+.adm-top h2{font-size:18px;line-height:1.15}
+.adm-top small{display:block;font-size:10px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--accent2)}
+.adm-hamb{width:42px;height:42px;flex:0 0 42px;border-radius:50%;border:1px solid var(--border);background:var(--card);display:flex;flex-direction:column;align-items:center;justify-content:center;box-shadow:var(--gloss-line)}
+.adm-hamb .hb-line{display:block;width:18px;height:2.4px;border-radius:999px;background:var(--accent);transition:transform .32s cubic-bezier(.34,1.3,.5,1),opacity .2s ease}
+.adm-hamb .hb-line+.hb-line{margin-top:4px}
+body.adm-menu-open .adm-hamb .hb-line:nth-child(1){transform:translateY(6.4px) rotate(45deg)}
+body.adm-menu-open .adm-hamb .hb-line:nth-child(2){opacity:0;transform:scaleX(.2)}
+body.adm-menu-open .adm-hamb .hb-line:nth-child(3){transform:translateY(-6.4px) rotate(-45deg)}
+.adm-x{margin-left:auto;width:38px;height:38px;flex:0 0 38px;border-radius:50%;border:1px solid var(--border);background:var(--card);color:var(--text);font-size:17px;font-weight:900}
+.adm-scrim{position:fixed;inset:0;z-index:96;background:rgba(8,20,38,.48);backdrop-filter:blur(3px);opacity:0;pointer-events:none;transition:opacity .32s ease}
+body.adm-menu-open .adm-scrim{opacity:1;pointer-events:auto}
+.adm-drawer{position:fixed;top:0;left:0;bottom:0;z-index:97;width:min(84vw,320px);overflow-y:auto;border-radius:0 26px 26px 0;background:linear-gradient(165deg,var(--sheet-bg),var(--bg));box-shadow:18px 0 44px rgba(8,20,38,.28);visibility:hidden;transform:translateX(-112%);transition:transform .38s cubic-bezier(.22,1,.36,1),visibility 0s linear .38s;padding:14px 10px 24px}
+body.adm-menu-open .adm-drawer{visibility:visible;transform:translateX(0);transition:transform .38s cubic-bezier(.22,1,.36,1)}
+.adm-drawer h4{margin:14px 12px 6px;font-size:10.5px;font-weight:900;letter-spacing:.14em;text-transform:uppercase;color:var(--accent2)}
+.adm-drawer>button{display:flex;align-items:center;gap:11px;width:100%;text-align:left;border:0;background:none;color:var(--text);font-weight:800;font-size:14px;padding:7px 12px;border-radius:999px}
+.adm-drawer>button.on{background:linear-gradient(135deg,#42a5f5,#1565c0);color:#fff;box-shadow:0 8px 18px rgba(21,101,192,.28)}
+.adm-drawer .menu-lb{display:inline-block}
+body.adm-menu-open .adm-drawer .menu-lb{animation:menuRise .55s cubic-bezier(.22,1,.36,1) both}
+body.adm-menu-open .adm-drawer .menu-ic{animation:menuPop .5s cubic-bezier(.34,1.4,.5,1) both}
+.adm-sector{background:var(--card);border:1px solid var(--border);border-radius:24px;padding:16px 14px;margin:0 0 14px;box-shadow:0 12px 28px rgba(21,101,192,.10),var(--gloss-line)}
+.adm-sector>h3{font-size:16px;margin:0 0 4px}
+.adm-sector>.sub{margin:0 0 10px}
+.adm-stats{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:10px 0}
+.adm-stat{border:1px solid var(--border);border-radius:20px;padding:13px;background:linear-gradient(160deg,var(--card),var(--ring));box-shadow:var(--gloss-line)}
+.adm-stat small{display:block;font-size:10px;font-weight:900;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+.adm-stat b{display:block;font-size:20px;margin-top:3px;color:var(--accent2)}
+.adm-stat span{font-size:11.5px;color:var(--muted)}
+.adm-actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.adm-actions .mini-btn{border-radius:999px;padding:10px 15px}
+#adminPanel .adm-card{border-radius:24px;box-shadow:0 12px 28px rgba(21,101,192,.10),var(--gloss-line)}
+#adminPanel .mini-btn{border-radius:999px}
+#adminPanel .big-btn,#adminPanel .ghost-btn{border-radius:999px}
+.pred-gift{display:flex;align-items:center;gap:8px;margin-top:12px;padding:11px 14px;border-radius:999px;background:linear-gradient(135deg,#fff7ed,#ffedd5);border:1px solid #fed7aa;color:#9a3412;font-weight:900;font-size:13px}
+html.dark .pred-gift{background:linear-gradient(135deg,rgba(154,52,18,.4),rgba(124,45,18,.3));color:#fed7aa;border-color:rgba(254,215,170,.4)}
+.pred-winner{margin-top:12px;padding:16px;border-radius:22px;text-align:center;background:linear-gradient(150deg,#1565c0,#42a5f5);color:#fff;box-shadow:0 16px 32px rgba(21,101,192,.35),inset 0 1px 0 rgba(255,255,255,.5)}
+.pred-winner small{display:block;font-size:10px;font-weight:900;letter-spacing:.16em;text-transform:uppercase;color:#bfdbfe}
+.pred-winner b{display:block;font-size:21px;margin:4px 0 2px}
+.pred-winner span{font-size:13px;color:#dbeafe}
+.lottery-card{text-align:center}
+.lottery-card .pred-winner{margin-top:10px}
+.cust-report{margin-top:14px}
+@media print{body>*{display:none!important}#adminPanel{display:block!important;position:static!important}#adminPanel .sheet{height:auto;max-height:none;overflow:visible;max-width:none}.adm-top,.adm-tabs,.adm-actions,#adminPanel .ghost-btn{display:none!important}}
+
 
 :root{--bg:#faf8f3;--text:#20263a;--muted:#7a8199;--border:#e9e2d3;--card:rgba(255,255,255,.78);--accent:#1E88E5;--accent2:#1565C0;--accent-text:#ffffff;--ring:rgba(30,136,229,.18);--header-bg:rgba(250,248,243,.85);--shadow:0 8px 24px rgba(32,38,58,.08);--slide-bg:linear-gradient(120deg,#EAF7FE,#D6F0FD 60%,#EAF7FE);--slide-muted:#6b7280;--dot:rgba(32,38,58,.25);--dot-on:#1E88E5;--arrow-bg:rgba(255,255,255,.85);--arrow-bd:#e9e2d3;--arrow-tx:#20263a;--hero-bg:radial-gradient(120% 170% at 50% 0%,#E8F6FE 0%,#faf8f3 60%);--btn-bg:linear-gradient(135deg,#42A5F5,#1E88E5 45%,#1565C0);--btn-text:#fff;--btn-shadow:0 8px 20px rgba(30,136,229,.35);--sheet-bg:#ffffff;--input-bg:#faf8f3;--strip-bg:#E3F4FD;--strip-tx:#0B5EA6;--head-font:system-ui,-apple-system,'Segoe UI',Roboto,Arial,sans-serif;--pill-bg:linear-gradient(135deg,rgba(255,255,255,.62),rgba(255,255,255,.30)),rgba(232,246,254,.55);--pill-border:rgba(30,136,229,.45);--pill-shadow:0 14px 30px rgba(32,38,58,.18),inset 0 1px 0 rgba(255,255,255,.9);--pill-ind:rgba(30,136,229,.18);--pill-ring:#1E88E5;--banner-bg:linear-gradient(120deg,#dbeafe,#eff6ff);--banner-tx:#1e3a5f;--sheen:linear-gradient(115deg,rgba(255,255,255,.6),rgba(255,255,255,.14) 30%,rgba(255,255,255,0) 55%);--sheen-soft:linear-gradient(115deg,rgba(255,255,255,.4),rgba(255,255,255,.08) 30%,rgba(255,255,255,0) 50%);--gloss-line:inset 0 1px 0 rgba(255,255,255,.85)}
 .hero{padding:30px 20px}
@@ -1343,7 +1393,7 @@ html.dark .slide-txt p{color:#b8c7db}
   <section class="auth-panel" aria-label="Admin login">
     <div class="login-head"><span class="home-logo"><img src="https://res.cloudinary.com/ddeyhpd2/image/upload/v1796855631/habib-telecom/logo.jpg" alt="Habib Telecom"></span><b class="shop-name" data-shop-name><span class="sn-a">HABIB</span> <span class="sn-b">TELECOM</span></b><small>Shop Owner</small></div>
     <h2>Admin Login</h2>
-    <p class="sub">Shop owner only. Sign in with the admin Gmail and password to manage products, offers and orders. No admin account can be created here &mdash; customers, please use My Account to log in.</p>
+    <p class="sub">Shop owner only. Sign in with the admin Gmail and password to manage products, offers and orders. First time with an approved admin email? Set your own password with Create Admin Account below. Customers, please use My Account to log in.</p>
     <form id="loginForm">
       <div class="field"><label for="admEmail">Email (Gmail)</label>
         <input id="admEmail" type="email" placeholder="admin@habibtelecom.com" autocomplete="username" required></div>
@@ -1351,6 +1401,7 @@ html.dark .slide-txt p{color:#b8c7db}
         <input id="admPass" type="password" placeholder="Password" autocomplete="current-password" required></div>
       <div class="err" id="loginErr">Wrong email or password. Try again.</div>
       <button class="big-btn" type="submit">Log In</button>
+      <button class="ghost-btn" type="button" id="admCreateBtn">First time? Create Admin Account</button>
     </form>
     <button class="ghost-btn" type="button" onclick="closeLogin()">Cancel</button>
   </section>
@@ -1394,9 +1445,35 @@ html.dark .slide-txt p{color:#b8c7db}
 
 
 <div class="overlay" id="adminPanel" role="dialog" aria-label="Admin panel">
+  <div class="adm-scrim" onclick="closeAdmMenu()"></div>
+  <aside class="adm-drawer" id="admDrawer" aria-label="Admin menu">
+    <div class="drawer-head"><span class="logo-ring"><img src="https://res.cloudinary.com/ddeyhpd2/image/upload/v1796855631/habib-telecom/logo.jpg" alt="Habib Telecom logo"></span><span class="drawer-brand"><b class="shop-name" data-shop-name><span class="sn-a">HABIB</span> <span class="sn-b">TELECOM</span></b><small class="tagline">Admin Panel</small></span></div>
+    <h4>Manage shop</h4>
+    <button type="button" data-admtab="products" onclick="admGo('products')"><span class="menu-ic"><img src="https://res.cloudinary.com/ddeyhpd2/image/upload/v1796855589/habib-telecom/a55.png" alt=""></span><span class="menu-lb">Products</span></button>
+    <button type="button" data-admtab="categories" onclick="admGo('categories')"><span class="menu-ic"><img src="https://res.cloudinary.com/ddeyhpd2/image/upload/v1796855602/habib-telecom/earbuds.jpg" alt=""></span><span class="menu-lb">Categories</span></button>
+    <button type="button" data-admtab="banners" onclick="admGo('banners')"><span class="menu-ic"><img src="https://res.cloudinary.com/ddeyhpd2/image/upload/v1796855629/habib-telecom/watch.jpg" alt=""></span><span class="menu-lb">Banners</span></button>
+    <button type="button" data-admtab="offers" onclick="admGo('offers')"><span class="menu-ic"><img src="https://res.cloudinary.com/ddeyhpd2/image/upload/v1796855611/habib-telecom/note13.webp" alt=""></span><span class="menu-lb">Offers</span></button>
+    <button type="button" data-admtab="sponsor" onclick="admGo('sponsor')"><span class="menu-ic"><img src="https://res.cloudinary.com/ddeyhpd2/image/upload/v1796862840/habib-telecom/svc-genuine.webp" alt=""></span><span class="menu-lb">Sponsor</span></button>
+    <button type="button" data-admtab="prediction" onclick="admGo('prediction')"><span class="menu-ic"><img src="https://res.cloudinary.com/ddeyhpd2/image/upload/v1796855622/habib-telecom/s21.webp" alt=""></span><span class="menu-lb">Prediction &amp; Lottery</span></button>
+    <button type="button" data-admtab="videoad" onclick="admGo('videoad')"><span class="menu-ic"><img src="https://res.cloudinary.com/ddeyhpd2/image/upload/v1796855587/habib-telecom/a15.png" alt=""></span><span class="menu-lb">Video Ad</span></button>
+    <button type="button" data-admtab="services" onclick="admGo('services')"><span class="menu-ic"><img src="https://res.cloudinary.com/ddeyhpd2/image/upload/v1796862845/habib-telecom/svc-repair.jpg" alt=""></span><span class="menu-lb">Services</span></button>
+    <button type="button" data-admtab="shop" onclick="admGo('shop')"><span class="menu-ic"><img src="https://res.cloudinary.com/ddeyhpd2/image/upload/v1796855631/habib-telecom/logo.jpg" alt=""></span><span class="menu-lb">Shop Settings</span></button>
+    <h4>Reports</h4>
+    <button type="button" data-admtab="reports" onclick="admGo('reports')"><span class="menu-ic"><img src="https://res.cloudinary.com/ddeyhpd2/image/upload/v1796862843/habib-telecom/svc-delivery.jpg" alt=""></span><span class="menu-lb">All Reports</span></button>
+    <button type="button" data-admtab="orders" onclick="admGo('orders')"><span class="menu-ic"><img src="https://res.cloudinary.com/ddeyhpd2/image/upload/v1796862843/habib-telecom/svc-delivery.jpg" alt=""></span><span class="menu-lb">Orders</span></button>
+    <button type="button" data-admtab="customers" onclick="admGo('customers')"><span class="menu-ic"><img src="https://res.cloudinary.com/ddeyhpd2/image/upload/v1796855631/habib-telecom/logo.jpg" alt=""></span><span class="menu-lb">Customers</span></button>
+    <button type="button" data-admtab="complaints" onclick="admGo('complaints')"><span class="menu-ic"><img src="https://res.cloudinary.com/ddeyhpd2/image/upload/v1796862847/habib-telecom/svc-replace.jpg" alt=""></span><span class="menu-lb">Complaints</span></button>
+    <button type="button" data-admtab="exchange" onclick="admGo('exchange')"><span class="menu-ic"><img src="https://res.cloudinary.com/ddeyhpd2/image/upload/v1796855622/habib-telecom/s21.webp" alt=""></span><span class="menu-lb">Exchange</span></button>
+    <button type="button" data-admtab="reviews" onclick="admGo('reviews')"><span class="menu-ic"><img src="https://res.cloudinary.com/ddeyhpd2/image/upload/v1796855592/habib-telecom/c55.webp" alt=""></span><span class="menu-lb">Reviews</span></button>
+  </aside>
   <div class="sheet">
-    <h2>Admin Panel</h2>
-    <p class="sub">Manage products, offers, orders and shop settings. Changes save in this browser and the storefront updates at once. Design is locked for safety.</p>
+    <div class="adm-top">
+      <button class="adm-hamb" id="admHamb" type="button" onclick="toggleAdmMenu()" aria-label="Admin menu" aria-expanded="false"><span class="hb-line"></span><span class="hb-line"></span><span class="hb-line"></span></button>
+      <span class="logo-ring"><img src="https://res.cloudinary.com/ddeyhpd2/image/upload/v1796855631/habib-telecom/logo.jpg" alt="Habib Telecom logo"></span>
+      <div><small>Habib Telecom</small><h2>Admin Panel</h2></div>
+      <button class="adm-x" type="button" onclick="closePanel()" aria-label="Close admin">&times;</button>
+    </div>
+    <p class="sub">Every sector is separate — tap the three lines for the menu. All reports are inside Admin. Design is locked for safety.</p>
     <div class="adm-tabs">
       <button type="button" data-tab="products" class="on">Products</button>
       <button type="button" data-tab="categories">Categories</button>
@@ -1412,6 +1489,7 @@ html.dark .slide-txt p{color:#b8c7db}
       <button type="button" data-tab="complaints">Complaints</button>
       <button type="button" data-tab="exchange">Exchange</button>
       <button type="button" data-tab="reviews">Reviews</button>
+      <button type="button" data-tab="reports">Reports</button>
     </div>
     <div id="admBody"></div>
     <button class="ghost-btn" type="button" onclick="closePanel()">Close Panel</button>
@@ -1654,7 +1732,7 @@ let uiState = {lang:'en', theme:'light'};const BN = {
 'Your Cart (' :'আপনার কার্ট (','Proceed to Checkout':'চেকআউট করুন','Continue Shopping':'কেনাকাটা চালিয়ে যান','Your cart is empty. Add a phone to get started.':'আপনার কার্ট খালি। শুরু করতে একটি ফোন যোগ করুন।',
 'Delivery Method':'ডেলিভারির ধরন','Subtotal':'সাবটোটাল','Delivery':'ডেলিভারি','Total (products)':'মোট (পণ্য)','Total':'মোট','Remove':'সরান','Checkout':'চেকআউট',
 '1 Shipping':'1 ডেলিভারি','2 Payment':'2 পেমেন্ট','3 Done':'3 সম্পন্ন','How do you want your order?':'আপনি কীভাবে অর্ডার পেতে চান?','Pickup from Shop':'দোকান থেকে নিন',
-'Full Name':'পুরো নাম','Phone Number':'ফোন নম্বর','Delivery Address':'ডেলিভারির ঠিকানা','District':'জেলা','Upazila / Thana':'উপজেলা / থানা','Select your district':'আপনার জেলা বেছে নিন','Select your thana':'আপনার থানা বেছে নিন','Search district':'জেলা খুঁজুন','Search thana':'থানা খুঁজুন','Please select your district first':'আগে আপনার জেলা বেছে নিন','Loading checkout…':'চেকআউট লোড হচ্ছে…','Loading payment…':'পেমেন্ট লোড হচ্ছে…','Proud Sponsor':'গর্বিত স্পন্সর','Learn More':'আরও জানুন','Prediction':'প্রেডিকশন','Tap to vote':'ভোট দিতে ট্যাপ করুন','votes':'ভোট','total votes':'মোট ভোট','Voting closed':'ভোট বন্ধ','LIVE':'লাইভ','Voting starts in':'ভোট শুরু হতে বাকি','Voting ends in':'ভোট শেষ হতে বাকি','Not live yet':'এখনো লাইভ হয়নি','Voting open':'ভোট চলছে','You voted for':'আপনি ভোট দিয়েছেন','You already voted':'আপনি ইতিমধ্যে ভোট দিয়েছেন','Please enter your name and phone to vote':'ভোট দিতে নাম ও ফোন নম্বর দিন','Vote counted — thank you!':'ভোট গণনা হয়েছে — ধন্যবাদ!','Voting as':'ভোট দিচ্ছেন','Your name':'আপনার নাম','Write your review':'আপনার মতামত লিখুন','Gallery photo':'গ্যালারির ছবি','Take photo':'ছবি তুলুন','Post Review':'মতামত দিন','Remove photo':'ছবি সরান','Please write your review':'আপনার মতামত লিখুন','Review posted — thank you!':'মতামত প্রকাশ হয়েছে — ধন্যবাদ!','Track Order':'অর্ডার ট্র্যাক করুন','Fullscreen':'ফুলস্ক্রিন','Order Placed':'অর্ডার দেওয়া হয়েছে','Confirmed':'নিশ্চিত হয়েছে','Packed':'প্যাক করা হয়েছে','Shipped':'পাঠানো হয়েছে','Delivered':'ডেলিভারি হয়েছে','Ready for Pickup':'নেওয়ার জন্য প্রস্তুত','Collected':'সংগ্রহ করা হয়েছে','Current status':'বর্তমান অবস্থা','Done':'সম্পন্ন','Pending':'বাকি আছে','Order not found — check ID and phone':'অর্ডার পাওয়া যায়নি — আইডি ও ফোন যাচাই করুন','No matches':'কিছু পাওয়া যায়নি',
+'Full Name':'পুরো নাম','Phone Number':'ফোন নম্বর','Delivery Address':'ডেলিভারির ঠিকানা','District':'জেলা','Upazila / Thana':'উপজেলা / থানা','Select your district':'আপনার জেলা বেছে নিন','Select your thana':'আপনার থানা বেছে নিন','Search district':'জেলা খুঁজুন','Search thana':'থানা খুঁজুন','Please select your district first':'আগে আপনার জেলা বেছে নিন','Loading checkout…':'চেকআউট লোড হচ্ছে…','Loading payment…':'পেমেন্ট লোড হচ্ছে…','Proud Sponsor':'গর্বিত স্পন্সর','Learn More':'আরও জানুন','Prediction':'প্রেডিকশন','Tap to vote':'ভোট দিতে ট্যাপ করুন','votes':'ভোট','total votes':'মোট ভোট','Voting closed':'ভোট বন্ধ','LIVE':'লাইভ','Voting starts in':'ভোট শুরু হতে বাকি','Voting ends in':'ভোট শেষ হতে বাকি','Not live yet':'এখনো লাইভ হয়নি','Voting open':'ভোট চলছে','You voted for':'আপনি ভোট দিয়েছেন','You already voted':'আপনি ইতিমধ্যে ভোট দিয়েছেন','Please enter your name and phone to vote':'ভোট দিতে নাম ও ফোন নম্বর দিন','Vote counted — thank you!':'ভোট গণনা হয়েছে — ধন্যবাদ!','Gift for the winner':'বিজয়ীর জন্য উপহার','Winner':'বিজয়ী','Congratulations':'অভিনন্দন','My Reports':'আমার রিপোর্ট','Your orders':'আপনার অর্ডার','Voting as':'ভোট দিচ্ছেন','Your name':'আপনার নাম','Write your review':'আপনার মতামত লিখুন','Gallery photo':'গ্যালারির ছবি','Take photo':'ছবি তুলুন','Post Review':'মতামত দিন','Remove photo':'ছবি সরান','Please write your review':'আপনার মতামত লিখুন','Review posted — thank you!':'মতামত প্রকাশ হয়েছে — ধন্যবাদ!','Track Order':'অর্ডার ট্র্যাক করুন','Fullscreen':'ফুলস্ক্রিন','Order Placed':'অর্ডার দেওয়া হয়েছে','Confirmed':'নিশ্চিত হয়েছে','Packed':'প্যাক করা হয়েছে','Shipped':'পাঠানো হয়েছে','Delivered':'ডেলিভারি হয়েছে','Ready for Pickup':'নেওয়ার জন্য প্রস্তুত','Collected':'সংগ্রহ করা হয়েছে','Current status':'বর্তমান অবস্থা','Done':'সম্পন্ন','Pending':'বাকি আছে','Order not found — check ID and phone':'অর্ডার পাওয়া যায়নি — আইডি ও ফোন যাচাই করুন','No matches':'কিছু পাওয়া যায়নি',
 'Continue to Payment':'পেমেন্টে যান','Back to Cart':'কার্টে ফিরুন','Back':'ফিরুন',
 'Mobile Banking Prepayment — Pay Full Amount':'মোবাইল ব্যাংকিং প্রিপেমেন্ট — পুরো টাকা দিন',
 'Place Order':'অর্ডার করুন','prepaid':'প্রিপেইড','on delivery':'ডেলিভারিতে','pay at shop':'দোকানে দেবেন','Pickup':'দোকান থেকে নিন','Deliver to ':'ডেলিভারি: ',
@@ -2578,6 +2656,7 @@ function placeOrder(){
     method: method,
     trxid: trx || '—',
     status: 0,
+    date: new Date().toISOString(),
     items: cart.map(it => { const p = products.find(x => x.id === it.id); return p ? it.qty + ' x ' + p.name : ''; }).join(', ')
   };
   const ords = getOrders();
@@ -2634,7 +2713,10 @@ window.__bnav = { go: bnavGo };
 function openLogin(){ if (currentView === 'adminlogin') return; showView('adminlogin', null, true); }
 function closeLogin(){ goBack(); }
 function openPanel(){ renderAdmin(); document.getElementById('adminPanel').classList.add('open'); }
-function closePanel(){ document.getElementById('adminPanel').classList.remove('open'); if (currentView === 'adminlogin') goBack(); }
+function closePanel(){ document.body.classList.remove('adm-menu-open'); document.getElementById('adminPanel').classList.remove('open'); if (currentView === 'adminlogin') goBack(); }
+function toggleAdmMenu(){ document.body.classList.toggle('adm-menu-open'); const b=document.getElementById('admHamb'); if(b)b.setAttribute('aria-expanded',document.body.classList.contains('adm-menu-open')); }
+function closeAdmMenu(){ document.body.classList.remove('adm-menu-open'); }
+function admGo(tab){ admTab=tab; closeAdmMenu(); renderAdmin(); const sh=document.querySelector('#adminPanel .sheet'); if(sh)sh.scrollTop=0; }
 document.getElementById('loginForm').addEventListener('submit', async e => {
   e.preventDefault();
   const em = document.getElementById('admEmail').value.trim();
@@ -2646,6 +2728,13 @@ document.getElementById('loginForm').addEventListener('submit', async e => {
   } else {
     document.getElementById('loginErr').classList.add('show');
   }
+});
+document.getElementById('admCreateBtn').addEventListener('click', async () => {
+  const em = document.getElementById('admEmail').value.trim();
+  const pw = document.getElementById('admPass').value;
+  let _ok=false; try{ _ok = await admCreateAttempt(em,pw); }catch(err){ _ok=false; }
+  if (_ok){ document.getElementById('loginErr').classList.remove('show'); openPanel(); }
+  else { const e=document.getElementById('loginErr'); e.textContent='Cannot create: use an approved admin email and a password of 6+ characters. If the account already exists, Log In.'; e.classList.add('show'); }
 });
 let admTab = 'products';
 function renderAdmin(){
@@ -2703,7 +2792,7 @@ window.__admin = { openLogin, openPanel };
 /* ---------- sponsor banner + prediction voting (localStorage; Firebase later) ---------- */
 const LS_SPONSOR='habib_sponsor_v1', LS_PRED='habib_prediction_v1', LS_VOTES='habib_votes_v1', LS_MYVOTE='habib_myvote_v1';
 const DEF_SPONSOR={enabled:true,title:'Dhaka Premier Cricket League',sub:'Habib Telecom proudly supports local cricket',date:'Season 2026',link:'#',img:''};
-const DEF_PRED={enabled:true,closed:false,question:'Who will win the big match?',opt1:'Bangladesh',opt2:'India',deadline:'Voting closes before the match starts',startAt:'',endAt:''};
+const DEF_PRED={enabled:true,closed:false,question:'Who will win the big match?',opt1:'Bangladesh',opt2:'India',deadline:'Voting closes before the match starts',startAt:'',endAt:'',gift:'',correct:'',winner:null};
 let sponsor=load(LS_SPONSOR,DEF_SPONSOR), pred=load(LS_PRED,DEF_PRED);
 function esc(x){return String(x||'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/"/g,'&quot;');}
 function renderSponsor(){
@@ -2747,10 +2836,13 @@ function renderPrediction(){
    ((mine||closed)?'':'<div class="pred-form">'+(cust&&cust.name?'<p class="sub">'+tr('Voting as')+' <b>'+esc(cust.name)+'</b></p>':'<input id="voteName" type="text" placeholder="'+tr('Your name')+'"><input id="votePhone" type="tel" placeholder="01XXXXXXXXX">')+'</div>')+
    '<div class="pred-count'+(state==='live'?'':' off')+'" id="predCount">'+predCountText()+'</div>'+
    '<div class="pred-meta"><span>'+total+' '+tr('total votes')+'</span><span>'+esc(pred.deadline)+'</span></div>'+
+   (pred.gift?'<div class="pred-gift"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3" y="8" width="18" height="4" rx="1"/><path d="M5 12v9h14v-9M12 8v13M12 8s-4 0-4-2.5S12 3 12 8zm0 0s4 0 4-2.5S12 3 12 8z"/></svg>'+tr('Gift for the winner')+': '+esc(pred.gift)+'</div>':'')+
+   (pred.winner?'<div class="pred-winner"><small>'+tr('Congratulations')+' • '+tr('Winner')+'</small><b>'+esc(pred.winner.name)+'</b><span>'+esc(maskPhone(pred.winner.phone))+(pred.winner.gift?' • '+esc(pred.winner.gift):'')+'</span></div>':'')+
    (mine?'<p class="sub" style="margin-top:5px;font-size:12px">'+tr('You voted for')+' <b>'+esc(mine.choice)+'</b></p>':'')+'</div>';
   const t=el.querySelector('.pred-txt'); t._observed=false; initReveal();
   if(__predTimer) clearInterval(__predTimer); __predTimer=setInterval(predTick,1000);
 }
+function maskPhone(ph){ ph=String(ph||''); return ph.length>6?ph.slice(0,3)+'***'+ph.slice(-3):ph; }
 function votePred(choice){
   if(predState()!=='live'){ showToast(predState()==='upcoming'?tr('Not live yet'):tr('Voting closed')); return; }
   if(load(LS_MYVOTE,null)){ showToast(tr('You already voted')); return; }
@@ -2785,30 +2877,57 @@ function renderAdmSponsor(body){
     document.getElementById('admSaved').classList.add('show');
   });
 }
+function predEligible(){ return getVotes().filter(v=>pred.correct&&v.choice===pred.correct); }
 function renderAdmPred(body){
   const votes=getVotes(), total=votes.length;
   const c1=votes.filter(v=>v.choice===pred.opt1).length;
-  body.innerHTML=admSwitch('prOn',pred.enabled,'Prediction sector')+admSwitch('prClosed',pred.closed,'Voting closed')+
+  const elig=predEligible(), state=predState();
+  const canDraw=state==='closed'&&!!pred.correct&&elig.length>0;
+  body.innerHTML='<div class="adm-sector"><h3>Prediction sector</h3><p class="sub">Question, options, LIVE time and gift — all separate here.</p>'+
+   admSwitch('prOn',pred.enabled,'Prediction sector')+admSwitch('prClosed',pred.closed,'Voting closed')+
    admField('prQ','Question / match',pred.question)+admField('prO1','Option 1',pred.opt1)+
    admField('prO2','Option 2',pred.opt2)+admField('prDl','Deadline text',pred.deadline)+
+   admField('prGift','Gift / prize for the winner',pred.gift||'')+
    '<div class="adm-field"><label>Start date &amp; time (LIVE from)</label><input id="prStart" type="datetime-local" value="'+esc(pred.startAt||'')+'"></div>'+
    '<div class="adm-field"><label>End date &amp; time (voting closes)</label><input id="prEnd" type="datetime-local" value="'+esc(pred.endAt||'')+'"></div>'+
-   '<button class="mini-btn" type="button" id="prSave">Save prediction</button> <button class="mini-btn" type="button" id="prExport">Export voters CSV</button>'+
-   '<p class="sub" style="margin-top:12px"><b>'+total+' votes</b> • '+esc(pred.opt1)+': '+c1+' ('+(total?Math.round(c1/total*100):0)+'%) • '+esc(pred.opt2)+': '+(total-c1)+' ('+(total?100-Math.round(c1/total*100):0)+'%)</p>'+
-   (votes.length?votes.map(v=>'<div class="arow"><div class="ai"><b>'+esc(v.name)+' • '+esc(v.choice)+'</b><small>'+esc(v.phone)+' • '+esc((v.time||'').slice(0,16).replace('T',' '))+'</small></div></div>').join(''):'<p class="sub">No votes yet.</p>')+
-   '<div class="saved" id="admSaved">Saved.</div>';
+   '<div class="adm-field"><label>Correct answer (after the match)</label><div class="adm-chips" id="prCorrect" data-val="'+esc(pred.correct||'')+'">'+
+   '<button type="button" class="'+(!pred.correct?'on':'')+'" data-v="">Not decided</button>'+
+   '<button type="button" class="'+(pred.correct===pred.opt1?'on':'')+'" data-v="'+esc(pred.opt1)+'">'+esc(pred.opt1)+'</button>'+
+   '<button type="button" class="'+(pred.correct===pred.opt2?'on':'')+'" data-v="'+esc(pred.opt2)+'">'+esc(pred.opt2)+'</button></div></div>'+
+   '<div class="adm-actions"><button class="mini-btn" type="button" id="prSave">Save prediction</button><button class="mini-btn" type="button" id="prExport">Export voters CSV</button></div>'+
+   '<div class="saved" id="admSaved">Saved.</div></div>'+
+   '<div class="adm-sector lottery-card"><h3>Gift lottery draw</h3><p class="sub">Close voting, set the correct answer, then draw one winner randomly from the correct voters.</p>'+
+   '<div class="adm-stats"><div class="adm-stat"><small>Correct voters</small><b>'+elig.length+'</b><span>'+(pred.correct?'voted '+esc(pred.correct):'set correct answer first')+'</span></div>'+
+   '<div class="adm-stat"><small>Gift</small><b style="font-size:15px">'+esc(pred.gift||'Not set')+'</b><span>'+(state==='closed'?'Voting closed':'Voting still open')+'</span></div></div>'+
+   (pred.winner?'<div class="pred-winner"><small>Congratulations • Winner</small><b>'+esc(pred.winner.name)+'</b><span>'+esc(pred.winner.phone)+(pred.winner.gift?' • '+esc(pred.winner.gift):'')+'<br>Drawn '+esc((pred.winner.drawnAt||'').slice(0,16).replace('T',' '))+'</span></div>':'<p class="sub">No winner drawn yet.</p>')+
+   '<div class="adm-actions" style="justify-content:center"><button class="mini-btn" type="button" id="prDraw" '+(canDraw?'':'disabled style="opacity:.45"')+'>'+(pred.winner?'Draw again (lottery)':'Draw winner (lottery)')+'</button>'+
+   (pred.winner?'<button class="mini-btn danger" type="button" id="prClearWinner">Clear winner</button>':'')+'</div>'+
+   (canDraw?'':'<p class="sub" style="margin-top:8px">Draw unlocks when voting is closed, correct answer is set and at least one correct voter exists.</p>')+'</div>'+
+   '<div class="adm-sector"><h3>Voters report</h3><p class="sub"><b>'+total+' votes</b> • '+esc(pred.opt1)+': '+c1+' ('+(total?Math.round(c1/total*100):0)+'%) • '+esc(pred.opt2)+': '+(total-c1)+' ('+(total?100-Math.round(c1/total*100):0)+'%)</p>'+
+   (votes.length?votes.map(v=>'<div class="arow"><div class="ai"><b>'+esc(v.name)+' • '+esc(v.choice)+'</b><small>'+esc(v.phone)+' • '+esc((v.time||'').slice(0,16).replace('T',' '))+'</small></div></div>').join(''):'<p class="sub">No votes yet.</p>')+'</div>';
+  bindChips(body);
   document.getElementById('prOn').addEventListener('click',()=>{pred.enabled=!pred.enabled;save(LS_PRED,pred);renderPrediction();renderAdmin();});
   document.getElementById('prClosed').addEventListener('click',()=>{pred.closed=!pred.closed;save(LS_PRED,pred);renderPrediction();renderAdmin();});
   document.getElementById('prSave').addEventListener('click',()=>{
     pred.question=document.getElementById('prQ').value; pred.opt1=document.getElementById('prO1').value;
     pred.opt2=document.getElementById('prO2').value; pred.deadline=document.getElementById('prDl').value;
+    pred.gift=document.getElementById('prGift').value.trim();
     pred.startAt=document.getElementById('prStart').value; pred.endAt=document.getElementById('prEnd').value;
-    save(LS_PRED,pred); renderPrediction(); document.getElementById('admSaved').classList.add('show');
+    pred.correct=document.getElementById('prCorrect').dataset.val||'';
+    save(LS_PRED,pred); renderPrediction(); renderAdmin(); showToast('Prediction saved');
   });
-  document.getElementById('prExport').addEventListener('click',()=>{
-    const csv='name,phone,choice,time\n'+votes.map(v=>[v.name,v.phone,v.choice,v.time].join(',')).join('\n');
-    const a=document.createElement('a'); a.href=URL.createObjectURL(new Blob([csv],{type:'text/csv'})); a.download='prediction-voters.csv'; a.click();
+  document.getElementById('prExport').addEventListener('click',()=>downloadCSV('prediction-voters.csv',[['name','phone','choice','time']].concat(votes.map(v=>[v.name,v.phone,v.choice,v.time]))));
+  const drawBtn=document.getElementById('prDraw');
+  if(drawBtn&&canDraw)drawBtn.addEventListener('click',()=>{
+    if(pred.winner&&!drawBtn.dataset.confirm){drawBtn.dataset.confirm='1';drawBtn.textContent='Sure? Draw again';return;}
+    const pool=predEligible(); if(!pool.length){showToast('No correct voters yet');return;}
+    let idx=0; try{const a=new Uint32Array(1);crypto.getRandomValues(a);idx=a[0]%pool.length;}catch(e){idx=Math.floor(Math.random()*pool.length);}
+    const w=pool[idx];
+    pred.winner={name:w.name,phone:w.phone,choice:w.choice,gift:pred.gift||'',drawnAt:new Date().toISOString()};
+    save(LS_PRED,pred); renderPrediction(); renderAdmin(); showToast('Winner: '+w.name);
   });
+  const cw=document.getElementById('prClearWinner');
+  if(cw)cw.addEventListener('click',()=>{pred.winner=null;save(LS_PRED,pred);renderPrediction();renderAdmin();});
 }
 
 
@@ -3002,6 +3121,7 @@ function renderCust(){
     }
     body.innerHTML = '<div class="saved-profile-card"><div><b>' + c.name + '</b><br><small>' + c.phone + '</small></div><button class="btn-edit-profile" type="button" onclick="custEdit=true;renderCust()">Edit</button></div>' +
       (ords.length ? '<h4 style="margin:12px 0 6px">Your orders</h4>' + ords.map(o => '<div class="arow"><div class="ai"><b>' + o.id + ' \u2022 ' + (o.total || '') + '</b><small>' + displayPaymentMethod(o) + ' \u2022 ' + (o.delivery || '') + ' \u2022 TrxID: ' + (o.trxid || '\u2014') + '</small></div><button type="button" class="mini-btn" data-track-id="' + o.id + '" data-track-phone="' + o.phone + '" onclick="openTrack(this.dataset.trackId,this.dataset.trackPhone)">Track</button></div>').join('') : '<p class="sub">No orders yet on this account.</p>') +
+      custReportsHtml(c,ords) +
       '<button class="ghost-btn" type="button" onclick="custLogout()">Log Out</button>';
     return;
   }
@@ -3097,8 +3217,12 @@ window.__cust = { openCust, closeCust, custTab, custSubmit, custLogout, getCust,
 
 /* ===== ADMIN EXPANSION: shop content editable, design locked ===== */
 const LS_SETTINGS='habib_'+SAMPLE_ID+'_settings_v1', LS_CATS='habib_'+SAMPLE_ID+'_cats_v1', LS_BANNERS='habib_'+SAMPLE_ID+'_banners_v1', LS_SERVICES='habib_'+SAMPLE_ID+'_services_v1', LS_COMPLAINTS='habib_'+SAMPLE_ID+'_complaints_v1';
-const DEF_SETTINGS={hotline:'01XXX-XXXXXX',email:'habibtelecom@example.com',address:'House 12, Road 5, Dhanmondi, Dhaka 1205',hours:'Open every day 10 AM – 10 PM',whatsapp:'8801XXXXXXXXX',facebook:'',bkash:'01XXX-XXXXXX',nagad:'01XXX-XXXXXX',rocket:'01XXX-XXXXXX',delDhaka:60,delOutside:120,freeOver:20000};
+const DEF_SETTINGS={hotline:'01XXX-XXXXXX',email:'habibtelecom@example.com',address:'House 12, Road 5, Dhanmondi, Dhaka 1205',hours:'Open every day 10 AM – 10 PM',whatsapp:'8801XXXXXXXXX',facebook:'',bkash:'01XXX-XXXXXX',nagad:'01XXX-XXXXXX',rocket:'01XXX-XXXXXX',delDhaka:60,delOutside:120,freeOver:20000,adminEmails:['cocashikking09876@gmail.com','admin@habibtelecom.com']};
 let shopSettings=Object.assign({},DEF_SETTINGS,load(LS_SETTINGS,{}));
+const BOOT_ADMIN_EMAILS=['cocashikking09876@gmail.com','admin@habibtelecom.com'];
+function normAdminEmails(list){const out=[];(Array.isArray(list)?list:[]).forEach(e=>{e=String(e||'').trim().toLowerCase();if(/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(e)&&out.indexOf(e)<0)out.push(e);});return out.length?out:BOOT_ADMIN_EMAILS.slice();}
+function getAdminEmails(){return normAdminEmails(shopSettings.adminEmails);}
+function setAdminEmails(list){shopSettings.adminEmails=normAdminEmails(list);save(LS_SETTINGS,shopSettings);return shopSettings.adminEmails;}
 const DEF_CATS=[
  {id:'c1',name:'All Phones',img:'https://res.cloudinary.com/ddeyhpd2/image/upload/v1796855589/habib-telecom/a55.png',filter:'all',active:true},
  {id:'c2',name:'New Phones',img:'https://res.cloudinary.com/ddeyhpd2/image/upload/v1796855587/habib-telecom/a15.png',filter:'new',active:true},
@@ -3271,13 +3395,29 @@ function renderAdmShop(body){
    '<div class="adm-card"><h3>Payment numbers (Send Money)</h3>'+admField('stBkash','bKash number',s.bkash)+admField('stNagad','Nagad number',s.nagad)+admField('stRocket','Rocket number',s.rocket)+'</div>'+
    '<div class="adm-card"><h3>Delivery charges</h3><div class="adm-grid2">'+admField('stDelDhaka','Inside Dhaka (৳)',s.delDhaka)+admField('stDelOutside','Outside Dhaka (৳)',s.delOutside)+'</div>'+admField('stFreeOver','FREE delivery over (৳)',s.freeOver)+'</div>'+
    '<button class="big-btn" type="button" id="stSave">Save shop settings</button><div class="saved" id="admSaved">Saved — shop updated everywhere.</div>'+
-   '<div class="adm-card"><h3>Firebase connected</h3><p class="sub">Project habib-telecom-b704c is built into the site. Admin login: Firebase Auth (admin@habibtelecom.com or cocashikking09876@gmail.com). Optional override config for this browser only:</p>'+admArea('stFbConfig','Firebase config JSON',localStorage.getItem(LS_FB_CONFIG)||'')+'<button class="mini-btn" type="button" id="stFbSave">Save Firebase config</button></div>'+
+   '<div class="adm-card"><h3>Admin login emails</h3><p class="sub">Only these emails can open admin. Handover: add the client email here, the client creates the admin account with their own password on the Admin Login page, then remove the old email. The last admin email cannot be removed.</p>'+
+   getAdminEmails().map(e=>'<div class="arow"><div class="ai"><b>'+esc(e)+'</b></div><button class="mini-btn danger" type="button" data-adm-email-del="'+esc(e)+'">Remove</button></div>').join('')+
+   admField('stNewAdminEmail','New admin email (Gmail)','')+'<button class="mini-btn" type="button" id="stAddAdminEmail">Add admin email</button><div class="saved" id="admEmailSaved">Saved — admin emails updated.</div></div>'+
+   '<div class="adm-card"><h3>Firebase connected</h3><p class="sub">Project habib-telecom-b704c is built into the site. Admin login: Firebase Auth, only the Admin login emails above. Optional override config for this browser only:</p>'+admArea('stFbConfig','Firebase config JSON',localStorage.getItem(LS_FB_CONFIG)||'')+'<button class="mini-btn" type="button" id="stFbSave">Save Firebase config</button></div>'+
    '<p class="sub adm-lock">Locked for safety: design, layout, colours, animations, header and bottom bar cannot be changed from admin, so the site cannot break.</p>';
   document.getElementById('stSave').addEventListener('click',()=>{
     const g=id=>document.getElementById(id).value.trim();
-    shopSettings={hotline:g('stHotline'),email:g('stEmail'),address:g('stAddress'),hours:g('stHours'),whatsapp:g('stWhatsapp'),facebook:g('stFacebook'),bkash:g('stBkash'),nagad:g('stNagad'),rocket:g('stRocket'),delDhaka:Math.max(0,parseInt(g('stDelDhaka'),10)||0),delOutside:Math.max(0,parseInt(g('stDelOutside'),10)||0),freeOver:Math.max(0,parseInt(g('stFreeOver'),10)||0)};
+    shopSettings=Object.assign({},shopSettings,{adminEmails:getAdminEmails(),hotline:g('stHotline'),email:g('stEmail'),address:g('stAddress'),hours:g('stHours'),whatsapp:g('stWhatsapp'),facebook:g('stFacebook'),bkash:g('stBkash'),nagad:g('stNagad'),rocket:g('stRocket'),delDhaka:Math.max(0,parseInt(g('stDelDhaka'),10)||0),delOutside:Math.max(0,parseInt(g('stDelOutside'),10)||0),freeOver:Math.max(0,parseInt(g('stFreeOver'),10)||0)});
     save(LS_SETTINGS,shopSettings); applyShop(); admSaved(body);
   });
+  document.getElementById('stAddAdminEmail').addEventListener('click',()=>{
+    const em=document.getElementById('stNewAdminEmail').value.trim().toLowerCase();
+    if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(em)){showToast('Enter a valid admin email');return;}
+    const list=getAdminEmails();
+    if(list.indexOf(em)>=0){showToast('This email is already an admin');return;}
+    list.push(em); setAdminEmails(list); renderAdmin(); showToast('Admin email added');
+  });
+  body.querySelectorAll('[data-adm-email-del]').forEach(b=>b.addEventListener('click',()=>{
+    const list=getAdminEmails();
+    if(list.length<=1){showToast('Cannot remove the last admin email');return;}
+    if(!b.dataset.confirm){b.dataset.confirm='1';b.textContent='Sure?';return;}
+    setAdminEmails(list.filter(e=>e!==b.dataset.admEmailDel)); renderAdmin(); showToast('Admin email removed');
+  }));
   document.getElementById('stFbSave').addEventListener('click',()=>{
     const raw=document.getElementById('stFbConfig').value.trim();
     if(!raw){localStorage.removeItem(LS_FB_CONFIG);showToast('Firebase config cleared');return;}
@@ -3322,8 +3462,77 @@ function renderAdmExchange(body){
   body.querySelectorAll('[data-ex-status]').forEach(b=>b.addEventListener('click',()=>{const e=list[+b.dataset.exStatus];e.status=flow[(flow.indexOf(e.status||'New')+1)%3];save(LS_EXCH,list);renderAdmin();}));
   body.querySelectorAll('[data-ex-del]').forEach(b=>b.addEventListener('click',()=>{list.splice(+b.dataset.exDel,1);save(LS_EXCH,list);renderAdmin();}));
 }
+
+/* ===== Reports (admin) + customer history helpers ===== */
+function csvCell(x){ x=String(x==null?'':x); return '"'+x.replace(/"/g,'""')+'"'; }
+function downloadCSV(name,rows){
+  const csv=rows.map(r=>r.map(csvCell).join(',')).join('\n');
+  const a=document.createElement('a'); a.href=URL.createObjectURL(new Blob(['\ufeff'+csv],{type:'text/csv;charset=utf-8'})); a.download=name; a.click();
+  setTimeout(()=>URL.revokeObjectURL(a.href),2000);
+}
+function moneyNum(x){ return parseInt(String(x||'').replace(/[^0-9]/g,''),10)||0; }
+function reportData(){
+  const ords=getOrders(), votes=getVotes(), complaints=load(LS_COMPLAINTS,[]), exch=load(LS_EXCH,[]), reviews=getReviews(), accs=getAccounts();
+  const sales=ords.reduce((t,o)=>t+moneyNum(o.total),0);
+  const today=new Date().toISOString().slice(0,10);
+  const todayOrds=ords.filter(o=>(o.date||'').slice(0,10)===today);
+  const custPhones={}; Object.values(accs).forEach(a=>custPhones[a.phone]=1); ords.forEach(o=>{if(o.phone)custPhones[o.phone]=1;});
+  return {ords,votes,complaints,exch,reviews,sales,todayOrds,todaySales:todayOrds.reduce((t,o)=>t+moneyNum(o.total),0),customers:Object.keys(custPhones).length};
+}
+function admStat(label,val,sub){return '<div class="adm-stat"><small>'+label+'</small><b>'+val+'</b><span>'+sub+'</span></div>';}
+function renderAdmReports(body){
+  const d=reportData();
+  const byStatus=TRACK_STEPS.map((st,i)=>d.ords.filter(o=>(o.status||0)===i).length);
+  const mb=d.ords.filter(o=>/Prepayment/.test(o.method||'')).length, cod=d.ords.length-mb;
+  const avg=d.reviews.length?(d.reviews.reduce((t,r)=>t+(+r.rating||0),0)/d.reviews.length).toFixed(1):'—';
+  body.innerHTML=
+   '<div class="adm-sector"><h3>Sales report</h3><p class="sub">All shop reports live inside Admin. Download or print anytime.</p><div class="adm-stats">'+
+   admStat('Total sales',fmt(d.sales),d.ords.length+' orders')+admStat('Today',fmt(d.todaySales),d.todayOrds.length+' orders today')+
+   admStat('Mobile banking',mb,'prepaid orders')+admStat('Cash on Delivery',cod,'COD orders')+'</div>'+
+   '<p class="sub">'+TRACK_STEPS.map((st,i)=>st+': <b>'+byStatus[i]+'</b>').join(' • ')+'</p>'+
+   '<div class="adm-actions"><button class="mini-btn" type="button" id="rpOrdersCsv">Orders CSV</button><button class="mini-btn" type="button" id="rpPrint">Print report</button></div></div>'+
+   '<div class="adm-sector"><h3>Prediction &amp; gift lottery</h3><div class="adm-stats">'+
+   admStat('Total votes',d.votes.length,esc(pred.opt1)+' vs '+esc(pred.opt2))+
+   admStat('Correct voters',predEligible().length,pred.correct?'voted '+esc(pred.correct):'correct answer not set')+'</div>'+
+   (pred.winner?'<div class="pred-winner"><small>Winner • '+esc(pred.winner.gift||'Gift')+'</small><b>'+esc(pred.winner.name)+'</b><span>'+esc(pred.winner.phone)+'</span></div>':'<p class="sub">No winner drawn yet — open Prediction to draw.</p>')+
+   '<div class="adm-actions"><button class="mini-btn" type="button" id="rpVotesCsv">Voters CSV</button><button class="mini-btn" type="button" id="rpGoPred">Open Prediction</button></div></div>'+
+   '<div class="adm-sector"><h3>Customers, complaints, exchange, reviews</h3><div class="adm-stats">'+
+   admStat('Customers',d.customers,'accounts + guests')+admStat('Complaints',d.complaints.length,d.complaints.filter(c=>c.status==='New').length+' new')+
+   admStat('Exchange',d.exch.length,d.exch.filter(e=>(e.status||'New')==='New').length+' new')+admStat('Reviews',d.reviews.length,'average '+avg+' stars')+'</div>'+
+   '<div class="adm-actions"><button class="mini-btn" type="button" id="rpCustCsv">Customers CSV</button><button class="mini-btn" type="button" id="rpCompCsv">Complaints CSV</button><button class="mini-btn" type="button" id="rpExCsv">Exchange CSV</button><button class="mini-btn" type="button" id="rpRevCsv">Reviews CSV</button></div></div>';
+  const on=(id,fn)=>{const e=document.getElementById(id);if(e)e.addEventListener('click',fn);};
+  on('rpPrint',()=>window.print());
+  on('rpGoPred',()=>admGo('prediction'));
+  on('rpOrdersCsv',()=>downloadCSV('habib-orders-report.csv',[['order','date','name','phone','items','total','payment','delivery','address','trxid','status']].concat(d.ords.map(o=>[o.id,o.date||'',o.name,o.phone,o.items,o.total,o.method,o.delivery,o.address,o.trxid,(o.delivery==='Pickup from Shop'?TRACK_STEPS_PICKUP:TRACK_STEPS)[o.status||0]]))));
+  on('rpVotesCsv',()=>downloadCSV('prediction-voters.csv',[['name','phone','choice','time']].concat(d.votes.map(v=>[v.name,v.phone,v.choice,v.time]))));
+  on('rpCustCsv',()=>{const accs=getAccounts();downloadCSV('habib-customers.csv',[['name','phone','type']].concat(Object.values(accs).map(a=>[a.name,a.phone,'Account'])));});
+  on('rpCompCsv',()=>downloadCSV('habib-complaints.csv',[['name','phone','complaint','status','date']].concat(d.complaints.map(c=>[c.name,c.phone,c.msg,c.status,c.date]))));
+  on('rpExCsv',()=>downloadCSV('habib-exchange.csv',[['model','condition','name','phone','wants','status','date']].concat(d.exch.map(e=>[e.model,e.cond,e.name,e.phone,e.want,e.status||'New',e.date||'']))));
+  on('rpRevCsv',()=>downloadCSV('habib-reviews.csv',[['product','name','rating','review']].concat(d.reviews.map(r=>[r.pid,r.name,r.rating,r.text]))));
+}
+function custReportsHtml(c,ords){
+  const complaints=load('habib_'+SAMPLE_ID+'_complaints_v1',[]).filter(x=>x.phone===c.phone);
+  const exch=load('habib_'+SAMPLE_ID+'_exchange_v1',[]).filter(x=>x.phone===c.phone);
+  const reviews=load('habib_reviews_v1',[]).filter(x=>x.name===c.name);
+  const mine=load('habib_myvote_v1',null);
+  const spent=ords.reduce((t,o)=>t+moneyNum(o.total),0);
+  return '<div class="adm-sector cust-report"><h3>'+tr('My Reports')+'</h3><div class="adm-stats">'+
+   admStat(tr('Your orders'),ords.length,fmt(spent)+' total')+admStat('Complaints',complaints.length,complaints.filter(x=>x.status==='New').length+' open')+
+   admStat('Exchange',exch.length,'enquiries')+admStat('Reviews',reviews.length,'posted by you')+'</div>'+
+   (mine?'<p class="sub">Prediction: '+tr('You voted for')+' <b>'+esc(mine.choice)+'</b>'+(pred&&pred.winner?' • '+tr('Winner')+': <b>'+esc(pred.winner.name)+'</b>':'')+'</p>':'')+
+   (complaints.length?complaints.map(x=>'<div class="arow"><div class="ai"><b>'+esc(x.status)+'</b><small>'+esc(x.msg)+' • '+esc(x.date)+'</small></div></div>').join(''):'')+
+   (exch.length?exch.map(x=>'<div class="arow"><div class="ai"><b>'+esc(x.model)+' • '+esc(x.status||'New')+'</b><small>'+esc(x.cond||'')+'</small></div></div>').join(''):'')+
+   '<div class="adm-actions"><button class="mini-btn" type="button" onclick="custReportCsv()">Download my report</button></div></div>';
+}
+function custReportCsv(){
+  const c=getCust(); if(!c)return;
+  const ords=getOrders().filter(o=>o.phone===c.phone);
+  downloadCSV('my-habib-report.csv',[['order','date','items','total','payment','delivery','trxid']].concat(ords.map(o=>[o.id,o.date||'',o.items,o.total,o.method,o.delivery,o.trxid])));
+}
+
 renderAdmin=function(){
   document.querySelectorAll('.adm-tabs button').forEach(b=>b.classList.toggle('on',b.dataset.tab===admTab));
+  document.querySelectorAll('[data-admtab]').forEach(b=>b.classList.toggle('on',b.dataset.admtab===admTab));
   const body=document.getElementById('admBody');
   if(admTab==='products')renderAdmProducts(body);
   else if(admTab==='categories')renderAdmCats(body);
@@ -3339,6 +3548,7 @@ renderAdmin=function(){
   else if(admTab==='complaints')renderAdmComplaints(body);
   else if(admTab==='exchange')renderAdmExchange(body);
   else if(admTab==='reviews')renderAdmReviews(body);
+  else if(admTab==='reports')renderAdmReports(body);
   else renderAdmProducts(body);
 };
 
@@ -3350,8 +3560,8 @@ renderAdmin=function(){
    complaints, exchange, reviews, votes. */
 const LS_FB_CONFIG='habib_firebase_config_v1';
 const HABIB_FIREBASE_CONFIG={apiKey:'AIzaSyDPBNTXNERd_7YAPX-8pGTR3wwHcBMtXzU',authDomain:'habib-telecom-b704c.firebaseapp.com',databaseURL:'https://habib-telecom-b704c-default-rtdb.asia-southeast1.firebasedatabase.app',projectId:'habib-telecom-b704c',storageBucket:'habib-telecom-b704c.firebasestorage.app',messagingSenderId:'996119561862',appId:'1:996119561862:web:3434b6a677ac252f523307'};
-const ADMIN_EMAILS=['admin@habibtelecom.com','cocashikking09876@gmail.com'];
-function isAdminEmail(em){return ADMIN_EMAILS.indexOf(String(em||'').trim().toLowerCase())>=0;}
+function isAdminEmail(em){return getAdminEmails().indexOf(String(em||'').trim().toLowerCase())>=0;}
+async function fbRefreshAdminEmails(){if(!fbDb)return getAdminEmails();try{const snap=await fbDb.ref('habib/settings/adminEmails').once('value');const v=snap.val();if(v){shopSettings.adminEmails=normAdminEmails(Array.isArray(v)?v:Object.values(v));_saveLocal(LS_SETTINGS,shopSettings);}}catch(e){}return getAdminEmails();}
 function fbConfig(){ try{return HABIB_FIREBASE_CONFIG||JSON.parse(localStorage.getItem(LS_FB_CONFIG)||'null');}catch(e){return null;} }
 function fbValid(c){ return !!(c&&c.apiKey&&c.authDomain&&c.databaseURL&&c.projectId); }
 let fbApp=null, fbDb=null, fbAuth=null, fbReady=false;
@@ -3400,7 +3610,7 @@ async function fbPull(){
   if(Array.isArray(d.categories)){shopCats=d.categories;put(LS_CATS,shopCats);}
   if(Array.isArray(d.banners)){shopBanners=d.banners;put(LS_BANNERS,shopBanners);}
   if(Array.isArray(d.services)){shopServices=d.services;put(LS_SERVICES,shopServices);}
-  if(d.settings){shopSettings=Object.assign({},DEF_SETTINGS,d.settings);put(LS_SETTINGS,shopSettings);}
+  if(d.settings){shopSettings=Object.assign({},DEF_SETTINGS,d.settings);shopSettings.adminEmails=normAdminEmails(Array.isArray(d.settings.adminEmails)?d.settings.adminEmails:Object.values(d.settings.adminEmails||{}));put(LS_SETTINGS,shopSettings);}
   if(d.sponsor){sponsor=d.sponsor;put(LS_SPONSOR,sponsor);}
   if(d.prediction){pred=d.prediction;put(LS_PRED,pred);}
   if(d.videoAd){videoAd=d.videoAd;put(LS_VIDEOAD,videoAd);}
@@ -3410,13 +3620,22 @@ async function fbPull(){
 }
 /* Admin login: Firebase Auth, allowlisted emails only (incl. Mohammed). No demo fallback while Firebase configured. */
 async function admLoginAttempt(em,pw){em=String(em||'').trim().toLowerCase();
- if(fbValid(fbConfig())){if(!isAdminEmail(em))return false;if(!fbReady)await fbInit();if(!fbAuth)return false;
+ if(fbValid(fbConfig())){if(!fbReady)await fbInit();await fbRefreshAdminEmails();if(!isAdminEmail(em))return false;if(!fbAuth)return false;
   const cred=await fbAuth.signInWithEmailAndPassword(em,pw);
   const signed=String((cred&&cred.user&&cred.user.email)||'').toLowerCase();
   if(!isAdminEmail(signed)){try{await fbAuth.signOut();}catch(e){}return false;}
   try{sessionStorage.setItem('habib_admin_email',signed);}catch(e){}
   try{await fbPull();}catch(e){}return true;}
  return em===ADMIN.email&&pw===ADMIN.password;}
+async function admCreateAttempt(em,pw){em=String(em||'').trim().toLowerCase();
+ if(!fbValid(fbConfig()))return false;
+ if(!fbReady)await fbInit();await fbRefreshAdminEmails();
+ if(!isAdminEmail(em)||!fbAuth)return false;
+ const cred=await fbAuth.createUserWithEmailAndPassword(em,pw);
+ const signed=String((cred&&cred.user&&cred.user.email)||'').toLowerCase();
+ if(!isAdminEmail(signed)){try{await fbAuth.signOut();}catch(e){}return false;}
+ try{sessionStorage.setItem('habib_admin_email',signed);}catch(e){}
+ try{await fbPull();}catch(e){}return true;}
 /* Customer login: Firebase Auth (phone mapped to an internal email) when configured */
 function custEmail(phone){ return String(phone).replace(/[^0-9]/g,'')+'@customers.habibtelecom.app'; }
 const _custSubmitLocal=custSubmit;
@@ -3446,7 +3665,7 @@ custSubmit=async function(){
 };
 const _custLogoutLocal=custLogout;
 custLogout=function(){if(fbAuth&&fbAuth.currentUser&&!isAdminEmail(fbAuth.currentUser.email))fbAuth.signOut().catch(()=>{});_custLogoutLocal();};
-window.__fb={init:fbInit,pull:fbPull,config:fbConfig,valid:fbValid,isAdminEmail,adminEmails:ADMIN_EMAILS,get ready(){return fbReady;},map:FB_MAP};
+window.__fb={init:fbInit,pull:fbPull,config:fbConfig,valid:fbValid,isAdminEmail,get adminEmails(){return getAdminEmails();},refreshAdminEmails:fbRefreshAdminEmails,get ready(){return fbReady;},map:FB_MAP};
 
 loadCart();
 syncCartBadge();
