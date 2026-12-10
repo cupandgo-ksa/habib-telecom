@@ -1176,10 +1176,10 @@ html.dark #adminPanel .adm-card,html.dark #adminPanel .adm-sector{background:lin
 .adm-drawer>button,.adm-drawer>h4,.adm-drawer>.drawer-head{flex:0 0 auto}
 .adm-drawer>button{padding:8px 12px}
 .adm-drawer-foot{margin-top:auto;padding:16px 2px 2px;border-top:1px solid var(--border);display:flex;flex-direction:column;gap:10px}
-.adm-drawer .adm-drawer-view{display:flex;align-items:center;gap:11px;width:100%;text-align:left;border:1px solid rgba(30,136,229,.32);background:linear-gradient(145deg,rgba(239,246,255,.96),rgba(219,234,254,.75));color:#1565c0;font-weight:900;font-size:14px;padding:11px 14px;border-radius:999px;box-shadow:inset 0 1px 0 #fff,0 8px 18px rgba(21,101,192,.10)}
+.adm-drawer .adm-drawer-view,.adm-drawer .adm-drawer-update{display:flex;align-items:center;gap:11px;width:100%;text-align:left;border:1px solid rgba(30,136,229,.32);background:linear-gradient(145deg,rgba(239,246,255,.96),rgba(219,234,254,.75));color:#1565c0;font-weight:900;font-size:14px;padding:11px 14px;border-radius:999px;box-shadow:inset 0 1px 0 #fff,0 8px 18px rgba(21,101,192,.10)}
 html.dark .adm-drawer .adm-drawer-view{background:linear-gradient(145deg,rgba(30,58,95,.55),rgba(15,23,42,.45));color:#93c5fd}
-.adm-view-ic{width:34px;height:34px;flex:0 0 34px;border-radius:50%;display:grid;place-items:center;background:#fff;color:#1e88e5;box-shadow:0 5px 12px rgba(21,101,192,.16)}
-.adm-view-ic svg{width:18px;height:18px}
+.adm-view-ic,.adm-update-ic{width:34px;height:34px;flex:0 0 34px;border-radius:50%;display:grid;place-items:center;background:#fff;color:#1e88e5;box-shadow:0 5px 12px rgba(21,101,192,.16)}
+.adm-view-ic svg,.adm-update-ic svg{width:18px;height:18px}
 body.adm-open .wa-bubble{display:none!important}
 .adm-return-btn{position:fixed;left:14px;bottom:96px;z-index:65;display:none;align-items:center;gap:8px;border:1px solid rgba(255,255,255,.65);background:linear-gradient(135deg,#1565c0,#1e88e5 58%,#42a5f5);color:#fff;font-weight:900;font-size:14px;padding:11px 18px 11px 13px;border-radius:999px;box-shadow:0 14px 30px rgba(21,101,192,.38),inset 0 1px 0 rgba(255,255,255,.55);cursor:pointer}
 .adm-return-btn svg{width:19px;height:19px}
@@ -1257,14 +1257,100 @@ html.dark #adminPanel .adm-del-ic,html.dark #adminPanel .adm-del-btn,html.dark #
 .adm-photo-slot .mini-btn{height:44px;white-space:nowrap;font-size:11.5px;padding:8px 4px}
 /* Drawer foot: static at very bottom after scroll, smaller beautiful buttons */
 .adm-drawer-foot{position:static!important;margin-top:auto;padding:14px 2px 4px;gap:8px;background:none}
-.adm-drawer .adm-drawer-view,.adm-drawer .adm-drawer-logout{height:42px;min-height:42px;box-sizing:border-box;gap:9px;padding:6px 12px 6px 6px;font-size:13px}
-.adm-view-ic,.adm-logout-ic{width:28px;height:28px;flex:0 0 28px}
-.adm-view-ic svg,.adm-logout-ic svg{width:15px;height:15px}
+.adm-drawer .adm-drawer-view,.adm-drawer .adm-drawer-update,.adm-drawer .adm-drawer-logout{height:42px;min-height:42px;box-sizing:border-box;gap:9px;padding:6px 12px 6px 6px;font-size:13px}
+.adm-view-ic,.adm-update-ic,.adm-logout-ic{width:28px;height:28px;flex:0 0 28px}
+.adm-view-ic svg,.adm-update-ic svg,.adm-logout-ic svg{width:15px;height:15px}
 @media(max-width:430px){.adm-photo-slots{gap:7px}.adm-photo-slot{padding:8px 6px}.adm-photo-thumb{height:76px}}
 .rp-period{display:flex;gap:7px;margin:10px 0}.rp-period button{flex:1;border:1px solid var(--border);background:var(--card);color:var(--text);font-weight:800;font-size:13px;padding:10px 6px;border-radius:999px;cursor:pointer}.rp-period button.on{background:linear-gradient(135deg,#42a5f5,#1565c0);color:#fff;border-color:transparent}
 .rp-date{width:100%;border:1px solid var(--border);border-radius:999px;padding:11px 16px;background:var(--input-bg,#fff);color:var(--text);font:inherit;font-weight:700}
 .rp-row{display:flex;justify-content:space-between;gap:10px;padding:9px 2px;border-bottom:1px solid var(--border);font-size:13px}.rp-row b{white-space:nowrap}.rp-row small{color:var(--muted);display:block}
 .rp-actions{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px}.rp-actions .mini-btn{min-height:48px;font-size:14px}
+
+/* Admin notification bell + smooth page loading */
+.adm-bell{margin-left:0;position:relative;width:42px;height:42px;flex:0 0 42px;border:1px solid rgba(147,197,253,.65);border-radius:50%;display:grid;place-items:center;background:linear-gradient(145deg,#fff,#dbeafe);color:#1565c0;box-shadow:0 8px 18px rgba(21,101,192,.16),inset 0 1px 0 #fff;cursor:pointer}
+.adm-bell svg{width:20px;height:20px}
+.adm-bell-badge{position:absolute;top:-4px;right:-4px;min-width:20px;height:20px;padding:0 5px;box-sizing:border-box;border-radius:999px;background:linear-gradient(135deg,#ef4444,#dc2626);color:#fff;font-size:11px;font-weight:900;display:none;place-items:center;border:2px solid #fff;box-shadow:0 6px 14px rgba(220,38,38,.35)}
+.adm-bell.has-new .adm-bell-badge{display:grid;animation:admBellPulse 1.6s ease-in-out infinite}
+.adm-bell.has-new svg{animation:admBellRing 2.4s ease-in-out infinite;transform-origin:50% 12%}
+@keyframes admBellPulse{0%,100%{transform:scale(1)}50%{transform:scale(1.14)}}
+@keyframes admBellRing{0%,86%,100%{transform:rotate(0)}89%{transform:rotate(9deg)}92%{transform:rotate(-8deg)}95%{transform:rotate(5deg)}98%{transform:rotate(-3deg)}}
+.adm-notif-panel{display:none;margin:0 2px 14px;padding:14px;border:1px solid rgba(147,197,253,.65);border-radius:24px;background:linear-gradient(165deg,var(--card),rgba(219,234,254,.45));box-shadow:0 18px 38px rgba(21,101,192,.16)}
+.adm-notif-panel.open{display:block;animation:admPageIn .38s cubic-bezier(.22,1,.36,1) both}
+.adm-notif-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:8px}
+.adm-notif-head b{font-size:15px}
+.adm-notif-head button{border:0;border-radius:999px;padding:8px 13px;background:linear-gradient(135deg,#42a5f5,#1565c0);color:#fff;font-weight:900;font-size:12px;cursor:pointer}
+.adm-notif-item{width:100%;display:flex;align-items:center;gap:11px;text-align:left;border:0;border-bottom:1px solid var(--border);background:transparent;color:var(--text);padding:11px 2px;cursor:pointer;font:inherit}
+.adm-notif-item:last-child{border-bottom:0}
+.adm-notif-dot{width:10px;height:10px;flex:0 0 10px;border-radius:50%;background:#dc2626;box-shadow:0 0 0 4px rgba(220,38,38,.14)}
+.adm-notif-item.seen .adm-notif-dot{background:#cbd5e1;box-shadow:none}
+.adm-notif-item b{display:block;font-size:13.5px}.adm-notif-item small{display:block;color:var(--muted);font-size:12px;margin-top:2px}
+.adm-notif-empty{color:var(--muted);font-size:13px;padding:8px 2px}
+#admBody.adm-page-in{animation:admPageIn .42s cubic-bezier(.22,1,.36,1) both}
+@keyframes admPageIn{from{opacity:0;transform:translateY(16px) scale(.995)}to{opacity:1;transform:none}}
+@media(prefers-reduced-motion:reduce){#admBody.adm-page-in,.adm-notif-panel.open,.adm-bell.has-new svg,.adm-bell.has-new .adm-bell-badge{animation:none!important}}
+
+/* Admin bottom round glass pill (like main site) */
+.adm-bnav{position:fixed;left:50%;transform:translateX(-50%) translateY(18px);bottom:calc(12px + env(safe-area-inset-bottom));z-index:95;width:248px;height:64px;border-radius:999px;display:none;align-items:stretch;padding:6px;box-sizing:border-box;background:linear-gradient(160deg,rgba(255,255,255,.66),rgba(186,225,255,.36) 55%,rgba(255,255,255,.52));backdrop-filter:blur(10px) saturate(1.3);-webkit-backdrop-filter:blur(10px) saturate(1.3);border:1px solid rgba(255,255,255,.78);box-shadow:0 16px 32px rgba(21,101,192,.26),inset 0 1px 0 rgba(255,255,255,.92),inset 0 -8px 16px rgba(66,165,245,.18);opacity:0;transition:opacity .38s ease,transform .42s cubic-bezier(.22,1,.36,1)}
+html.dark .adm-bnav{background:linear-gradient(160deg,rgba(51,65,85,.66),rgba(30,64,175,.36) 55%,rgba(51,65,85,.54));border-color:rgba(147,197,253,.45)}
+body.adm-open .adm-bnav{display:flex;opacity:1;transform:translateX(-50%) translateY(0)}
+body.adm-menu-open .adm-bnav{opacity:0;pointer-events:none;transform:translateX(-50%) translateY(18px)}
+.adm-bnav-ind{position:absolute;top:6px;left:6px;width:52px;height:52px;border-radius:50%;background:linear-gradient(145deg,rgba(255,255,255,.92),rgba(219,234,254,.72));border:1px solid rgba(66,165,245,.55);box-shadow:0 10px 22px rgba(21,101,192,.24),inset 0 1px 0 #fff;transition:transform .45s cubic-bezier(.22,1,.36,1),opacity .25s ease}
+html.dark .adm-bnav-ind{background:linear-gradient(145deg,rgba(51,65,85,.92),rgba(30,64,175,.55))}
+.adm-bnav button{position:relative;z-index:1;flex:1;border:0;background:transparent;color:var(--muted);font:inherit;font-size:11px;font-weight:900;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;cursor:pointer;border-radius:999px}
+.adm-bnav button svg{width:20px;height:20px}
+.adm-bnav button.on{color:#1565c0}
+html.dark .adm-bnav button.on{color:#93c5fd}
+.adm-bnav-badge{position:absolute;top:2px;right:calc(50% - 24px);min-width:19px;height:19px;padding:0 5px;box-sizing:border-box;border-radius:999px;background:linear-gradient(135deg,#ef4444,#dc2626);color:#fff;font-size:10.5px;font-weight:900;display:none;place-items:center;border:2px solid #fff}
+.adm-bnav-badge.show{display:grid}
+#adminPanel .sheet{padding-bottom:104px}
+@media print{.adm-bnav{display:none!important}}
+
+/* Admin Bengali control centre + sector descriptions */
+.adm-lang-btn{margin-left:auto;height:42px;min-width:52px;padding:0 13px;border:1px solid rgba(147,197,253,.65);border-radius:999px;background:linear-gradient(145deg,#fff,#dbeafe);color:#1565c0;font-weight:900;font-size:13px;box-shadow:0 8px 18px rgba(21,101,192,.14),inset 0 1px 0 #fff;cursor:pointer}
+.adm-sector-desc{margin:-8px 2px 14px;color:var(--muted);font-size:13px;line-height:1.55;font-weight:650}
+.adm-home-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:12px}
+.adm-home-stat{padding:15px 12px;border-radius:22px;border:1px solid rgba(147,197,253,.6);background:linear-gradient(165deg,var(--card),rgba(219,234,254,.42));box-shadow:0 12px 26px rgba(21,101,192,.10),inset 0 1px 0 rgba(255,255,255,.8);text-align:center}
+.adm-home-stat small{display:block;color:var(--muted);font-size:11px;font-weight:900;letter-spacing:.04em}
+.adm-home-stat b{display:block;color:#1565c0;font-size:24px;margin-top:4px}
+@media(max-width:430px){.adm-home-stat{padding:12px 7px}.adm-home-stat b{font-size:20px}.adm-lang-btn{min-width:46px;padding:0 9px}}
+
+/* Admin compact + no horizontal overflow anywhere */
+#adminPanel,#adminPanel .sheet,#admBody{overflow-x:hidden!important;max-width:100vw;box-sizing:border-box}
+#adminPanel *,#adminPanel *:before,#adminPanel *:after{box-sizing:border-box}
+#adminPanel .adm-card,#adminPanel .adm-sector,#adminPanel .arow,#adminPanel .adm-field,#adminPanel .adm-pick,#adminPanel .adm-var-row{min-width:0;max-width:100%}
+#adminPanel img{max-width:100%}
+#adminPanel input,#adminPanel textarea,#adminPanel select{max-width:100%;width:100%}
+#adminPanel .adm-grid2,#adminPanel .adm-var-grid{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+#adminPanel .arow{flex-wrap:wrap}
+#adminPanel .arow .ai{min-width:0;flex:1 1 150px;overflow-wrap:anywhere}
+#adminPanel .adm-card,#adminPanel .adm-sector{padding:12px;margin-bottom:10px;border-radius:20px}
+#adminPanel .adm-field{margin-top:8px}
+.adm-photo-slots{gap:7px}
+.adm-photo-slot{padding:7px 6px;border-radius:16px;min-width:0}
+.adm-photo-slot b{font-size:11px;margin-bottom:5px;white-space:nowrap}
+.adm-photo-thumb{height:58px!important;border-radius:12px;font-size:10px;padding:4px}
+.adm-photo-slot .mini-btn{height:36px!important;min-height:36px!important;margin-top:6px;font-size:10.5px;padding:5px 3px;white-space:normal;line-height:1.15}
+.adm-qty-quick{display:flex;flex-wrap:wrap;gap:6px;margin-top:7px}
+.adm-qty-quick button{min-width:38px;height:34px;padding:0 10px;border:1px solid rgba(147,197,253,.7);border-radius:999px;background:var(--card);color:var(--text);font-weight:900;font-size:12px;cursor:pointer}
+.adm-qty-quick button.on{background:linear-gradient(135deg,#42a5f5,#1565c0);color:#fff;border-color:#1565c0}
+@media(max-width:430px){.adm-photo-thumb{height:52px!important}}
+
+/* Admin minimized equal beautiful — no big buttons/boxes */
+#adminPanel .mini-btn{height:40px!important;min-height:40px!important;padding:7px 13px!important;font-size:12.5px}
+#adminPanel .big-btn,#adminPanel .ghost-btn{min-height:46px!important;height:46px;font-size:14px}
+#adminPanel input{height:44px!important}
+#adminPanel textarea{min-height:64px}
+#adminPanel .adm-pick-btn{min-height:44px;padding:9px 14px;font-size:13px}
+#adminPanel .adm-chips button,#adminPanel .adm-multi button{min-height:36px;padding:7px 11px;font-size:12px}
+#adminPanel .adm-order-card{min-height:78px;padding:13px 15px;border-radius:22px}
+#adminPanel .adm-order-card b{font-size:15.5px}
+#adminPanel .adm-order-card .adm-oc-n{min-width:46px;height:46px;font-size:24px}
+#adminPanel .adm-sector-title{font-size:19px;margin-bottom:4px}
+#adminPanel .adm-stat{padding:11px}
+#adminPanel .adm-home-stat{padding:11px 8px}
+#adminPanel .adm-home-stat b{font-size:21px}
+.adm-drawer>button{padding:6px 10px;font-size:13.5px}
+#adminPanel h3{font-size:14.5px}
 @media (min-width:900px){
  #adminPanel .sheet{max-width:1120px;padding:26px 34px 60px}
  #adminPanel .adm-drawer{width:300px}
@@ -1635,14 +1721,15 @@ html.dark .slide-txt p{color:#b8c7db}
     <button type="button" data-admtab="complaints" onclick="admGo('complaints')"><span class="menu-ic"><img src="https://res.cloudinary.com/ddeyhpd2/image/upload/v1796862847/habib-telecom/svc-replace.jpg" alt=""></span><span class="menu-lb">Complaints</span></button>
     <button type="button" data-admtab="exchange" onclick="admGo('exchange')"><span class="menu-ic"><img src="https://res.cloudinary.com/ddeyhpd2/image/upload/v1796855622/habib-telecom/s21.webp" alt=""></span><span class="menu-lb">Exchange</span></button>
     <button type="button" data-admtab="reviews" onclick="admGo('reviews')"><span class="menu-ic"><img src="https://res.cloudinary.com/ddeyhpd2/image/upload/v1796855592/habib-telecom/c55.webp" alt=""></span><span class="menu-lb">Reviews</span></button>
-    <div class="adm-drawer-foot"><button type="button" class="adm-drawer-view" id="admViewBtn" onclick="admExitWebsite()"><span class="adm-view-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.6 3.8 5.7 3.8 9S14.5 18.4 12 21c-2.5-2.6-3.8-5.7-3.8-9S9.5 5.6 12 3z"/></svg></span><span class="menu-lb">View Website</span></button><button type="button" class="adm-drawer-logout" id="admLogoutBtn" onclick="admLogout()"><span class="adm-logout-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 21H6a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h3"/><path d="M16 17l5-5-5-5"/><path d="M21 12H9"/></svg></span><span class="menu-lb">Log Out</span></button></div>
+    <div class="adm-drawer-foot"><button type="button" class="adm-drawer-update" id="admUpdateBtn" onclick="admAppUpdate()"><span class="adm-update-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 1 1-2.6-6.4"/><path d="M21 3v6h-6"/></svg></span><span class="menu-lb">Update</span></button><button type="button" class="adm-drawer-view" id="admViewBtn" onclick="admExitWebsite()"><span class="adm-view-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.6 3.8 5.7 3.8 9S14.5 18.4 12 21c-2.5-2.6-3.8-5.7-3.8-9S9.5 5.6 12 3z"/></svg></span><span class="menu-lb">View Website</span></button><button type="button" class="adm-drawer-logout" id="admLogoutBtn" onclick="admLogout()"><span class="adm-logout-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 21H6a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h3"/><path d="M16 17l5-5-5-5"/><path d="M21 12H9"/></svg></span><span class="menu-lb">Log Out</span></button></div>
   </aside>
   <div class="sheet">
     <div class="adm-top">
       <button class="adm-hamb" id="admHamb" type="button" onclick="toggleAdmMenu()" aria-label="Admin menu" aria-expanded="false"><span class="hb-line"></span><span class="hb-line"></span><span class="hb-line"></span></button>
       <span class="logo-ring"><img src="https://res.cloudinary.com/ddeyhpd2/image/upload/v1796855631/habib-telecom/logo.jpg" alt="Habib Telecom logo"></span>
-      <div><small>Habib Telecom</small><h2>Admin Panel</h2></div>
+      <div><small>Habib Telecom</small><h2>Admin Panel</h2></div><button type="button" class="adm-lang-btn" id="admLangBtn" onclick="admToggleLang()" aria-label="Admin language">EN</button><button type="button" class="adm-bell" id="admBellBtn" onclick="admNotifToggle()" aria-label="Notifications"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 8-3 8h18s-3-1-3-8"/><path d="M10.3 21a2 2 0 0 0 3.4 0"/></svg><span class="adm-bell-badge" id="admBellBadge">0</span></button>
     </div>
+    <div class="adm-notif-panel" id="admNotifPanel" aria-label="Notifications"></div>
     <div class="adm-tabs">
       <button type="button" data-tab="products" class="on">Products</button>
       <button type="button" data-tab="categories">Categories</button>
@@ -1660,9 +1747,10 @@ html.dark .slide-txt p{color:#b8c7db}
       <button type="button" data-tab="reviews">Reviews</button>
       <button type="button" data-tab="reports">Reports</button>
     </div>
-    <h3 class="adm-sector-title" id="admSectorTitle">Admin Home</h3>
+    <h3 class="adm-sector-title" id="admSectorTitle">Admin Home</h3><p class="adm-sector-desc" id="admSectorDesc"></p>
     <div id="admBody"></div>
   </div>
+  <nav class="adm-bnav" id="admBnav" aria-label="Admin quick navigation"><span class="adm-bnav-ind" id="admBnavInd"></span><button type="button" data-admbnav="orders" onclick="admGo('orders')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M6 7h15l-1.5 9h-12z"/><path d="M6 7L5 3H2"/><circle cx="9" cy="20" r="1.6"/><circle cx="18" cy="20" r="1.6"/></svg>Orders<span class="adm-bnav-badge" id="admBnavBadge">0</span></button><button type="button" data-admbnav="home" onclick="admGo('home')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M4 11l8-7 8 7"/><path d="M6 9.5V20h12V9.5"/><path d="M10 20v-5h4v5"/></svg>Home</button><button type="button" data-admbnav="shop" onclick="admGo('shop')" title="Account settings and logout in menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 5-5.5 8-5.5s6.5 1.5 8 5.5"/></svg>Account</button></nav>
 </div>
 
 
@@ -1925,7 +2013,7 @@ let uiState = {lang:'en', theme:'light'};const BN = {
 'Exchange available • 7-day replacement':'এক্সচেঞ্জ সুবিধা • 7 দিনের রিপ্লেসমেন্ট','EMI from ':'EMI থেকে ','/mo • 0% EMI up to 12 months':'/মাস • 12 মাস পর্যন্ত 0% EMI',
 'Delivery charge advance required for COD orders.':'COD অর্ডারের জন্য ডেলিভারি চার্জ অগ্রিম দিতে হবে।',
 'Admin Login':'অ্যাডমিন লগইন','Email (Gmail)':'ইমেইল (Gmail)','Password':'পাসওয়ার্ড','Wrong email or password. Try again.':'ভুল ইমেইল বা পাসওয়ার্ড। আবার চেষ্টা করুন।',
-'Log In':'লগ ইন','Cancel':'বাতিল','Admin Panel':'অ্যাডমিন প্যানেল','Products':'পণ্য','Orders':'অর্ডার','Exchange':'এক্সচেঞ্জ','Log Out':'লগ আউট','View Website':'ওয়েবসাইট দেখুন',
+'Log In':'লগ ইন','Cancel':'বাতিল','Admin Panel':'অ্যাডমিন প্যানেল','Products':'পণ্য','Orders':'অর্ডার','Exchange':'এক্সচেঞ্জ','Log Out':'লগ আউট','View Website':'ওয়েবসাইট দেখুন','Update':'আপডেট','Notifications':'নোটিফিকেশন','Mark all seen':'সব দেখা হয়েছে',
 'Manage products, offers, orders and shop settings. Changes save in this browser and the storefront updates at once. Design is locked for safety.':'দোকান পরিচালনা করুন। পরিবর্তন এই ব্রাউজারে সংরক্ষিত হয় এবং দোকান সাথে সাথে আপডেট হয়। (ডেমো অ্যাডমিন — পুরো প্যানেল ফাইনাল ভার্সনে আসবে।)',
 'Shop owner only. Sign in with the admin Gmail and password to manage products, offers and orders. No admin account can be created here — customers, please use My Account to log in.':'শুধু দোকানের মালিকের জন্য। পণ্য, অফার ও অর্ডার পরিচালনা করতে অ্যাডমিন Gmail ও পাসওয়ার্ড দিয়ে লগ ইন করুন। এখানে অ্যাডমিন অ্যাকাউন্ট তৈরি করা যায় না — গ্রাহকরা My Account দিয়ে লগ ইন করুন।',
 'Saved — the storefront now shows the new price.':'সংরক্ষিত — দোকানে এখন নতুন দাম দেখাবে।','Saved — the offer tiles now follow these switches.':'সংরক্ষিত — অফার টাইল এখন এই সুইচ অনুযায়ী দেখাবে।',
@@ -2915,6 +3003,7 @@ function admPersist(open){ const sh=document.querySelector('#adminPanel .sheet')
 function admClearState(){ try{sessionStorage.removeItem('habib_adm_state');}catch(e){} try{localStorage.removeItem('habib_adm_state');}catch(e){} }
 function openPanel(restore){ const savedScroll=restore?admRestorePlace():0; renderAdmin(); document.body.classList.add('adm-open'); document.getElementById('adminPanel').classList.add('open'); const sh=document.querySelector('#adminPanel .sheet'); if(sh&&!sh.dataset.admScroll){ sh.dataset.admScroll='1'; let tick=false; sh.addEventListener('scroll',()=>{ if(tick||!document.getElementById('adminPanel').classList.contains('open'))return; tick=true; requestAnimationFrame(()=>{tick=false; admPersist();}); },{passive:true}); } if(sh&&savedScroll) sh.scrollTop=savedScroll; admPersist(); admSyncReturnBtn(); if(!history.state||history.state.view!=='admin'){ try{history.pushState({view:'admin'},'');}catch(e){} } }
 function closePanel(){ document.body.classList.remove('adm-menu-open','adm-open'); const h=document.getElementById('admHamb'); if(h)h.setAttribute('aria-expanded','false'); document.getElementById('adminPanel').classList.remove('open'); admClearState(); admWebsiteReturn=false; admStack=[]; viewStack=[]; showView('home',null,false); admSyncReturnBtn(); }
+function admAppUpdate(){ try{ if(window.HabibApp&&typeof HabibApp.updateApp==='function'){ HabibApp.updateApp(); return; } }catch(e){} try{ showToast('Updating…'); }catch(e){} setTimeout(function(){ location.href=location.pathname+'?v='+Date.now(); },350); }
 function admExitWebsite(){ admPersist(false); document.body.classList.remove('adm-menu-open','adm-open'); const h=document.getElementById('admHamb'); if(h)h.setAttribute('aria-expanded','false'); document.getElementById('adminPanel').classList.remove('open'); admWebsiteReturn=true; showView('home',null,true); admSyncReturnBtn(); }
 function admBack(){ try{history.pushState({view:'admin'},'');}catch(e){} if(document.body.classList.contains('adm-menu-open')){ closeAdmMenu(); return; } try{ if(typeof admEditId!=='undefined'&&admEditId){ admEditId=null; renderAdmin(); admPersist(); return; } }catch(e){} if(admStack.length){ const prev=admStack.pop(); admTab=prev.tab||'home'; admOrderFilter=prev.filter||'all'; renderAdmin(); const sh=document.querySelector('#adminPanel .sheet'); if(sh)sh.scrollTop=0; admPersist(); return; } if(admTab!=='home'){ admTab='home'; renderAdmin(); const sh=document.querySelector('#adminPanel .sheet'); if(sh)sh.scrollTop=0; admPersist(); return; } if(Date.now()-exitGuardAt<2500){ exitGuardAt=0; admExitWebsite(); return; } exitGuardAt=Date.now(); showToast('Press back again to exit Admin'); }
 async function admLogout(){ admForceLoggedOut=true; try{sessionStorage.removeItem('habib_admin_email');localStorage.removeItem('habib_admin_email');}catch(e){} try{ if(typeof fbAuth!=='undefined' && fbAuth && fbAuth.currentUser && isAdminEmail(fbAuth.currentUser.email)) await fbAuth.signOut(); }catch(e){} try{sessionStorage.removeItem('habib_admin_email');localStorage.removeItem('habib_admin_email');}catch(e){} admTab='home'; closePanel(); showToast('Logged out'); }
@@ -3611,7 +3700,7 @@ function renderAdmProducts(body){
    '<div class="adm-grid2">'+admField('apPrice','Price (৳)',p.price)+admField('apOld','Old price (৳)',p.old)+'</div>'+
    admPick('apCond','Type / category',[['new','New Phone'],['used','Used Phone'],['accessory','Accessory']],p.cond)+
    '<div class="adm-grid2">'+admPick('apStock','Stock / Grade',['In Stock','Low Stock','Out of Stock','Grade A','Grade B','Grade C','Like New','Good Condition'].map(v=>[v,v]),stockBase)+
-   admPick('apQty','Stock quantity',[['','Not set'],['0','0 — Out of stock'],['1','1'],['2','2'],['3','3'],['5','5'],['10','10'],['20','20'],['50','50'],['100','100']],p.qty==null?'':String(p.qty))+'</div>'+
+   '<div class="adm-field"><label>Stock quantity</label><input id="apQtyInput" type="number" min="0" step="1" inputmode="numeric" placeholder="Type any number" value="'+(p.qty==null?'':p.qty)+'"><div class="adm-qty-quick" id="apQtyQuick">'+['0','1','2','3','5','7','8','10','20','50'].map(n=>'<button type="button" data-qty="'+n+'" class="'+(String(p.qty)===n?'on':'')+'">'+n+'</button>').join('')+'</div></div></div>'+
    admPick('apBattery','Battery health (used phone)',[['','No battery info'],['100%','100%'],['95%+','95%+'],['90%+','90%+'],['85%+','85%+'],['80%+','80%+'],['Below 80%','Below 80%']],battMatch?battMatch[1]:'')+
    '<div class="adm-field"><label>Preview photos — 3 photos</label><p class="sub">Photo 1 is the main photo. PNG/JPG • 800×800 px square each.</p><div class="adm-photo-slots">'+
    photos.slice(0,3).map((u,n)=>'<div class="adm-photo-slot"><b>Photo '+(n+1)+(n===0?'<span class="adm-photo-main">Main</span>':'')+'</b><input type="hidden" id="apPhoto'+n+'" value="'+esc(u)+'"><div class="adm-photo-thumb" id="apPhotoThumb'+n+'">'+(u?'<img src="'+esc(u)+'" alt="Photo '+(n+1)+' preview">':'No photo')+'</div><button class="mini-btn" type="button" data-ap-photo-up="'+n+'">'+(u?'Change photo':'Upload photo')+'</button>'+(u?'<button class="mini-btn adm-photo-remove" type="button" data-ap-photo-del="'+n+'">Remove</button>':'')+'</div>').join('')+
@@ -3629,6 +3718,9 @@ function renderAdmProducts(body){
    '<h3 class="adm-h">All products ('+products.length+')</h3>'+
    products.map(x=>'<div class="arow"><img src="'+esc(x.img)+'" alt=""><div class="ai"><b>'+esc(x.name)+'</b><small>'+esc(x.brandName)+' • '+esc(x.cond)+' • '+fmt(x.price)+' • '+esc(x.stock)+'</small></div><button class="mini-btn" type="button" data-apedit="'+x.id+'">Edit</button><button class="mini-btn danger adm-del-ic" type="button" data-apdel="'+x.id+'"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16"/><path d="M9 7V5a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2"/><path d="M6 7l1 13a1 1 0 0 0 1 1h8a1 1 0 0 0 1-1l1-13"/></svg></button></div>').join('');
   bindChips(body);
+  const qtyInp=document.getElementById('apQtyInput');
+  body.querySelectorAll('#apQtyQuick button').forEach(b=>b.addEventListener('click',()=>{qtyInp.value=b.dataset.qty;body.querySelectorAll('#apQtyQuick button').forEach(x=>x.classList.toggle('on',x===b));}));
+  qtyInp.addEventListener('input',()=>body.querySelectorAll('#apQtyQuick button').forEach(x=>x.classList.toggle('on',x.dataset.qty===qtyInp.value.trim())));
   let best=!!p.best; const bs=document.getElementById('apBest'); bs.addEventListener('click',()=>{best=!best;bs.setAttribute('aria-checked',best);bs.querySelector('span:last-child').textContent=best?'On':'Off';});
   const bindVarDel=()=>body.querySelectorAll('[data-var-del]').forEach(b=>{if(b.dataset.bound)return;b.dataset.bound='1';b.addEventListener('click',()=>b.closest('[data-var-row]').remove());});
   bindVarDel();
@@ -3653,7 +3745,7 @@ function renderAdmProducts(body){
     const batt=document.getElementById('apBattery').dataset.val;
     const stock=document.getElementById('apStock').dataset.val+(batt?' • Battery '+batt:'');
     const multi=id=>document.getElementById(id).dataset.val.split(',').map(x=>x.trim()).filter(Boolean);
-    const data={name,brand,brandName,price,old:Math.max(price,parseInt(g('apOld'),10)||price),cond:document.getElementById('apCond').dataset.val,stock,qty:document.getElementById('apQty').dataset.val===''?null:parseInt(document.getElementById('apQty').dataset.val,10),img:gal[0]||'',gal,colors:multi('apColors'),variants:Array.from(document.querySelectorAll('#apVarRows [data-var-row]')).map(row=>{const ram=row.querySelector('.adm-pick').dataset.val;const storage=row.querySelectorAll('.adm-pick')[1].dataset.val;const vp=Math.max(0,parseInt(row.querySelector('input').value,10)||0)||price;return {ram,storage,price:vp,label:ram+' / '+storage};}),badges:multi('apBadges'),spec:g('apSpec'),warranty:document.getElementById('apWarranty').dataset.val,rating:parseFloat(document.getElementById('apRating').dataset.val)||0,reviews:parseInt(document.getElementById('apReviews').dataset.val,10)||0,best};
+    const data={name,brand,brandName,price,old:Math.max(price,parseInt(g('apOld'),10)||price),cond:document.getElementById('apCond').dataset.val,stock,qty:document.getElementById('apQtyInput').value.trim()===''?null:Math.max(0,parseInt(document.getElementById('apQtyInput').value,10)||0),img:gal[0]||'',gal,colors:multi('apColors'),variants:Array.from(document.querySelectorAll('#apVarRows [data-var-row]')).map(row=>{const ram=row.querySelector('.adm-pick').dataset.val;const storage=row.querySelectorAll('.adm-pick')[1].dataset.val;const vp=Math.max(0,parseInt(row.querySelector('input').value,10)||0)||price;return {ram,storage,price:vp,label:ram+' / '+storage};}),badges:multi('apBadges'),spec:g('apSpec'),warranty:document.getElementById('apWarranty').dataset.val,rating:parseFloat(document.getElementById('apRating').dataset.val)||0,reviews:parseInt(document.getElementById('apReviews').dataset.val,10)||0,best};
     if(data.variants.length){data.price=data.variants[0].price;data.old=Math.max(data.price,data.old);}
     if(data.qty===0)data.stock='Out of Stock';
     if(admEditId){Object.assign(products.find(x=>x.id===admEditId),data);}else{products.unshift(Object.assign({id:'p'+Date.now()},data));}
@@ -3907,17 +3999,98 @@ function renderAdmHome(body){
   const act=ords.filter(o=>(o.status||0)<4).length;
   const del=ords.filter(o=>isDel(o)&&(o.status||0)<4).length;
   const card=(f,t,d,n)=>'<button type="button" class="adm-order-card" data-adm-order="'+f+'" onclick="admOrdersGo(\''+f+'\')"><span><small>Orders</small><b>'+t+'</b><br><span>'+d+'</span></span><span class="adm-oc-n">'+n+'</span></button>';
-  body.innerHTML='<div class="adm-home-welcome"><small>Habib Telecom</small><h3>Admin Home</h3><p>Three lines = every sector.</p></div><div class="adm-order-cards">'
+  const stat=(t,n)=>'<div class="adm-home-stat"><small>'+t+'</small><b>'+n+'</b></div>';
+  let custN=0,voteN=0; try{custN=Object.keys(getAccounts()).length;}catch(e){} try{voteN=getVotes().length;}catch(e){}
+  body.innerHTML='<div class="adm-home-stats">'+stat('Total products',products.length)+stat('Total customers',custN)+stat('Total votes',voteN)+'</div><div class="adm-order-cards">'
    +card('new','New Orders','Just placed — check first',nw)
    +card('active','Active Orders','Not delivered yet',act)
    +card('delivery','Delivery Orders','Home delivery running',del)
    +'</div>';
 }
+
+/* Admin notifications: new order/review/complaint/exchange/vote, unseen badge */
+const LS_ADM_SEEN='habib_adm_seen_v1';
+function admSeenSet(){ try{return new Set(JSON.parse(localStorage.getItem(LS_ADM_SEEN)||'[]'));}catch(e){return new Set();} }
+function admSaveSeen(set){ try{localStorage.setItem(LS_ADM_SEEN,JSON.stringify(Array.from(set).slice(-600)));}catch(e){} }
+function admNotifItems(){
+ const seen=admSeenSet(), items=[];
+ const add=(kind,id,tab,title,sub,time)=>{ const key=kind+':'+id; items.push({key,tab,title,sub:sub||'',time:time||'',seen:seen.has(key)}); };
+ try{getOrders().forEach(o=>add('order',o.id,'orders','New order '+(o.id||''),((o.name||'Customer')+' • '+(o.total||'')),o.date||o.time||''));}catch(e){}
+ try{getReviews().forEach(r=>add('review',r.id,'reviews','New review — '+(r.name||'Customer'),(r.text||''),r.time||''));}catch(e){}
+ try{load(LS_COMPLAINTS,[]).forEach(c=>add('complaint',c.id,'complaints','New complaint — '+(c.name||'Customer'),(c.msg||''),c.date||''));}catch(e){}
+ try{load(LS_EXCH,[]).forEach(x=>add('exchange',x.id,'exchange','Exchange enquiry — '+(x.model||''),((x.name||'')+' • '+(x.phone||'')),x.date||x.time||''));}catch(e){}
+ try{getVotes().forEach(v=>add('vote',(v.phone||'')+'|'+(v.time||''),'prediction','New vote — '+(v.name||'Customer'),(v.choice||''),v.time||''));}catch(e){}
+ return items.sort((a,b)=>String(b.time).localeCompare(String(a.time)));
+}
+
+function admBnavSync(){
+ const nav=document.getElementById('admBnav'); if(!nav)return;
+ const map={orders:0,home:1,shop:2}; const idx=(admTab in map)?map[admTab]:-1;
+ nav.querySelectorAll('[data-admbnav]').forEach(b=>b.classList.toggle('on',b.dataset.admbnav===admTab));
+ const ind=document.getElementById('admBnavInd'), btns=nav.querySelectorAll('button');
+ if(ind&&idx>=0&&btns[idx]){ ind.style.opacity='1'; ind.style.transform='translateX('+Math.round(btns[idx].getBoundingClientRect().left-nav.getBoundingClientRect().left+btns[idx].offsetWidth/2-32)+'px)'; }
+ else if(ind)ind.style.opacity='0';
+ const badge=document.getElementById('admBnavBadge');
+ if(badge){ let n=0; try{n=getOrders().filter(o=>(o.status||0)===0).length;}catch(e){} badge.textContent=n>99?'99+':String(n); badge.classList.toggle('show',n>0); }
+}
+function admNotifSync(){
+ const btn=document.getElementById('admBellBtn'), badge=document.getElementById('admBellBadge'); if(!btn||!badge)return;
+ const n=admNotifItems().filter(x=>!x.seen).length;
+ badge.textContent=n>99?'99+':String(n); btn.classList.toggle('has-new',n>0);
+ btn.setAttribute('aria-label','Notifications'+(n?' ('+n+' new)':''));
+ const panel=document.getElementById('admNotifPanel'); if(panel&&panel.classList.contains('open'))admNotifRender(); try{admBnavSync();}catch(e){}
+}
+function admNotifRender(){
+ const panel=document.getElementById('admNotifPanel'); if(!panel)return;
+ const items=admNotifItems().slice(0,30);
+ panel.innerHTML='<div class="adm-notif-head"><b>Notifications</b><button type="button" onclick="admNotifMarkAll()">Mark all seen</button></div>'
+  +(items.length?items.map(x=>'<button type="button" class="adm-notif-item'+(x.seen?' seen':'')+'" data-notif-key="'+esc(x.key)+'" data-notif-tab="'+x.tab+'"><span class="adm-notif-dot"></span><span><b>'+esc(x.title)+'</b><small>'+esc(x.sub)+(x.time?' • '+esc(String(x.time).slice(0,16).replace('T',' ')):'')+'</small></span></button>').join(''):'<div class="adm-notif-empty">No notifications yet.</div>');
+ panel.querySelectorAll('[data-notif-key]').forEach(b=>b.addEventListener('click',()=>admNotifOpen(b.dataset.notifKey,b.dataset.notifTab)));
+}
+function admNotifToggle(){ const panel=document.getElementById('admNotifPanel'); if(!panel)return; const open=!panel.classList.contains('open'); if(open)admNotifRender(); panel.classList.toggle('open',open); }
+function admNotifMarkAll(){ const seen=admSeenSet(); admNotifItems().forEach(x=>seen.add(x.key)); admSaveSeen(seen); admNotifSync(); }
+function admNotifOpen(key,tab){ const seen=admSeenSet(); seen.add(key); admSaveSeen(seen); const panel=document.getElementById('admNotifPanel'); if(panel)panel.classList.remove('open'); admNotifSync(); admGo(tab); }
+setInterval(()=>{ try{admNotifSync();}catch(e){} },8000);
+window.addEventListener('storage',()=>{ try{admNotifSync();}catch(e){} });
+
+/* Admin language: Bengali default, English toggle */
+let admLang='bn'; try{admLang=localStorage.getItem('habib_adm_lang')||'bn';}catch(e){}
+const ADM_BN={'Admin Panel':'অ্যাডমিন প্যানেল','Admin Home':'অ্যাডমিন হোম','Manage shop':'দোকান পরিচালনা','Reports':'রিপোর্ট','Products':'পণ্য','Categories':'ক্যাটাগরি','Banners':'ব্যানার','Offers':'অফার','Sponsor':'স্পন্সর','Sponsor / Winner Poster':'স্পন্সর / বিজয়ী পোস্টার','Prediction & Lottery':'প্রেডিকশন ও লটারি','Video Ad':'ভিডিও বিজ্ঞাপন','Services':'সেবা','Shop Settings':'দোকানের সেটিংস','All Reports':'সব রিপোর্ট','Orders':'অর্ডার','Customers':'গ্রাহক','Complaints':'অভিযোগ','Exchange':'এক্সচেঞ্জ','Reviews':'রিভিউ','Update':'আপডেট','View Website':'ওয়েবসাইট দেখুন','Log Out':'লগ আউট','Notifications':'নোটিফিকেশন','Mark all seen':'সব দেখা হয়েছে','No notifications yet.':'এখনো কোনো নোটিফিকেশন নেই।','Home':'হোম','Account':'অ্যাকাউন্ট','Save':'সেভ করুন','Delete':'মুছুন','Remove':'সরান','On':'চালু','Off':'বন্ধ','Add':'যোগ করুন','Cancel':'বাতিল','Edit':'সম্পাদনা','Upload photo':'ছবি আপলোড করুন','Change photo':'ছবি বদলান','Upload video from gallery':'গ্যালারি থেকে ভিডিও আপলোড করুন','New Orders':'নতুন অর্ডার','Active Orders':'চলতি অর্ডার','Delivery Orders':'ডেলিভারি অর্ডার','Just placed — check first':'মাত্র এসেছে — আগে দেখুন','Not delivered yet':'এখনো ডেলিভারি হয়নি','Home delivery running':'হোম ডেলিভারি চলছে','Total products':'মোট পণ্য','Total customers':'মোট গ্রাহক','Total votes':'মোট ভোট','Product name':'পণ্যের নাম','Brand':'ব্র্যান্ড','Price (৳)':'দাম (৳)','Old price (৳)':'আগের দাম (৳)','Type':'ধরন','New Phone':'নতুন ফোন','Used Phone':'ব্যবহৃত ফোন','Accessory':'অ্যাকসেসরিজ','Stock / Grade':'স্টক / গ্রেড','Stock quantity':'স্টকের পরিমাণ','In Stock':'স্টকে আছে','Out of Stock':'স্টক শেষ','Low Stock':'স্টক কম','Add new product':'নতুন পণ্য যোগ করুন','Add category':'ক্যাটাগরি যোগ করুন','Category name':'ক্যাটাগরির নাম','Opens':'খুলবে','All':'সব','New':'নতুন','Used':'ব্যবহৃত','Accessories':'অ্যাকসেসরিজ','Sales Report':'বিক্রির রিপোর্ট','Stock Report':'স্টক রিপোর্ট','Daily':'দৈনিক','Monthly':'মাসিক','Yearly':'বাৎসরিক','Today':'আজ','Yesterday':'গতকাল','Download':'ডাউনলোড','Print':'প্রিন্ট','No orders yet.':'এখনো কোনো অর্ডার নেই।','No customer reviews yet.':'এখনো কোনো গ্রাহক রিভিউ নেই।','No exchange enquiries yet.':'এখনো কোনো এক্সচেঞ্জ অনুরোধ নেই।','Change admin password':'অ্যাডমিন পাসওয়ার্ড বদলান','Admin login emails':'অ্যাডমিন লগইন ইমেইল','Hotline':'হটলাইন','Email':'ইমেইল','Address':'ঠিকানা','Opening hours':'খোলার সময়','WhatsApp number':'হোয়াটসঅ্যাপ নম্বর'};
+const ADM_EN={}; Object.keys(ADM_BN).forEach(k=>{ADM_EN[ADM_BN[k]]=k;});
+function admTr(x){ return admLang==='bn'?(ADM_BN[x]||x):x; }
+function admApplyLang(){
+ const btn=document.getElementById('admLangBtn'); if(btn)btn.textContent=admLang==='bn'?'EN':'বাংলা';
+ const panel=document.getElementById('adminPanel'); if(!panel)return;
+ const D=admLang==='bn'?ADM_BN:ADM_EN;
+ const walk=node=>{ if(node.nodeType===3){ const key=node.nodeValue.trim(); if(key&&D[key]!==undefined)node.nodeValue=node.nodeValue.replace(key,D[key]); }
+  else if(node.nodeType===1){ if(['SCRIPT','STYLE','INPUT','TEXTAREA','SELECT'].indexOf(node.tagName)>=0)return; node.childNodes.forEach(walk); } };
+ walk(panel);
+}
+function admToggleLang(){ admLang=admLang==='bn'?'en':'bn'; try{localStorage.setItem('habib_adm_lang',admLang);}catch(e){} renderAdmin(); }
+const ADM_SECTORS={
+ home:{en:['Admin Control Centre','New orders, running orders and delivery — everything important at a glance.'],bn:['অ্যাডমিন কন্ট্রোল সেন্টার','নতুন অর্ডার, চলতি অর্ডার আর ডেলিভারি — দরকারি সবকিছু এক নজরে।']},
+ products:{en:['Products','Add and edit phones and accessories — photo, price, stock and variants.'],bn:['পণ্য','ফোন ও অ্যাকসেসরিজ যোগ ও সম্পাদনা করুন — ছবি, দাম, স্টক আর ভ্যারিয়েন্ট।']},
+ categories:{en:['Categories','Category photos and names customers tap to browse the shop.'],bn:['ক্যাটাগরি','গ্রাহক যে ক্যাটাগরিতে চাপ দিয়ে দোকান দেখে, তার ছবি ও নাম।']},
+ banners:{en:['Banners','The big posters at the top of the homepage.'],bn:['ব্যানার','হোমপেজের উপরের বড় পোস্টারগুলো।']},
+ offers:{en:['Offers','Offer tiles customers see on the homepage.'],bn:['অফার','হোমপেজে গ্রাহক যে অফারগুলো দেখে।']},
+ sponsor:{en:['Sponsor / Winner Poster','Sponsor posters or prediction winner posters in the banner frame.'],bn:['স্পন্সর / বিজয়ী পোস্টার','ব্যানার ফ্রেমে স্পন্সর পোস্টার অথবা প্রেডিকশন বিজয়ীর পোস্টার।']},
+ prediction:{en:['Prediction & Lottery','Match prediction, votes, gift and winner draw.'],bn:['প্রেডিকশন ও লটারি','ম্যাচ প্রেডিকশন, ভোট, উপহার আর বিজয়ী লটারি।']},
+ videoad:{en:['Video Ad','Shop video ads that play on the homepage.'],bn:['ভিডিও বিজ্ঞাপন','হোমপেজে চলা দোকানের ভিডিও বিজ্ঞাপন।']},
+ services:{en:['Services','Shop services shown to customers.'],bn:['সেবা','গ্রাহকদের দেখানো দোকানের সেবাগুলো।']},
+ shop:{en:['Shop Settings','Phone, WhatsApp, payment numbers, delivery charge and admin account.'],bn:['দোকানের সেটিংস','ফোন, হোয়াটসঅ্যাপ, পেমেন্ট নম্বর, ডেলিভারি চার্জ আর অ্যাডমিন অ্যাকাউন্ট।']},
+ orders:{en:['Orders','Customer orders — check new orders and update delivery status.'],bn:['অর্ডার','গ্রাহকের অর্ডার — নতুন অর্ডার দেখুন আর ডেলিভারির অবস্থা বদলান।']},
+ customers:{en:['Customers','Customer accounts and guest buyers.'],bn:['গ্রাহক','গ্রাহকের অ্যাকাউন্ট আর অতিথি ক্রেতা।']},
+ complaints:{en:['Complaints','Customer complaints — solve and reply.'],bn:['অভিযোগ','গ্রাহকের অভিযোগ — সমাধান করুন আর জবাব দিন।']},
+ exchange:{en:['Exchange','Old phone exchange enquiries from customers.'],bn:['এক্সচেঞ্জ','গ্রাহকের পুরোনো ফোন বদলের অনুরোধ।']},
+ reviews:{en:['Reviews','Customer reviews posted on products.'],bn:['রিভিউ','পণ্যে গ্রাহকের দেওয়া রিভিউ।']},
+ reports:{en:['All Reports','Daily, monthly and yearly sales plus stock — download or print.'],bn:['সব রিপোর্ট','দৈনিক, মাসিক ও বাৎসরিক বিক্রি আর স্টক — ডাউনলোড বা প্রিন্ট করুন।']}
+};
 renderAdmin=function(){
   document.querySelectorAll('.adm-tabs button').forEach(b=>b.classList.toggle('on',b.dataset.tab===admTab));
   document.querySelectorAll('[data-admtab]').forEach(b=>b.classList.toggle('on',b.dataset.admtab===admTab));
-  const titles={home:'Admin Home',products:'Products',categories:'Categories',banners:'Banners',offers:'Offers',sponsor:'Sponsor / Winner Poster',prediction:'Prediction & Lottery',videoad:'Video Ad',services:'Services',shop:'Shop Settings',orders:'Orders',customers:'Customers',complaints:'Complaints',exchange:'Exchange',reviews:'Reviews',reports:'All Reports'};
-  const st=document.getElementById('admSectorTitle'); if(st)st.textContent=titles[admTab]||'Admin';
+  const sec=(ADM_SECTORS[admTab]||ADM_SECTORS.home)[admLang]||ADM_SECTORS.home.en;
+  const st=document.getElementById('admSectorTitle'); if(st)st.textContent=sec[0];
+  const sd=document.getElementById('admSectorDesc'); if(sd)sd.textContent=sec[1];
   const body=document.getElementById('admBody');
   if(admTab==='home')renderAdmHome(body);
   else
@@ -3937,6 +4110,9 @@ renderAdmin=function(){
   else if(admTab==='reviews')renderAdmReviews(body);
   else if(admTab==='reports')renderAdmReports(body);
   else renderAdmProducts(body);
+  body.classList.remove('adm-page-in'); void body.offsetWidth; body.classList.add('adm-page-in');
+  try{admNotifSync();}catch(e){}
+  try{admApplyLang();}catch(e){}
 };
 
 
@@ -3980,8 +4156,15 @@ async function fbInit(){
     return true;
   }catch(e){ fbReady=false; return false; }
 }
+
+let fbNotifAttached=false;
+function fbAttachNotif(){
+ if(fbNotifAttached||!fbDb)return; fbNotifAttached=true;
+ const paths=[[LS_ORDERS,'habib/orders'],[LS_REVIEWS,'habib/reviews'],[LS_COMPLAINTS,'habib/complaints'],[LS_EXCH,'habib/exchange'],[LS_VOTES,'habib/votes']];
+ paths.forEach(pair=>{ try{ fbDb.ref(pair[1]).on('value',snap=>{ const v=snap.val(); if(v!==null&&v!==undefined)_saveLocal(pair[0],v); try{admNotifSync();}catch(e){} const panel=document.getElementById('adminPanel'); if(panel&&panel.classList.contains('open')&&['home','orders','reviews','complaints','exchange','prediction','reports'].indexOf(admTab)>=0){ const sh=document.querySelector('#adminPanel .sheet'); const top=sh?sh.scrollTop:0; renderAdmin(); if(sh)sh.scrollTop=top; } },()=>{}); }catch(e){} });
+}
 function fbOnAuth(user){if(!user||admForceLoggedOut)return;const em=String(user.email||'').toLowerCase();
- if(isAdminEmail(em)){try{sessionStorage.setItem('habib_admin_email',em);localStorage.setItem('habib_admin_email',em);}catch(e){}return;}
+ if(isAdminEmail(em)){try{sessionStorage.setItem('habib_admin_email',em);localStorage.setItem('habib_admin_email',em);}catch(e){}fbAttachNotif();return;}
  if(em.endsWith('@customers.habibtelecom.app')){const phone=em.split('@')[0];const known=getAccounts()[phone]||getCust()||{};
   const prof={name:known.name||'Customer',phone:known.phone||phone,uid:user.uid,email:em};
   localStorage.setItem(LS_CUST,JSON.stringify(prof));
